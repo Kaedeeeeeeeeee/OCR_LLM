@@ -1,4 +1,5 @@
 import Foundation
+import AppKit
 import ImageIO
 import os
 import Darwin
@@ -8,8 +9,9 @@ import Darwin
 final class VisionOCRProvider: OCRProvider {
     let name = "Vision (Local)"
 
+    /// Warm the models at launch, then keep the long-lived helper fresh in the background.
     static func prewarmInBackground() {
-        Task(priority: .utility) { await VisionOCRService.shared.prewarm() }
+        VisionWarmScheduler.shared.start()
     }
 
     func recognize(imageData: Data, mode: OCRMode, languageHint: String?, timeout: TimeInterval) async throws -> String {
@@ -17,25 +19,82 @@ final class VisionOCRProvider: OCRProvider {
     }
 }
 
+/// A warm helper can silently lose its model state over a long idle period
+/// (observed after 16 days: the next capture had to recompile models for ~30 s).
+/// Re-warming with a tiny synthetic image off the capture path discovers that,
+/// and pays any recompilation, before the user captures. A healthy re-warm takes
+/// about 0.5 s and the helper stays resident either way, so memory is unchanged.
+@MainActor
+private final class VisionWarmScheduler {
+    static let shared = VisionWarmScheduler()
+    /// Re-warm after this long without a successful warm-up or recognition.
+    static let idleInterval: TimeInterval = 4 * 60 * 60
+    /// On wake from sleep, re-warm unless the helper proved ready recently.
+    static let wakeInterval: TimeInterval = 15 * 60
+    private var timer: Timer?
+    private var wakeObserver: NSObjectProtocol?
+
+    func start() {
+        guard timer == nil else { return }
+        refresh(ifIdleFor: 0)
+        wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { _ in
+            MainActor.assumeIsolated { VisionWarmScheduler.shared.refresh(ifIdleFor: VisionWarmScheduler.wakeInterval) }
+        }
+        let timer = Timer(timeInterval: 30 * 60, repeats: true) { _ in
+            MainActor.assumeIsolated { VisionWarmScheduler.shared.refresh(ifIdleFor: VisionWarmScheduler.idleInterval) }
+        }
+        timer.tolerance = 5 * 60
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
+    }
+
+    private func refresh(ifIdleFor interval: TimeInterval) {
+        Task(priority: .utility) { await VisionOCRService.shared.prewarm(ifIdleFor: interval) }
+    }
+}
+
 private actor VisionOCRService {
     static let shared = VisionOCRService()
     private var warmup: Task<Void, Never>?
+    /// Wall-clock time (so sleep counts as idle) the helper last proved ready.
+    private var lastReady: Date?
     private let runner = OCRWorkerRunner()
 
-    func prewarm() async {
-        guard warmup == nil else { return }
+    func prewarm(ifIdleFor interval: TimeInterval = 0) async {
+        if let warmup { await warmup.value; return }
+        if let lastReady, Date().timeIntervalSince(lastReady) < interval { return }
+        // The task is actor-isolated, so it cannot finish before `warmup` is set.
         let task = Task {
-            do { _ = try await runner.run(imageData: nil, languageHint: nil, timeout: 60) }
-            catch { OCRWorkerRunner.logger.error("Vision warm-up failed: \(error.localizedDescription, privacy: .public)") }
+            do {
+                _ = try await runner.run(imageData: nil, languageHint: nil, timeout: 60)
+                lastReady = Date()
+            } catch {
+                OCRWorkerRunner.logger.error("Vision warm-up failed: \(error.localizedDescription, privacy: .public)")
+            }
+            warmup = nil
         }
         warmup = task
         await task.value
     }
 
     func recognize(imageData: Data, languageHint: String?, timeout: TimeInterval) async throws -> String {
-        // Avoid compiling the same cold models twice while startup warm-up is running.
+        // Don't compile the same cold models twice while a warm-up is running.
         await warmup?.value
-        return try await runner.run(imageData: imageData, languageHint: languageHint, timeout: timeout)
+        do {
+            let text = try await runner.run(imageData: imageData, languageHint: languageHint, timeout: timeout)
+            lastReady = Date()
+            return text
+        } catch {
+            // A failed request may have killed the helper. Launch and warm its
+            // replacement now instead of making the next capture pay the cold start.
+            // A failed warm-up does not schedule another one.
+            if !(error is CancellationError) {
+                Task(priority: .utility) { await self.prewarm() }
+            }
+            throw error
+        }
     }
 }
 
