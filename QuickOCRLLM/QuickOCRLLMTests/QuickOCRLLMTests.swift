@@ -30,10 +30,27 @@ struct OCRRecoveryTests {
         return data as Data
     }
 
-    private func runner(_ scenario: String, evidence: URL? = nil) -> OCRWorkerRunner {
+    private func runner(_ scenario: String, evidence: URL? = nil, coldStartAllowance: TimeInterval = 60) -> OCRWorkerRunner {
         var environment = ["CHEESE_OCR_TEST_SCENARIO": scenario]
         if let evidence { environment["CHEESE_OCR_TEST_EVIDENCE"] = evidence.path }
-        return OCRWorkerRunner(workerEnvironment: environment)
+        return OCRWorkerRunner(workerEnvironment: environment, coldStartAllowance: coldStartAllowance)
+    }
+
+    @Test func timedOutWorkerRetriesInFreshProcess() async throws {
+        let started = ProcessInfo.processInfo.systemUptime
+        let result = try await runner("hangonce", coldStartAllowance: 2).run(imageData: fixture(), languageHint: nil, timeout: 0.5)
+        let parts = result.components(separatedBy: "|")
+        #expect(parts.count == 2)
+        #expect(parts[0] != parts[1])
+        let firstPID = try #require(Int32(parts[0]))
+        #expect(kill(firstPID, 0) == -1)
+        #expect(errno == ESRCH)
+        #expect(ProcessInfo.processInfo.systemUptime - started < 8)
+    }
+
+    @Test func freshWorkerGetsColdStartAllowance() async throws {
+        // A 0.3 s deadline would kill a cold helper that needs 1 s to start.
+        #expect(try await runner("slowstart", coldStartAllowance: 5).run(imageData: fixture(), languageHint: nil, timeout: 0.3) == "first")
     }
 
     @Test func modelFailureRetriesInFreshProcessAndCleansImages() async throws {
@@ -82,10 +99,11 @@ struct OCRRecoveryTests {
         defer { try? FileManager.default.removeItem(at: evidence) }
         let started = ProcessInfo.processInfo.systemUptime
         do {
-            _ = try await runner("hang", evidence: evidence).run(imageData: fixture(), languageHint: nil, timeout: 0.5)
+            // Both the first attempt and its one fresh-process retry hang.
+            _ = try await runner("hang", evidence: evidence, coldStartAllowance: 0.5).run(imageData: fixture(), languageHint: nil, timeout: 0.5)
             Issue.record("Hung worker should time out")
         } catch { #expect(error.localizedDescription == "OCR timed out") }
-        #expect(ProcessInfo.processInfo.systemUptime - started < 3)
+        #expect(ProcessInfo.processInfo.systemUptime - started < 6)
         let parts = try String(contentsOf: evidence, encoding: .utf8).components(separatedBy: "|")
         let pid = try #require(Int32(parts[0]))
         #expect(kill(pid, 0) == -1)

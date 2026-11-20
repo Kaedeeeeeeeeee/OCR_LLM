@@ -60,6 +60,9 @@ nonisolated struct OCRWorkerRunner: Sendable {
     nonisolated static let logger = Logger(subsystem: "com.cheeseocr.app", category: "OCR")
     var workerURL: URL? = Bundle.main.url(forAuxiliaryExecutable: "CheeseOCRWorker")
     var workerEnvironment: [String: String] = [:]
+    /// Budget for a freshly launched helper and for the one recovery attempt.
+    /// Cold model loading/recompilation on macOS 27 can take ~35 s.
+    var coldStartAllowance: TimeInterval = 60
     private let session = OCRWorkerProcess()
 
     func run(imageData: Data?, languageHint: String?, timeout: TimeInterval) async throws -> String {
@@ -86,16 +89,28 @@ nonisolated struct OCRWorkerRunner: Sendable {
             guard remaining > 0 else { throw OCRProviderError.timedOut }
             let output = directory.appendingPathComponent("result-\(attempt).json")
             Self.logger.info("OCR request \(requestID, privacy: .public) attempt \(attempt) started (warmup=\(imageData == nil))")
-            let status = try await session.run(
-                executable: workerURL,
-                arguments: [imageData == nil ? "--warmup" : input.path, output.path, languageHint ?? ""],
-                environment: workerEnvironment,
-                timeout: remaining
-            )
+            let status: Int32
+            do {
+                status = try await session.run(
+                    executable: workerURL,
+                    arguments: [imageData == nil ? "--warmup" : input.path, output.path, languageHint ?? ""],
+                    environment: workerEnvironment,
+                    timeout: remaining,
+                    launchTimeout: coldStartAllowance
+                )
+            } catch OCRProviderError.timedOut where attempt == 1 {
+                // A long-lived helper can lose its model state (observed after
+                // days idle: an E5RT failure followed by a model recompilation
+                // that outlives the deadline). The helper was already killed;
+                // retry once in a fresh process with the cold-start budget.
+                Self.logger.error("OCR request \(requestID, privacy: .public) timed out; retrying with a fresh Vision process")
+                deadline = max(deadline, ProcessInfo.processInfo.systemUptime + coldStartAllowance)
+                continue
+            }
             if status != 0 {
                 Self.logger.error("OCR request \(requestID, privacy: .public) worker exited with status \(status)")
                 if attempt == 1 {
-                    deadline = max(deadline, ProcessInfo.processInfo.systemUptime + 60)
+                    deadline = max(deadline, ProcessInfo.processInfo.systemUptime + coldStartAllowance)
                     continue
                 }
                 throw OCRProviderError.requestFailed("OCR engine stopped unexpectedly. Please try again.")
@@ -114,7 +129,7 @@ nonisolated struct OCRWorkerRunner: Sendable {
                 await session.reset()
                 if attempt == 1 {
                     Self.logger.notice("Retrying OCR request \(requestID, privacy: .public) with a fresh Vision process")
-                    deadline = max(deadline, ProcessInfo.processInfo.systemUptime + 60)
+                    deadline = max(deadline, ProcessInfo.processInfo.systemUptime + coldStartAllowance)
                     continue
                 }
             }
@@ -150,23 +165,30 @@ private nonisolated final class OCRWorkerProcess: @unchecked Sendable {
         }
     }
 
-    func run(executable: URL, arguments: [String], environment: [String: String], timeout: TimeInterval) async throws -> Int32 {
+    /// `launchTimeout` replaces a shorter `timeout` when this request has to start
+    /// a new helper, which must load (and possibly recompile) its models first.
+    func run(executable: URL, arguments: [String], environment: [String: String],
+             timeout: TimeInterval, launchTimeout: TimeInterval = 0) async throws -> Int32 {
         let reply = Reply()
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 queue.async {
                     do {
                         continuation.resume(returning: try self.execute(executable: executable, arguments: arguments,
-                                                                       environment: environment, timeout: timeout, reply: reply))
+                                                                       environment: environment, timeout: timeout,
+                                                                       launchTimeout: launchTimeout, reply: reply))
                     } catch { continuation.resume(throwing: error) }
                 }
             }
         } onCancel: { reply.resolve(.cancelled) }
     }
 
-    private func execute(executable: URL, arguments: [String], environment: [String: String], timeout: TimeInterval, reply: Reply) throws -> Int32 {
+    private func execute(executable: URL, arguments: [String], environment: [String: String],
+                         timeout: TimeInterval, launchTimeout: TimeInterval, reply: Reply) throws -> Int32 {
         if case .cancelled = reply.value { throw CancellationError() }
+        var timeout = timeout
         if process?.isRunning != true {
+            timeout = max(timeout, launchTimeout)
             stop()
             let child = Process()
             let inputPipe = Pipe()
