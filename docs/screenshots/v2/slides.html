@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Cheese! OCR Screenshots v2</title>
+<!--
+  Draft v2 of the Mac App Store screenshots (1280x800 @2x = 2560x1600).
+  Render one slide with:  slides.html?lang=en&n=1   (see render.sh)
+-->
+<style>
+  :root {
+    --ink: #14181f;
+    --ink-2: #5b6472;
+    --brand: #4fb3e6;
+    --brand-deep: #1f8fcb;
+    --brand-soft: #dff2fc;
+    --sel: #2f9be0;
+    --paper: #ffffff;
+    --bg: #f4f6f9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  html[lang="ja"] body { font-family: -apple-system, "Hiragino Sans", "SF Pro Display", sans-serif; }
+  .slide { display: none; position: relative; width: 1280px; height: 800px; overflow: hidden; }
+  .slide.on { display: block; }
+
+  h1 { font-size: 62px; line-height: 1.08; font-weight: 800; letter-spacing: -0.025em; }
+  html[lang="zh-Hans"] h1, html[lang="ja"] h1 { letter-spacing: 0; font-size: 58px; line-height: 1.2; }
+  .sub { font-size: 25px; line-height: 1.4; color: var(--ink-2); margin-top: 16px; font-weight: 500; }
+  .center { text-align: center; }
+
+  /* ---------- shared bits ---------- */
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; }
+  .brand img { width: 44px; height: 44px; border-radius: 10px; }
+  .win { background: var(--paper); border-radius: 14px; overflow: hidden;
+         box-shadow: 0 30px 80px rgba(20,40,70,.22), 0 0 0 1px rgba(0,0,0,.06); position: absolute; }
+  .bar { height: 34px; background: #eceef2; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+         font-size: 13px; color: #7a8290; font-weight: 600; }
+  .bar i { width: 12px; height: 12px; border-radius: 50%; display: block; }
+  .bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
+  .bar span { margin-left: 10px; }
+  .selt { position: relative; }
+  .selbox { position: absolute; border: 2.5px solid var(--sel); background: rgba(47,155,224,.12); border-radius: 3px; }
+  .selbox::before, .selbox::after { content: ""; position: absolute; width: 10px; height: 10px; background: #fff;
+         border: 2.5px solid var(--sel); border-radius: 50%; }
+  .selbox::before { left: -7px; top: -7px; } .selbox::after { right: -7px; bottom: -7px; }
+  .hud { position: absolute; display: flex; align-items: center; gap: 18px; padding: 18px 30px 18px 22px;
+         background: rgba(18,18,20,.9); color: #fff; border-radius: 999px; font-size: 21px; font-weight: 500;
+         box-shadow: 0 18px 40px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.14); white-space: nowrap; }
+  .hud img { width: 38px; height: 38px; }
+  .chip { display: inline-flex; align-items: center; gap: 8px; background: #22b35a; color: #fff; font-size: 15px;
+          font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+  .keys { display: flex; gap: 10px; align-items: center; margin-top: 34px; }
+  .key { min-width: 62px; height: 62px; padding: 0 14px; border-radius: 14px; background: #fff; display: grid; place-items: center;
+         font-size: 28px; font-weight: 600; color: var(--ink); box-shadow: 0 4px 0 #c9d3de, 0 8px 18px rgba(20,40,70,.12); }
+  .plus { color: var(--ink-2); font-size: 22px; }
+  .steps { margin-top: 30px; display: grid; gap: 14px; }
+  .step { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 600; color: #2a3340; }
+  .step b { width: 34px; height: 34px; border-radius: 50%; background: var(--brand-deep); color: #fff; display: grid; place-items: center; font-size: 17px; }
+
+  /* ---------- slide 1 ---------- */
+  #s1 { background: linear-gradient(140deg, #e9f6fd 0%, #bfe4f6 100%); }
+  #s1 .left { position: absolute; left: 72px; top: 64px; width: 470px; }
+  #s1 h1 { margin-top: 70px; }
+  #s1 .win { left: 590px; top: 92px; width: 640px; height: 450px; }
+  .video { position: absolute; inset: 34px 0 0 0; background: radial-gradient(circle at 30% 20%, #2c3a52, #0e131c); }
+  .video .slidecard { position: absolute; left: 60px; top: 46px; width: 520px; height: 236px; background: #fbfaf6;
+        border-radius: 6px; padding: 30px 36px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .slidecard h3 { font-size: 30px; font-weight: 800; color: #20324f; margin-bottom: 18px; }
+  .slidecard p { font-size: 19px; line-height: 1.6; color: #39465a; }
+  .player { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: linear-gradient(transparent, rgba(0,0,0,.7));
+        display: flex; align-items: center; gap: 14px; padding: 0 18px; color: #fff; font-size: 13px; }
+  .player .track { flex: 1; height: 4px; background: rgba(255,255,255,.3); border-radius: 2px; position: relative; }
+  .player .track::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: #ff4d4d; border-radius: 2px; }
+  #s1 .hud { left: 610px; top: 584px; }
+  #s1 .copied { position: absolute; left: 640px; top: 690px; }
+
+  /* ---------- slide 2 ---------- */
+  #s2 { background: #fff; }
+  #s2 header { position: absolute; top: 58px; left: 0; right: 0; }
+  .grid4 { position: absolute; left: 72px; right: 72px; top: 248px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 30px; }
+  .tile { height: 236px; border-radius: 20px; background: var(--bg); position: relative; overflow: hidden; }
+  .tile .label { position: absolute; left: 22px; top: 18px; font-size: 17px; font-weight: 700; color: var(--brand-deep);
+        background: #fff; padding: 6px 13px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.06); z-index: 3; }
+  .photo { position: absolute; inset: 0; background: linear-gradient(160deg,#f7d9b8,#d99a6c); }
+  .sign { position: absolute; left: 150px; top: 58px; width: 300px; height: 150px; background: #2b2b2b; border-radius: 10px;
+        transform: rotate(-4deg); color: #f6f1e6; padding: 18px 24px; font-family: "Chalkboard SE","Marker Felt",sans-serif; box-shadow: 0 10px 20px rgba(0,0,0,.3); }
+  .sign .t { font-size: 27px; font-weight: 700; } .sign .d { font-size: 19px; margin-top: 10px; line-height: 1.4; }
+  .pdf { position: absolute; left: 120px; top: 58px; width: 360px; height: 230px; background: #fdfcf7; transform: rotate(1.5deg);
+        box-shadow: 0 6px 18px rgba(0,0,0,.15); padding: 24px 28px; font-family: "Times New Roman","Songti SC","Hiragino Mincho ProN",serif; color: #333; filter: contrast(.9); }
+  .pdf .t { font-size: 20px; font-weight: 700; margin-bottom: 8px; } .pdf p { font-size: 15px; line-height: 1.55; }
+  .vid { position: absolute; left: 70px; top: 40px; width: 460px; height: 200px; background: linear-gradient(135deg,#3a5a40,#14202a); border-radius: 8px; }
+  .vid .subt span { display: inline-block; }
+  .vid .subt { position: absolute; left: 0; right: 0; bottom: 38px; text-align: center; color: #fff; font-size: 20px; white-space: nowrap; font-weight: 600;
+        text-shadow: 0 2px 4px #000; }
+  .vid .pl { position: absolute; left: 50%; top: 40%; width: 54px; height: 54px; margin: -27px; border-radius: 50%; background: rgba(255,255,255,.25); }
+  .alert { position: absolute; left: 140px; top: 42px; width: 320px; background: #fff; border-radius: 14px; padding: 22px 24px 18px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.18); text-align: center; }
+  .alert .ic { width: 44px; height: 44px; border-radius: 10px; background: #ff9f0a; margin: 0 auto 10px; color: #fff; font-weight: 900; font-size: 28px; display: grid; place-items: center; }
+  .alert .t { font-size: 16px; font-weight: 700; } .alert p { font-size: 13px; color: #555; margin-top: 6px; line-height: 1.4; }
+  .alert .btn { margin-top: 14px; background: #0a84ff; color: #fff; border-radius: 7px; padding: 6px; font-size: 13px; font-weight: 600; }
+
+  /* ---------- slide 3 ---------- */
+  #s3 { background: linear-gradient(180deg,#fff, #eef6fb); }
+  #s3 header { position: absolute; top: 58px; left: 0; right: 0; }
+  .langs { position: absolute; left: 92px; right: 92px; top: 246px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px 26px; }
+  .lc { background: #fff; border-radius: 18px; padding: 22px 28px; box-shadow: 0 6px 24px rgba(20,40,70,.08); border-left: 6px solid; min-height: 140px; }
+  .lc small { font-size: 15px; font-weight: 800; letter-spacing: .08em; }
+  .lc div { font-size: 26px; line-height: 1.45; margin-top: 8px; font-weight: 500; }
+  .lc.en { border-color: #4fb3e6 } .lc.en small { color: #1f8fcb }
+  .lc.zh { border-color: #ff6b6b } .lc.zh small { color: #e04848 }
+  .lc.ja { border-color: #f5c242 } .lc.ja small { color: #c99410 }
+  .lc.ko { border-color: #4cc77a } .lc.ko small { color: #26a157 }
+  #s3 .hud { left: 50%; transform: translateX(-50%); top: 642px; }
+
+  /* ---------- slide 4 ---------- */
+  #s4 { background: radial-gradient(circle at 50% 0%, #1d3350 0%, #0c1522 70%); color: #fff; }
+  #s4 header { position: absolute; top: 74px; left: 0; right: 0; }
+  #s4 .sub { color: #a9b8cc; }
+  .cards3 { position: absolute; left: 92px; right: 92px; top: 280px; display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+  .pc { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 40px 32px; height: 340px; }
+  .pc svg { width: 58px; height: 58px; stroke: #6cc6f2; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pc h4 { font-size: 29px; font-weight: 750; margin-top: 26px; }
+  .pc p { font-size: 22px; line-height: 1.5; color: #b7c4d6; margin-top: 12px; }
+  #s4 .foot { position: absolute; bottom: 60px; left: 0; right: 0; text-align: center; font-size: 22px; color: #8fa2bb; font-weight: 500; }
+
+  /* ---------- slide 5 ---------- */
+  #s5 { background: linear-gradient(150deg,#f3f7fb,#dcebf6); }
+  #s5 .left { position: absolute; left: 72px; top: 80px; width: 470px; }
+  .desk { position: absolute; left: 560px; top: 70px; width: 680px; height: 660px; border-radius: 18px; overflow: hidden;
+        background: linear-gradient(160deg,#9fd3ef,#5aa6d6 60%,#3c7fb4); box-shadow: 0 30px 80px rgba(20,40,70,.25); }
+  .mbar { height: 30px; background: rgba(255,255,255,.7); backdrop-filter: blur(10px); display: flex; align-items: center;
+        padding: 0 14px; gap: 16px; font-size: 13.5px; color: #111; }
+  .mbar .sp { flex: 1; } .mbar .ico { width: 24px; height: 20px; border-radius: 5px; background: rgba(0,0,0,.14); display: grid; place-items: center; }
+  .mbar .ico img { width: 16px; height: 16px; }
+  .menu { position: absolute; right: 22px; top: 36px; width: 290px; background: rgba(246,246,248,.96); border-radius: 11px; padding: 6px;
+        box-shadow: 0 16px 40px rgba(0,0,0,.25), 0 0 0 .5px rgba(0,0,0,.15); font-size: 14.5px; }
+  .menu .it { padding: 6px 10px; border-radius: 6px; display: flex; justify-content: space-between; color: #222; }
+  .menu .it.hi { background: #0a6cf2; color: #fff; }
+  .menu .it span { opacity: .55 } .menu .it.hi span { opacity: .9 }
+  .menu .it span, .key { font-family: "SF Pro Text", "Helvetica Neue", Helvetica, sans-serif; }
+  .menu hr { border: 0; border-top: 1px solid rgba(0,0,0,.1); margin: 5px 8px; }
+  .hist { position: absolute; left: 34px; top: 392px; width: 400px; }
+  .hist .row { padding: 12px 18px; border-bottom: 1px solid #eef0f3; }
+  .hist .row small { font-size: 12px; color: #8a93a0; display: flex; justify-content: space-between; }
+  .hist .row small em { font-style: normal; color: #22b35a; font-weight: 700; }
+  .hist .row div { font-size: 15px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .faces { display: flex; gap: 12px; margin-top: 40px; }
+  .faces img { width: 64px; height: 64px; background: #fff; border-radius: 16px; padding: 8px; box-shadow: 0 4px 14px rgba(20,40,70,.1); }
+  .facecap { font-size: 18px; color: var(--ink-2); margin-top: 14px; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<!-- 1: hero -->
+<section class="slide" id="s1">
+  <div class="left">
+    <div class="brand"><img src="../icon.png" alt=""><span>Cheese! OCR</span></div>
+    <h1 data-t="s1_h"></h1>
+    <div class="keys"><div class="key">⇧</div><div class="key">⌘</div><div class="key">E</div></div>
+    <div class="steps">
+      <div class="step"><b>1</b><span data-t="s1_1"></span></div>
+      <div class="step"><b>2</b><span data-t="s1_2"></span></div>
+      <div class="step"><b>3</b><span data-t="s1_3"></span></div>
+    </div>
+  </div>
+  <div class="win">
+    <div class="bar"><i></i><i></i><i></i><span data-t="s1_win"></span></div>
+    <div class="video">
+      <div class="slidecard"><div class="selt" data-sel="-12px -14px"><h3 data-t="s1_card_h"></h3><p data-t="s1_card_p"></p></div></div>
+      <div class="player">▶ <div class="track"></div> 12:48</div>
+    </div>
+  </div>
+  <div class="hud"><img src="../../../marketing/mascot-renders/cheerful.png" alt=""><span data-t="s1_hud"></span></div>
+  <div class="copied chip" data-t="copied"></div>
+</section>
+
+<!-- 2: where copy doesn't work -->
+<section class="slide" id="s2">
+  <header class="center"><h1 data-t="s2_h"></h1><div class="sub" data-t="s2_s"></div></header>
+  <div class="grid4">
+    <div class="tile"><div class="label" data-t="s2_l1"></div>
+      <div class="photo"></div>
+      <div class="sign"><div class="selt" data-sel="-8px -10px"><div class="t" data-t="s2_sign_t"></div><div class="d" data-t="s2_sign_d"></div></div></div>
+    </div>
+    <div class="tile"><div class="label" data-t="s2_l2"></div>
+      <div class="pdf"><div class="selt" data-sel="-8px -10px"><div class="t" data-t="s2_pdf_t"></div><p data-t="s2_pdf_p"></p></div></div>
+    </div>
+    <div class="tile"><div class="label" data-t="s2_l3"></div>
+      <div class="vid"><div class="pl"></div><div class="subt"><span class="selt" data-sel="-6px -10px" data-t="s2_vid"></span></div></div>
+    </div>
+    <div class="tile"><div class="label" data-t="s2_l4"></div>
+      <div class="alert"><div class="ic">!</div><div class="selt" data-sel="-6px -8px"><div class="t" data-t="s2_al_t"></div><p data-t="s2_al_p"></p></div><div class="btn">OK</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3: languages -->
+<section class="slide" id="s3">
+  <header class="center"><h1 data-t="s3_h"></h1><div class="sub" data-t="s3_s"></div></header>
+  <div class="langs">
+    <div class="lc en"><small>ENGLISH</small><div>The quick brown fox jumps over the lazy dog.</div></div>
+    <div class="lc zh"><small>中文 · 简体 / 繁體</small><div>天下武功，唯快不破。一键识别，妙不可言。</div></div>
+    <div class="lc ja"><small>日本語</small><div>花が咲く春の日、文字を読み取る喜び。</div></div>
+    <div class="lc ko"><small>한국어</small><div>빠르고 정확한 문자 인식, 클릭 한 번이면 충분합니다.</div></div>
+  </div>
+  <div class="hud"><img src="../../../marketing/mascot-renders/starry.png" alt=""><span>Hello 你好 こんにちは 안녕하세요</span></div>
+</section>
+
+<!-- 4: privacy -->
+<section class="slide" id="s4">
+  <header class="center"><h1 data-t="s4_h"></h1><div class="sub" data-t="s4_s"></div></header>
+  <div class="cards3">
+    <div class="pc">
+      <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+      <h4 data-t="s4_1h"></h4><p data-t="s4_1p"></p>
+    </div>
+    <div class="pc">
+      <svg viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/><path d="M3 3l18 18"/></svg>
+      <h4 data-t="s4_2h"></h4><p data-t="s4_2p"></p>
+    </div>
+    <div class="pc">
+      <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.3 8.3-8 9-4.7-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <h4 data-t="s4_3h"></h4><p data-t="s4_3p"></p>
+    </div>
+  </div>
+  <div class="foot" data-t="s4_foot"></div>
+</section>
+
+<!-- 5: menu bar + history + mascots -->
+<section class="slide" id="s5">
+  <div class="left">
+    <h1 data-t="s5_h"></h1>
+    <div class="sub" data-t="s5_s"></div>
+    <div class="faces">
+      <img src="../../../marketing/mascot-renders/classic.png" alt="">
+      <img src="../../../marketing/mascot-renders/cheerful.png" alt="">
+      <img src="../../../marketing/mascot-renders/winky.png" alt="">
+      <img src="../../../marketing/mascot-renders/starry.png" alt="">
+      <img src="../../../marketing/mascot-renders/lovely.png" alt="">
+      <img src="../../../marketing/mascot-renders/sleepy.png" alt="">
+    </div>
+    <div class="facecap" data-t="s5_faces"></div>
+  </div>
+  <div class="desk">
+    <div class="mbar"><b></b><b>Finder</b><span data-t="mb_file"></span><span data-t="mb_edit"></span><span data-t="mb_view"></span><span class="sp"></span>
+      <span class="ico"><img src="../../../marketing/mascot-renders/classic.png" alt=""></span><span data-t="mb_time"></span></div>
+    <div class="menu">
+      <div class="it hi"><b data-t="m_cap" style="font-weight:500"></b><span>⇧⌘E</span></div>
+      <hr>
+      <div class="it" data-t="m_h1"></div>
+      <div class="it" data-t="m_h2"></div>
+      <div class="it" data-t="m_h3"></div>
+      <hr>
+      <div class="it" data-t="m_more"></div>
+      <hr>
+      <div class="it"><b data-t="m_set" style="font-weight:400"></b><span>⌘,</span></div>
+      <div class="it"><b data-t="m_quit" style="font-weight:400"></b><span>⌘Q</span></div>
+    </div>
+    <div class="win hist">
+      <div class="bar"><i></i><i></i><i></i><span>Recent OCR Results</span></div>
+      <div class="row"><small><span data-t="h_t1"></span><em data-t="copied_s"></em></small><div data-t="h_1"></div></div>
+      <div class="row"><small><span data-t="h_t2"></span></small><div data-t="h_2"></div></div>
+      <div class="row"><small><span data-t="h_t3"></span></small><div>import SwiftUI; struct ContentView: View {</div></div>
+    </div>
+  </div>
+</section>
+
+<script>
+const T = {
+  "en": {
+    s1_h: "Copy text from anything on your screen",
+    s1_1: "Press the shortcut", s1_2: "Drag over any text", s1_3: "Paste — it’s already copied",
+    s1_win: "Lecture 04 — Video", s1_card_h: "Photosynthesis",
+    s1_card_p: "Plants convert light energy into chemical energy, storing it as glucose and releasing oxygen.",
+    s1_hud: "Photosynthesis — Plants convert light energy…", copied: "✓ Copied to clipboard",
+    s2_h: "Works where ⌘C doesn’t", s2_s: "Images, scanned PDFs, paused videos, app dialogs — if you can see it, you can copy it.",
+    s2_l1: "Photos & images", s2_l2: "Scanned PDFs", s2_l3: "Videos", s2_l4: "App dialogs & UI",
+    s2_sign_t: "Today’s Special", s2_sign_d: "Flat white · $4.50<br>Matcha latte · $5.00",
+    s2_pdf_t: "Terms of Agreement", s2_pdf_p: "1. The tenant agrees to pay rent on the first day of each month. 2. Deposits are refundable within 30 days of move-out.",
+    s2_vid: "Meet me at the station at seven.",
+    s2_al_t: "The operation can’t be completed", s2_al_p: "Error 0x8007045D: The request could not be performed because of an I/O device error.",
+    s3_h: "English, 中文, 日本語, 한국어", s3_s: "Mixed-language text in a single capture — no setup needed.",
+    s4_h: "Private by design", s4_s: "Powered by Apple Vision, entirely on your Mac.",
+    s4_1h: "On-device OCR", s4_1p: "Recognition runs locally with Apple’s Vision framework.",
+    s4_2h: "Works offline", s4_2p: "No internet connection, no cloud, no waiting.",
+    s4_3h: "Nothing collected", s4_3p: "No account, no tracking. Screenshots are never uploaded.",
+    s4_foot: "Your screenshots never leave your Mac.",
+    s5_h: "Always one shortcut away", s5_s: "Lives quietly in your menu bar. Recent results are one click from your clipboard.",
+    s5_faces: "And a new smile every time you capture.",
+    mb_file: "File", mb_edit: "Edit", mb_view: "View", mb_time: "Fri 10:30 AM",
+    m_cap: "Capture and OCR", m_h1: "Photosynthesis — Plants conv…", m_h2: "Flat white · $4.50 Matcha…", m_h3: "import SwiftUI; struct Co…",
+    m_more: "Show More Result", m_set: "Settings…", m_quit: "Quit",
+    h_t1: "Today 10:29", h_t2: "Today 09:12", h_t3: "Yesterday 18:40", h_t4: "Yesterday 15:03",
+    h_1: "Photosynthesis — Plants convert light energy into…", h_2: "Today’s Special · Flat white · $4.50", copied_s: "Copied"
+  },
+  "zh-Hans": {
+    s1_h: "屏幕上的文字，<br>一键复制",
+    s1_1: "按下快捷键", s1_2: "框选任意文字", s1_3: "直接粘贴，已自动复制",
+    s1_win: "第 4 讲 — 视频", s1_card_h: "光合作用",
+    s1_card_p: "植物利用光能，将二氧化碳和水转化为葡萄糖等有机物，并释放出氧气。",
+    s1_hud: "光合作用 植物利用光能，将二氧化碳…", copied: "✓ 已复制到剪贴板",
+    s2_h: "复制不了的文字，框一下就行", s2_s: "图片、扫描版 PDF、视频画面、软件弹窗——看得见，就能复制。",
+    s2_l1: "照片和图片", s2_l2: "扫描版 PDF", s2_l3: "视频画面", s2_l4: "软件界面与弹窗",
+    s2_sign_t: "今日推荐", s2_sign_d: "澳白 · ¥28<br>抹茶拿铁 · ¥32",
+    s2_pdf_t: "租赁合同", s2_pdf_p: "第一条 乙方应于每月一日前支付当月租金。第二条 押金在退租后三十日内无息退还。",
+    s2_vid: "七点钟，车站见。",
+    s2_al_t: "无法完成该操作", s2_al_p: "错误代码 0x8007045D：由于 I/O 设备错误，无法运行此项请求。",
+    s3_h: "中文、English、日本語、한국어", s3_s: "多种语言混排，一次框选全部识别，无需设置。",
+    s4_h: "隐私，从设计开始", s4_s: "基于 Apple Vision，全部在你的 Mac 上完成。",
+    s4_1h: "本地识别", s4_1p: "使用 Apple Vision 框架在本机完成文字识别。",
+    s4_2h: "无需联网", s4_2p: "不连网、不走云端，也不用排队等待。",
+    s4_3h: "零数据收集", s4_3p: "无需注册，不做追踪，截图从不上传。",
+    s4_foot: "你的截图，永远不会离开你的 Mac。",
+    s5_h: "常驻菜单栏，<br>随叫随到", s5_s: "安静地待在菜单栏。最近的识别结果，点一下就能再次复制。",
+    s5_faces: "每次识别，都有一张不一样的笑脸。",
+    mb_file: "文件", mb_edit: "编辑", mb_view: "显示", mb_time: "周五 上午10:30",
+    m_cap: "截图并识别", m_h1: "光合作用 植物利用光能，将…", m_h2: "今日推荐 澳白 · ¥28 抹茶…", m_h3: "import SwiftUI; struct Co…",
+    m_more: "显示更多结果", m_set: "设置…", m_quit: "退出",
+    h_t1: "今天 10:29", h_t2: "今天 09:12", h_t3: "昨天 18:40", h_t4: "昨天 15:03",
+    h_1: "光合作用 植物利用光能，将二氧化碳和水转化为…", h_2: "今日推荐 澳白 · ¥28 抹茶拿铁 · ¥32", copied_s: "已复制"
+  },
+  "ja": {
+    s1_h: "画面の文字を、<br>そのままコピー",
+    s1_1: "ショートカットを押す", s1_2: "文字をドラッグで囲む", s1_3: "貼り付けるだけ。コピー済み",
+    s1_win: "第4回 講義 — 動画", s1_card_h: "光合成",
+    s1_card_p: "植物は光エネルギーを使って二酸化炭素と水からブドウ糖をつくり、酸素を放出する。",
+    s1_hud: "光合成 植物は光エネルギーを使って…", copied: "✓ クリップボードにコピーしました",
+    s2_h: "コピーできない文字も、囲むだけ", s2_s: "画像、スキャンPDF、動画、アプリのダイアログ。見えていれば、コピーできます。",
+    s2_l1: "写真・画像", s2_l2: "スキャンPDF", s2_l3: "動画", s2_l4: "アプリの画面・ダイアログ",
+    s2_sign_t: "本日のおすすめ", s2_sign_d: "フラットホワイト ¥550<br>抹茶ラテ ¥600",
+    s2_pdf_t: "賃貸借契約書", s2_pdf_p: "第1条 借主は毎月末日までに翌月分の賃料を支払うものとする。第2条 敷金は退去後30日以内に返還する。",
+    s2_vid: "7時に駅で待ってるね。",
+    s2_al_t: "操作を完了できません", s2_al_p: "エラー 0x8007045D：I/O デバイス エラーのため、要求を実行できませんでした。",
+    s3_h: "日本語・English・中文・한국어", s3_s: "複数の言語が混ざっていても、一度のキャプチャで認識。設定は不要です。",
+    s4_h: "プライバシーを最優先に", s4_s: "Apple Vision を使い、すべて Mac の中で処理します。",
+    s4_1h: "オンデバイスOCR", s4_1p: "Apple の Vision フレームワークで、端末内で文字を認識。",
+    s4_2h: "オフラインで動作", s4_2p: "ネット接続もクラウドも不要。待ち時間もありません。",
+    s4_3h: "データ収集ゼロ", s4_3p: "アカウント登録なし、トラッキングなし。画像は一切送信しません。",
+    s4_foot: "スクリーンショットが Mac の外に出ることはありません。",
+    s5_h: "メニューバーに<br>いつも待機中", s5_s: "メニューバーに常駐。最近の結果もワンクリックで再コピーできます。",
+    s5_faces: "キャプチャのたびに、違う笑顔でお知らせ。",
+    mb_file: "ファイル", mb_edit: "編集", mb_view: "表示", mb_time: "金 10:30",
+    m_cap: "キャプチャしてOCR", m_h1: "光合成 植物は光エネルギーを…", m_h2: "本日のおすすめ フラットホ…", m_h3: "import SwiftUI; struct Co…",
+    m_more: "その他の結果を表示", m_set: "設定…", m_quit: "終了",
+    h_t1: "今日 10:29", h_t2: "今日 09:12", h_t3: "昨日 18:40", h_t4: "昨日 15:03",
+    h_1: "光合成 植物は光エネルギーを使って二酸化炭素と…", h_2: "本日のおすすめ フラットホワイト ¥550", copied_s: "コピー済み"
+  }
+};
+const q = new URLSearchParams(location.search);
+const lang = T[q.get("lang")] ? q.get("lang") : "en";
+const n = q.get("n") || "1";
+document.documentElement.lang = lang;
+document.querySelectorAll("[data-t]").forEach(el => {
+  const v = T[lang][el.dataset.t];
+  if (v !== undefined) el.innerHTML = v;
+});
+document.querySelectorAll("[data-sel]").forEach(el => {
+  const b = document.createElement("div");
+  b.className = "selbox"; b.style.inset = el.dataset.sel;
+  el.appendChild(b);
+});
+// Keep ⇧ ⌘ glyphs in the Latin system font even on CJK pages.
+document.querySelectorAll(".key, .menu .it span").forEach(e => e.lang = "en");
+document.getElementById("s" + n).classList.add("on");
+</script>
+</body>
+</html>
