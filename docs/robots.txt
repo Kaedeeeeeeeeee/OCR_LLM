@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kaedeeeeeeeeee.github.io/OCR_LLM/sitemap.xml
+Sitemap: https://cheeseocr.zhangshifeng.dev/sitemap.xml

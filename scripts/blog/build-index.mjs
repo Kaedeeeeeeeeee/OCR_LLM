@@ -255,7 +255,10 @@ function renderCard(post, locale) {
 
 function renderLangSwitcher(currentLocale) {
   return LOCALES.map((l) => {
-    const href = l === "en" ? "/OCR_LLM/blog/" : `/OCR_LLM/${l}/blog/`;
+    // Relative so it works both at a domain root and under a /<repo>/ path.
+    const root = currentLocale === "en" ? "../" : "../../";
+    const href =
+      l === currentLocale ? "./" : l === "en" ? `${root}blog/` : `${root}${l}/blog/`;
     const ariaCurrent = l === currentLocale ? ' aria-current="page"' : "";
     return `            <a href="${href}"${ariaCurrent} hreflang="${LOCALE_HREFLANG[l]}">${LOCALE_LABEL[l]}</a>`;
   }).join("\n");
