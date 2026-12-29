@@ -76,10 +76,9 @@ struct GeneralSettingsView: View {
             }
             
             Section {
-                Stepper("\("History Limit".localized): \(vm.config.maxHistory)", value: $vm.config.maxHistory, in: 1...100)
+                Stepper("\("History Limit".localized): \(vm.config.maxHistory)", value: $vm.config.maxHistory, in: AppConfig.historyLimitRange)
                 Button("Clear History & Cache".localized) {
-                    vm.lastResult = ""
-                    // potentially clear other history
+                    vm.clearHistory()
                 }
             } header: {
                 Text("Data".localized)

@@ -2,7 +2,9 @@ import Foundation
 import SwiftUI
 import Combine
 
-struct AppConfig: Codable {
+struct AppConfig: Codable, Equatable {
+    static let historyLimitRange = 1...100
+
     var autoCopy: Bool = true
     var showNotification: Bool = true
     var maxHistory: Int = 20
@@ -10,20 +12,37 @@ struct AppConfig: Codable {
     var mascotStyle: String? = nil
 }
 
+extension AppConfig {
+    /// Reads each field on its own, so a missing or invalid field falls back to its
+    /// default without discarding the rest of the user's settings.
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        self.init()
+        if let value = try? values.decode(Bool.self, forKey: .autoCopy) { autoCopy = value }
+        if let value = try? values.decode(Bool.self, forKey: .showNotification) { showNotification = value }
+        if let value = try? values.decode(Int.self, forKey: .maxHistory) {
+            maxHistory = min(max(value, Self.historyLimitRange.lowerBound), Self.historyLimitRange.upperBound)
+        }
+        mascotStyle = try? values.decode(String.self, forKey: .mascotStyle)
+    }
+}
+
 enum ConfigStore {
-    private static var url: URL {
+    static var defaultURL: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("CheeseOCR", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir.appendingPathComponent("config.json")
     }
 
-    static func load() -> AppConfig {
+    static func load(from url: URL = defaultURL) -> AppConfig {
         guard let data = try? Data(contentsOf: url) else { return AppConfig() }
         return (try? JSONDecoder().decode(AppConfig.self, from: data)) ?? AppConfig()
     }
 
-    static func save(_ cfg: AppConfig) { try? JSONEncoder().encode(cfg).write(to: url) }
+    static func save(_ cfg: AppConfig, to url: URL = defaultURL) {
+        try? JSONEncoder().encode(cfg).write(to: url, options: .atomic)
+    }
 }
 
 // MARK: - Localization (Merged from Localization.swift)
