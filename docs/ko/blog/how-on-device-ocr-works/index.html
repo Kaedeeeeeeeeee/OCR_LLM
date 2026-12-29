@@ -10,12 +10,12 @@
     <title>온디바이스 OCR은 어떻게 작동하나: Apple Vision 프레임워크 해설 — Cheese! OCR 블로그</title>
     <meta name="description" content="Apple Vision이 Mac 안에서 OCR을 처리하는 방식을 기술적으로 풀어봅니다. VNRecognizeTextRequest, Neural Engine, 네트워크 권한 제로 — 그리고 그 의미까지.">
 
-    <link rel="canonical" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/ko/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="en" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="zh-Hans" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/zh/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="ja" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/ja/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="ko" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/ko/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="x-default" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/blog/how-on-device-ocr-works/">
+    <link rel="canonical" href="https://cheeseocr.zhangshifeng.dev/ko/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="en" href="https://cheeseocr.zhangshifeng.dev/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://cheeseocr.zhangshifeng.dev/zh/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="ja" href="https://cheeseocr.zhangshifeng.dev/ja/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="ko" href="https://cheeseocr.zhangshifeng.dev/ko/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="x-default" href="https://cheeseocr.zhangshifeng.dev/blog/how-on-device-ocr-works/">
 
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
@@ -27,8 +27,8 @@
     <meta property="og:site_name" content="Cheese! OCR">
     <meta property="og:title" content="온디바이스 OCR은 어떻게 작동하나: Apple Vision 프레임워크 해설">
     <meta property="og:description" content="Apple Vision이 Mac 안에서 OCR을 처리하는 방식 — VNRecognizeTextRequest, Neural Engine, 네트워크 권한 제로.">
-    <meta property="og:url" content="https://kaedeeeeeeeeee.github.io/OCR_LLM/ko/blog/how-on-device-ocr-works/">
-    <meta property="og:image" content="https://kaedeeeeeeeeee.github.io/OCR_LLM/og-image.png">
+    <meta property="og:url" content="https://cheeseocr.zhangshifeng.dev/ko/blog/how-on-device-ocr-works/">
+    <meta property="og:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ko_KR">
@@ -38,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="온디바이스 OCR은 어떻게 작동하나: Apple Vision 프레임워크 해설">
     <meta name="twitter:description" content="Apple Vision이 Mac 안에서 OCR을 처리하는 방식과 Neural Engine의 역할, 클라우드 OCR과의 비교.">
-    <meta name="twitter:image" content="https://kaedeeeeeeeeee.github.io/OCR_LLM/og-image.png">
+    <meta name="twitter:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
 
     <script type="application/ld+json">
     {
@@ -49,21 +49,21 @@
       "author": {
         "@type": "Organization",
         "name": "Cheese! OCR",
-        "url": "https://kaedeeeeeeeeee.github.io/OCR_LLM/"
+        "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "publisher": {
         "@type": "Organization",
         "name": "Cheese! OCR",
-        "url": "https://kaedeeeeeeeeee.github.io/OCR_LLM/"
+        "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
       "dateModified": "2026-04-25",
-      "image": "https://kaedeeeeeeeeee.github.io/OCR_LLM/og-image.png",
-      "url": "https://kaedeeeeeeeeee.github.io/OCR_LLM/ko/blog/how-on-device-ocr-works/",
+      "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
+      "url": "https://cheeseocr.zhangshifeng.dev/ko/blog/how-on-device-ocr-works/",
       "inLanguage": "ko",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://kaedeeeeeeeeee.github.io/OCR_LLM/ko/blog/how-on-device-ocr-works/"
+        "@id": "https://cheeseocr.zhangshifeng.dev/ko/blog/how-on-device-ocr-works/"
       }
     }
     </script>
@@ -88,8 +88,8 @@
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Cheese! OCR", "item": "https://kaedeeeeeeeeee.github.io/OCR_LLM/ko/" },
-        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://kaedeeeeeeeeee.github.io/OCR_LLM/ko/blog/" },
+        { "@type": "ListItem", "position": 1, "name": "Cheese! OCR", "item": "https://cheeseocr.zhangshifeng.dev/ko/" },
+        { "@type": "ListItem", "position": 2, "name": "블로그", "item": "https://cheeseocr.zhangshifeng.dev/ko/blog/" },
         { "@type": "ListItem", "position": 3, "name": "온디바이스 OCR은 어떻게 작동하나: Apple Vision 프레임워크 해설" }
       ]
     }
@@ -100,10 +100,10 @@
     <nav class="article-nav">
         <a href="../" class="back-link">← 블로그</a>
         <div class="lang-switcher">
-            <a href="/OCR_LLM/blog/how-on-device-ocr-works/" hreflang="en">EN</a>
-            <a href="/OCR_LLM/zh/blog/how-on-device-ocr-works/" hreflang="zh-Hans">中文</a>
-            <a href="/OCR_LLM/ja/blog/how-on-device-ocr-works/" hreflang="ja">日本語</a>
-            <a href="/OCR_LLM/ko/blog/how-on-device-ocr-works/" aria-current="page" hreflang="ko">한국어</a>
+            <a href="../../../blog/how-on-device-ocr-works/" hreflang="en">EN</a>
+            <a href="../../../zh/blog/how-on-device-ocr-works/" hreflang="zh-Hans">中文</a>
+            <a href="../../../ja/blog/how-on-device-ocr-works/" hreflang="ja">日本語</a>
+            <a href="./" aria-current="page" hreflang="ko">한국어</a>
         </div>
     </nav>
 

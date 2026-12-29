@@ -10,12 +10,12 @@
     <title>设备端 OCR 是如何工作的：Apple Vision 框架解析 — Cheese! OCR 博客</title>
     <meta name="description" content="从技术角度拆解 Apple Vision 如何在 Mac 本地完成 OCR：VNRecognizeTextRequest、神经网络引擎、零网络权限——以及这些细节为什么重要。">
 
-    <link rel="canonical" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/zh/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="en" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="zh-Hans" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/zh/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="ja" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/ja/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="ko" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/ko/blog/how-on-device-ocr-works/">
-    <link rel="alternate" hreflang="x-default" href="https://kaedeeeeeeeeee.github.io/OCR_LLM/blog/how-on-device-ocr-works/">
+    <link rel="canonical" href="https://cheeseocr.zhangshifeng.dev/zh/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="en" href="https://cheeseocr.zhangshifeng.dev/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="zh-Hans" href="https://cheeseocr.zhangshifeng.dev/zh/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="ja" href="https://cheeseocr.zhangshifeng.dev/ja/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="ko" href="https://cheeseocr.zhangshifeng.dev/ko/blog/how-on-device-ocr-works/">
+    <link rel="alternate" hreflang="x-default" href="https://cheeseocr.zhangshifeng.dev/blog/how-on-device-ocr-works/">
 
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon-32.png">
@@ -27,8 +27,8 @@
     <meta property="og:site_name" content="Cheese! OCR">
     <meta property="og:title" content="设备端 OCR 是如何工作的：Apple Vision 框架解析">
     <meta property="og:description" content="从技术角度拆解 Apple Vision 如何在 Mac 本地完成 OCR：VNRecognizeTextRequest、神经网络引擎、零网络权限。">
-    <meta property="og:url" content="https://kaedeeeeeeeeee.github.io/OCR_LLM/zh/blog/how-on-device-ocr-works/">
-    <meta property="og:image" content="https://kaedeeeeeeeeee.github.io/OCR_LLM/og-image.png">
+    <meta property="og:url" content="https://cheeseocr.zhangshifeng.dev/zh/blog/how-on-device-ocr-works/">
+    <meta property="og:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="zh_CN">
@@ -38,7 +38,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="设备端 OCR 是如何工作的：Apple Vision 框架解析">
     <meta name="twitter:description" content="Apple Vision 如何在 Mac 本地完成 OCR，神经网络引擎为何重要，与云端 OCR 有何不同。">
-    <meta name="twitter:image" content="https://kaedeeeeeeeeee.github.io/OCR_LLM/og-image.png">
+    <meta name="twitter:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
 
     <script type="application/ld+json">
     {
@@ -49,21 +49,21 @@
       "author": {
         "@type": "Organization",
         "name": "Cheese! OCR",
-        "url": "https://kaedeeeeeeeeee.github.io/OCR_LLM/"
+        "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "publisher": {
         "@type": "Organization",
         "name": "Cheese! OCR",
-        "url": "https://kaedeeeeeeeeee.github.io/OCR_LLM/"
+        "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
       "dateModified": "2026-04-25",
-      "image": "https://kaedeeeeeeeeee.github.io/OCR_LLM/og-image.png",
-      "url": "https://kaedeeeeeeeeee.github.io/OCR_LLM/zh/blog/how-on-device-ocr-works/",
+      "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
+      "url": "https://cheeseocr.zhangshifeng.dev/zh/blog/how-on-device-ocr-works/",
       "inLanguage": "zh-Hans",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://kaedeeeeeeeeee.github.io/OCR_LLM/zh/blog/how-on-device-ocr-works/"
+        "@id": "https://cheeseocr.zhangshifeng.dev/zh/blog/how-on-device-ocr-works/"
       }
     }
     </script>
@@ -88,8 +88,8 @@
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Cheese! OCR", "item": "https://kaedeeeeeeeeee.github.io/OCR_LLM/zh/" },
-        { "@type": "ListItem", "position": 2, "name": "博客", "item": "https://kaedeeeeeeeeee.github.io/OCR_LLM/zh/blog/" },
+        { "@type": "ListItem", "position": 1, "name": "Cheese! OCR", "item": "https://cheeseocr.zhangshifeng.dev/zh/" },
+        { "@type": "ListItem", "position": 2, "name": "博客", "item": "https://cheeseocr.zhangshifeng.dev/zh/blog/" },
         { "@type": "ListItem", "position": 3, "name": "设备端 OCR 是如何工作的：Apple Vision 框架解析" }
       ]
     }
@@ -100,10 +100,10 @@
     <nav class="article-nav">
         <a href="../" class="back-link">← 博客</a>
         <div class="lang-switcher">
-            <a href="/OCR_LLM/blog/how-on-device-ocr-works/" hreflang="en">EN</a>
-            <a href="/OCR_LLM/zh/blog/how-on-device-ocr-works/" aria-current="page" hreflang="zh-Hans">中文</a>
-            <a href="/OCR_LLM/ja/blog/how-on-device-ocr-works/" hreflang="ja">日本語</a>
-            <a href="/OCR_LLM/ko/blog/how-on-device-ocr-works/" hreflang="ko">한국어</a>
+            <a href="../../../blog/how-on-device-ocr-works/" hreflang="en">EN</a>
+            <a href="./" aria-current="page" hreflang="zh-Hans">中文</a>
+            <a href="../../../ja/blog/how-on-device-ocr-works/" hreflang="ja">日本語</a>
+            <a href="../../../ko/blog/how-on-device-ocr-works/" hreflang="ko">한국어</a>
         </div>
     </nav>
 

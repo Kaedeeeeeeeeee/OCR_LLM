@@ -148,7 +148,7 @@ export const LOCALE_FOOTER = {
   },
 };
 
-export const SITE_URL = "https://kaedeeeeeeeeee.github.io/OCR_LLM";
+export const SITE_URL = "https://cheeseocr.zhangshifeng.dev";
 export const APP_STORE_URL = "https://apps.apple.com/app/cheese-ocr/id6760889131";
 export const CONTACT_EMAIL = "nicholaslck@icloud.com";
 

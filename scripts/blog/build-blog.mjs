@@ -73,10 +73,15 @@ function postUrl(locale, slug) {
   return `${SITE_URL}/${locale}/blog/${slug}/`;
 }
 
-/** Public site-relative URL (used in the lang-switcher) — must include base path. */
-function postSiteRelUrl(locale, slug) {
-  if (locale === "en") return `/OCR_LLM/blog/${slug}/`;
-  return `/OCR_LLM/${locale}/blog/${slug}/`;
+/**
+ * Relative URL from one locale's post to the same slug in another locale (lang-switcher).
+ * Relative so pages work both at a domain root and under a GitHub Pages /<repo>/ path.
+ */
+function postLangHref(fromLocale, toLocale, slug) {
+  if (fromLocale === toLocale) return "./";
+  // docs/blog/<slug>/ → ../../ is docs/;  docs/<locale>/blog/<slug>/ → ../../../ is docs/
+  const root = fromLocale === "en" ? "../../" : "../../../";
+  return toLocale === "en" ? `${root}blog/${slug}/` : `${root}${toLocale}/blog/${slug}/`;
 }
 
 /** Where the post directory lives on disk. */
@@ -334,7 +339,7 @@ ${hreflangLinks}
 
 function renderLangSwitcher(slug, currentLocale, slugIndex) {
   const items = LOCALES.filter((l) => slugIndex[l]?.[slug]).map((l) => {
-    const href = postSiteRelUrl(l, slug);
+    const href = postLangHref(currentLocale, l, slug);
     const ariaCurrent = l === currentLocale ? ' aria-current="page"' : "";
     return `            <a href="${href}"${ariaCurrent} hreflang="${LOCALE_HREFLANG[l]}">${LOCALE_LABEL[l]}</a>`;
   });

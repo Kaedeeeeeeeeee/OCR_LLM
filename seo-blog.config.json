@@ -1,6 +1,6 @@
 {
   "site": {
-    "url": "https://kaedeeeeeeeeee.github.io/OCR_LLM",
+    "url": "https://cheeseocr.zhangshifeng.dev",
     "contentDir": "content/blog",
     "locales": ["en", "zh", "ja", "ko"],
     "defaultLocale": "en"
