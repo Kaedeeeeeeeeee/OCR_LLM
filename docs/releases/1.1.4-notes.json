@@ -1,0 +1,5 @@
+{
+  "en-US": "Two fixes for your history and settings.\n- \"Clear History & Cache\" in Settings now really deletes your saved OCR history. Before, the entries stayed in the menu and on disk.\n- Changes you make in Settings, such as the history limit, auto-copy and the result popup, are now kept after you quit and reopen the app.",
+  "zh-Hans": "修复了历史记录和设置的两个问题。\n- 设置中的「清除历史记录与缓存」现在会真正删除已保存的识别历史。此前记录仍会留在菜单和磁盘上。\n- 在设置中所做的更改（如历史上限、自动复制、识别结果弹窗）现在会保存，退出并重新打开 App 后不再恢复默认。",
+  "ja": "履歴と設定に関する 2 つの問題を修正しました。\n- 設定の「履歴とキャッシュを消去」で、保存済みの認識履歴が実際に削除されるようになりました。これまではメニューとディスクに履歴が残っていました。\n- 履歴の上限、自動コピー、認識結果のポップアップなどの設定の変更が保存され、アプリを再起動しても元に戻らなくなりました。"
+}

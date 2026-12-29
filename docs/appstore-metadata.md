@@ -22,7 +22,7 @@ Press a keyboard shortcut, select an area, and the recognized text is copied to 
 
 **Key Features:**
 
-- Instant screen capture with a customizable hotkey
+- Instant screen capture with the ⇧⌘E keyboard shortcut
 - 100% on-device OCR powered by Apple Vision — no internet required
 - Supports English, Chinese, Japanese, and Korean
 - Auto-copy to clipboard — no extra steps
@@ -40,7 +40,7 @@ Cheese! OCR 让你瞬间提取屏幕上任何位置的文字。
 
 **主要功能：**
 
-- 自定义快捷键，一键截屏识别
+- 按快捷键 ⇧⌘E，一键截屏识别
 - 100% 本地 OCR，基于 Apple Vision，无需联网
 - 支持中文、英文、日文、韩文
 - 识别结果自动复制到剪贴板
@@ -58,7 +58,7 @@ Cheese! OCR は、画面上のあらゆるテキストを瞬時に抽出でき�
 
 **主な機能：**
 
-- カスタマイズ可能なホットキーで瞬時にスクリーンキャプチャ
+- ショートカットキー ⇧⌘E で瞬時にスクリーンキャプチャ
 - Apple Vision を活用した100%オンデバイス OCR — インターネット不要
 - 英語、中国語、日本語、韓国語に対応
 - クリップボードへ自動コピー
