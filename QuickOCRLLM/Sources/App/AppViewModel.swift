@@ -4,16 +4,25 @@ import AppKit
 
 @MainActor
 final class AppViewModel: ObservableObject {
-    @Published var config: AppConfig = ConfigStore.load()
+    @Published var config: AppConfig {
+        didSet { if config != oldValue { ConfigStore.save(config, to: configURL) } }
+    }
     @Published var lastResult: String = ""
     @Published var isCapturing: Bool = false
-    let history = HistoryStore()
+    let history: HistoryStore
+    private let configURL: URL
 
-    init() {
+    init(configURL: URL = ConfigStore.defaultURL, historyURL: URL = HistoryStore.defaultURL) {
+        self.configURL = configURL
+        config = ConfigStore.load(from: configURL)
+        history = HistoryStore(url: historyURL)
         history.load()
     }
 
-    func saveConfig() { ConfigStore.save(config) }
+    func clearHistory() {
+        lastResult = ""
+        history.clear()
+    }
 
     func startCaptureAndOCR() {
         guard !isCapturing else { return }
