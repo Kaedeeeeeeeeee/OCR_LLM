@@ -370,14 +370,15 @@
       "name": "Cheese! OCR",
       "description": "按下快捷键，框选 Mac 屏幕任意区域，识别的文字自动复制到剪贴板。基于 Apple Vision 100% 本地运行。",
       "url": "https://cheeseocr.zhangshifeng.dev/zh/",
+      "dateModified": "2026-12-29",
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Productivity",
-      "operatingSystem": "macOS 13 and later",
+      "operatingSystem": "macOS 14 and later",
       "inLanguage": ["zh-Hans", "en", "ja", "ko"],
       "offers": {
         "@type": "Offer",
-        "price": "5.99",
-        "priceCurrency": "USD",
+        "price": "38",
+        "priceCurrency": "CNY",
         "availability": "https://schema.org/InStock",
         "url": "https://apps.apple.com/app/cheese-ocr/id6760889131"
       },
@@ -395,11 +396,11 @@
         "https://cheeseocr.zhangshifeng.dev/screenshots/zh-Hans/slide5.png"
       ],
       "featureList": [
-        "自定义快捷键一键截屏识别",
+        "全局快捷键（Shift+Command+E）截屏识别",
         "基于 Apple Vision 100% 本地 OCR",
         "支持中文、英文、日文、韩文",
         "识别结果自动复制到剪贴板",
-        "OCR 历史记录，支持搜索",
+        "本机保留最近的 OCR 结果",
         "轻量菜单栏应用"
       ],
       "publisher": {
@@ -445,7 +446,7 @@
           "name": "和 macOS 自带的「实况文本」(Live Text) 有什么区别？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Live Text 只在少数系统应用（预览、照片、Safari）里可用。Cheese! OCR 通过全局快捷键，可以识别屏幕上任何位置的文字，包括视频播放器、会议软件、受保护的 PDF、远程桌面等任何场景。"
+            "text": "实况文本是免费的，在“预览”、“照片”、Safari 等支持它的应用里可用。Cheese! OCR 通过全局快捷键，可以识别屏幕上任何位置的文字，包括视频播放器、会议软件、受保护的 PDF、远程桌面等任何场景。"
           }
         },
         {
@@ -453,7 +454,7 @@
           "name": "需要什么版本的 macOS？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cheese! OCR 支持 macOS 13 Ventura 及以上版本，Apple Silicon 与 Intel 芯片 Mac 都可以使用。"
+            "text": "Cheese! OCR 支持 macOS 14 Sonoma 及以上版本，Apple Silicon 与 Intel 芯片 Mac 都可以使用。"
           }
         },
         {
@@ -461,7 +462,7 @@
           "name": "可以修改快捷键吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "可以。在应用设置里打开快捷键录制，按下任意组合即可自定义。默认快捷键是 ⇧⌘E。"
+            "text": "不可以。快捷键固定为 ⇧⌘E。"
           }
         },
         {
@@ -469,7 +470,7 @@
           "name": "我的截图会被上传到服务器吗？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "永远不会。截图仅在内存中通过 Apple Vision 处理，不会写入磁盘，更不会通过网络发送。应用没有任何网络权限。"
+            "text": "不会。识别在你的 Mac 上完成，应用没有网络权限。框选的区域会先写入一个临时文件，读取后由应用删除。"
           }
         }
       ]
@@ -496,7 +497,7 @@
             Cheese! OCR
             <span class="hero-subtitle">快速、私密的 Mac 截图识字工具</span>
         </h1>
-        <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta" aria-label="在 Mac App Store 下载 Cheese! OCR">
+        <a href="https://apps.apple.com/cn/app/id6760889131?pt=128653551&amp;ct=website&amp;mt=8" class="cta" aria-label="在 Mac App Store 下载 Cheese! OCR">
             <svg class="cta-icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
             在 Mac App Store 下载
         </a>
@@ -546,7 +547,7 @@
             <div class="feature-card">
                 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                 <h3>历史记录管理</h3>
-                <p>所有识别结果自动保存到历史列表，随时查看和搜索，不再丢失。</p>
+                <p>最近的识别结果（默认 20 条）保存在你的 Mac 上，点按即可再次拷贝。</p>
             </div>
         </div>
     </section>
@@ -594,7 +595,7 @@
                 <figure>
                     <picture>
                         <source srcset="../screenshots/zh-Hans/slide5.webp" type="image/webp">
-                        <img src="../screenshots/zh-Hans/slide5.png" alt="Cheese! OCR 菜单栏应用与可搜索的历史记录"
+                        <img src="../screenshots/zh-Hans/slide5.png" alt="Cheese! OCR 菜单栏应用与最近的历史记录"
                              loading="lazy" decoding="async" width="2560" height="1600">
                     </picture>
                     <figcaption>常驻菜单栏</figcaption>
@@ -642,7 +643,7 @@
             <div class="step">
                 <div class="step-number">1</div>
                 <h3>按下快捷键</h3>
-                <p>用自定义的全局快捷键触发截图。</p>
+                <p>按 ⇧⌘E 开始框选截图。</p>
             </div>
             <div class="step">
                 <div class="step-number">2</div>
@@ -675,19 +676,19 @@
             </details>
             <details class="faq-item">
                 <summary>和 macOS 自带的「实况文本」(Live Text) 有什么区别？</summary>
-                <div class="answer">Live Text 只在少数系统应用（预览、照片、Safari）里可用。Cheese! OCR 通过全局快捷键，可以识别屏幕上<em>任何位置</em>的文字，包括视频播放器、会议软件、受保护的 PDF、远程桌面等任何场景。</div>
+                <div class="answer">实况文本是免费的，在“预览”、“照片”、Safari 等支持它的应用里可用。Cheese! OCR 通过全局快捷键，可以识别屏幕上<em>任何位置</em>的文字，包括视频播放器、会议软件、受保护的 PDF、远程桌面等任何场景。</div>
             </details>
             <details class="faq-item">
                 <summary>需要什么版本的 macOS？</summary>
-                <div class="answer">Cheese! OCR 支持 macOS 13 Ventura 及以上版本，Apple Silicon 与 Intel 芯片 Mac 都可以使用。</div>
+                <div class="answer">Cheese! OCR 支持 macOS 14 Sonoma 及以上版本，Apple Silicon 与 Intel 芯片 Mac 都可以使用。</div>
             </details>
             <details class="faq-item">
                 <summary>可以修改快捷键吗？</summary>
-                <div class="answer">可以。在应用设置里打开快捷键录制，按下任意组合即可自定义。默认快捷键是 ⇧⌘E。</div>
+                <div class="answer">不可以。快捷键固定为 ⇧⌘E。</div>
             </details>
             <details class="faq-item">
                 <summary>我的截图会被上传到服务器吗？</summary>
-                <div class="answer">永远不会。截图仅在内存中通过 Apple Vision 处理，不会写入磁盘，更不会通过网络发送。应用没有任何网络权限。</div>
+                <div class="answer">不会。识别在你的 Mac 上完成，应用没有网络权限。框选的区域会先写入一个临时文件，读取后由应用删除。</div>
             </details>
         </div>
     </section>

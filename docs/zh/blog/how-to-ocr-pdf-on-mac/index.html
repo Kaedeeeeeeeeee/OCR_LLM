@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/zh/blog/how-to-ocr-pdf-on-mac/",
       "inLanguage": "zh-Hans",
@@ -77,7 +77,7 @@
         { "@type": "Question", "name": "为什么这份 PDF 没法选中文字？", "acceptedAnswer": { "@type": "Answer", "text": "几乎可以肯定是扫描版 PDF——每一页都只是一张图片，文件里没有任何文字数据。最快的判断方法：按 Cmd+F 搜一个你能在画面上看到的词，如果搜不到，说明文件没有文字层，必须先做 OCR 才能选中、复制和搜索。" } },
         { "@type": "Question", "name": "Cheese! OCR 会改我的 PDF 文件吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。Cheese! OCR 完全在屏幕层面工作——按下快捷键，框选屏幕上的一块区域，识别结果直接进剪贴板。原 PDF 文件不会被打开、修改或上传。而且这款 App 在 App Store 沙盒里没有任何网络权限，技术上就传不出去。" } },
         { "@type": "Question", "name": "ocrmypdf 能处理多语言混排的 PDF 吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。用 -l 参数把多个 Tesseract 语言代码用加号拼起来，比如 -l eng+chi_sim+jpn+kor。前提是对应的语言包都已经装上；用 Homebrew 的话，brew install tesseract-lang 一般就覆盖了常用语种。叠太多会拖慢识别速度，建议只列 PDF 里实际出现的语种。" } },
-        { "@type": "Question", "name": "Apple 预览的实况文本能用来做整本 PDF 的 OCR 吗？", "acceptedAnswer": { "@type": "Answer", "text": "不太行。实况文本是在你当前看的那一页上识别文字，它不会把识别结果写回 PDF 文件。换言之，下次再打开同一个文件、或者把文件发给同事，Cmd+F 仍然搜不到东西。要让整本文档变得可搜索，得用 ocrmypdf、PDFPen Pro 这类会把文字层写进文件的工具。" } },
+        { "@type": "Question", "name": "Apple 预览的实况文本能用来做整本 PDF 的 OCR 吗？", "acceptedAnswer": { "@type": "Answer", "text": "实况文本适合从当前页面拷贝一小段，它不会改变文件本身。要让整份 PDF 可以搜索，在“预览”里选取“文件”>“导出”，选择“嵌入文本”，然后存储。文件很多时，用 ocrmypdf 更方便。" } },
         { "@type": "Question", "name": "云端 OCR 服务会不会更快？", "acceptedAnswer": { "@type": "Answer", "text": "有时候会，特别是文件很大、Mac 又比较老的时候。但代价是把每一页 PDF 都传到云端。对合同、病历、内部资料这类敏感内容，本地路径（ocrmypdf、Cheese! OCR）让文件留在自己电脑上，通常是更稳妥的选择。" } }
       ]
     }
@@ -147,7 +147,7 @@
 
         <p>从 macOS 13 Ventura 起，Apple 的实况文本（Live Text）支持在 PDF 页面上识别文字了。在预览里打开扫描版 PDF，鼠标悬停到一块文字上，光标变成 I-beam，就能拖选、复制。这是真有用的能力，临时"从扫描页里抠一句话"的场景，效果不错。</p>
 
-        <p>但有两个需要诚实交代的局限。第一，实况文本只在你当前看到的那一页上工作，没办法批量处理 200 页扫描报告，也没办法让整份文件可搜索。第二，实况文本不会把识别结果写回 PDF 文件——关掉文档、发给同事、换台 Mac 打开，Cmd+F 还是搜不到。它是"看的时候帮你识"，不是"改文件"。</p>
+        <p>有一点需要注意：用实况文本选中文字不会改变 PDF 文件，发给同事后，对方仍然搜不到内容。要让整份文件可以搜索，请使用<a href="https://support.apple.com/zh-cn/guide/preview/prvw1ddb1cdf/mac" rel="noopener">“预览”的“嵌入文本”</a>：选取“文件”&gt;“导出”，选择“嵌入文本”，然后存储。如果文稿里的文字之前已经识别过，这个选项不会出现。</p>
 
         <h2>方法二：Cheese! OCR——抠片段最快</h2>
 
@@ -242,7 +242,7 @@
                 <tr>
                     <td>Cheese! OCR</td>
                     <td>从扫描 PDF 里抠片段、引文、表格</td>
-                    <td>$5.99 一次性买断</td>
+                    <td>¥38 一次性买断</td>
                     <td>本地、零网络权限</td>
                     <td>每段几秒</td>
                 </tr>
@@ -303,7 +303,7 @@
         <details class="faq-item">
             <summary>Apple 预览的实况文本能用来做整本 PDF 的 OCR 吗？</summary>
             <div class="answer">
-                <p>不太行。实况文本是在你当前看的那一页上识别文字，临时复制一段没问题，但它不会把识别结果写回 PDF 文件。下次打开同一份文件、或者把文件发给同事，Cmd+F 仍然搜不到东西。要让整本变得可搜索，得用 ocrmypdf、PDFPen Pro 这类会把文字层写进文件的工具。</p>
+                <p>实况文本适合从当前页面拷贝一小段，它不会改变文件本身。要让整份 PDF 可以搜索，在“预览”里选取“文件”&gt;“导出”，选择“嵌入文本”，然后存储。文件很多时，用 ocrmypdf 更方便。</p>
             </div>
         </details>
         <details class="faq-item">
@@ -317,8 +317,9 @@
     <section class="article-cta">
         <div class="cta-card">
             <h2>试试 Cheese! OCR</h2>
-            <p>如果你日常的 PDF 痛点是"我要把这一段马上贴进剪贴板"——这正是 Cheese! OCR 的设计目标。$5.99 一次性买断、纯本地运行、不订阅、不上传。</p>
+            <p>如果你日常的 PDF 痛点是"我要把这一段马上贴进剪贴板"——这正是 Cheese! OCR 的设计目标。¥38 一次性买断、纯本地运行、不订阅、不上传。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">在 Mac App Store 试用 Cheese! OCR</a>
+            <p class="cta-more"><a href="../../">了解这款 Mac OCR 工具</a></p>
         </div>
     </section>
 

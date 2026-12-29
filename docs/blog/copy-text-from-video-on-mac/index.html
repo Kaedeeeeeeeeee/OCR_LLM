@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/blog/copy-text-from-video-on-mac/",
       "inLanguage": "en",
@@ -170,14 +170,14 @@
 
         <ol>
             <li><strong>Pause the video.</strong> Hit space. Give the player a beat to settle.</li>
-            <li><strong>Trigger the OCR hotkey.</strong> Default in Cheese! OCR is ⇧⌘E. The screen dims and a crosshair appears.</li>
+            <li><strong>Trigger the OCR hotkey.</strong> In Cheese! OCR it's ⇧⌘E. A crosshair appears.</li>
             <li><strong>Drag-select the region with the text.</strong> The terminal window in the tutorial, the bullet on the slide, the Q&A panel on the webinar — whatever you need.</li>
             <li><strong>Paste.</strong> The recognized text is on your clipboard. Cmd+V into your notes, your code editor, your Slack reply.</li>
         </ol>
 
         <p>This works regardless of player because Cheese! OCR doesn't ask the browser, the video element, or the meeting client what they're showing. It uses the macOS screen capture API to grab pixels off the display and runs Apple Vision on those pixels locally. From the OS's perspective it's the same operation as ⇧⌘4 — anything that draws to the screen and isn't actively DRM-protected can be captured and OCR'd.</p>
 
-        <p>Two practical consequences worth flagging. First, this is on-device. Apple Vision runs entirely on your Mac, the captured frame never leaves your machine, and Cheese! OCR has no network entitlements at all. That matters more than usual when you're reading from confidential meeting recordings or unreleased course material. Second, you keep a history. Cheese! OCR stores recent recognitions in a searchable list, so if you OCR'd four consecutive code snippets out of a tutorial, you don't have to lose the earlier ones to capture the latest.</p>
+        <p>Two practical consequences worth flagging. First, this is on-device. Apple Vision runs entirely on your Mac, the captured frame never leaves your machine, and Cheese! OCR has no network entitlements at all. That matters more than usual when you're reading from confidential meeting recordings or unreleased course material. Second, you keep a history. Cheese! OCR keeps your recent results in a list, so if you OCR'd four consecutive code snippets out of a tutorial, you don't have to lose the earlier ones to capture the latest.</p>
 
         <h2>Real use cases this fixes</h2>
 
@@ -211,7 +211,7 @@
 
         <p><strong>Zoom the player before pausing if the text is tiny.</strong> Most browsers honor Cmd+Plus on YouTube and other web players. A single zoom step often takes 12px caption text up to 18px and dramatically improves OCR accuracy.</p>
 
-        <p><strong>Use the OCR history for multi-frame captures.</strong> Long code blocks frequently span more than one frame. Capture each frame as you reach it; Cheese! OCR keeps every recognition in a searchable list, so you can stitch them together in your editor afterward without losing intermediate captures.</p>
+        <p><strong>Use the OCR history for multi-frame captures.</strong> Long code blocks frequently span more than one frame. Capture each frame as you reach it; Cheese! OCR keeps your recent results in a list (20 by default), so you can stitch them together in your editor afterward without losing intermediate captures.</p>
 
         <p><strong>Switch to closed captions when they exist.</strong> If the video has CC and you only need the spoken content, captions are always going to be more accurate than OCR'ing burned-in subtitles. OCR on video frames is the right tool for on-screen text the captions don't include — code, slide bullets, chat panels, screen-shared documents — not for replacing transcripts.</p>
 
@@ -260,6 +260,7 @@
             <h2>Try Cheese! OCR</h2>
             <p>Global-hotkey OCR for any video, in any player. 100% on-device with Apple Vision, no network entitlements, $5.99 one-time on the Mac App Store.</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <p class="cta-more"><a href="../../">What this Mac OCR app does</a></p>
         </div>
     </section>
 

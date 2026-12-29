@@ -4,6 +4,7 @@ description: "Zoom 회의 창에서 macOS 라이브 텍스트가 작동하지 �
 slug: how-to-ocr-from-zoom-meetings-on-mac
 locale: ko
 date: 2026-04-29
+updated: 2026-12-29
 category: How-to
 read_min: 9
 tags: ["Mac OCR", "Zoom", "Microsoft Teams", "Google Meet", "Webex", "화상 회의", "스크린샷 OCR"]
@@ -14,7 +15,7 @@ key_facts:
   - "Apple ships ScreenCaptureKit since macOS 12.3 (April 2022) for low-overhead screen capture"
   - "When a meeting host enables DRM screen-protection, Cmd+Shift+4 screenshots return a black rectangle — set by the host, not the meeting app"
   - "Cheese! OCR uses the Screen Recording permission to read screen pixels; macOS prompts for it on first hotkey use"
-  - "Cheese! OCR's default hotkey is Shift+Command+E and is configurable in Settings"
+  - "Cheese! OCR's hotkey is Shift+Command+E (fixed)"
   - "Cheese! OCR is built on the Apple Vision framework — same engine as Live Text"
   - "In ordinary meetings without DRM, Cheese! OCR / Text Sniper / similar Vision-based tools recognize on-screen text fine"
   - "Apple Vision auto-detects English, Simplified Chinese, Traditional Chinese, Japanese, Korean — no manual language switch"
@@ -56,7 +57,7 @@ Zoom, Teams, Meet, Webex는 각각 자체적인 텍스트 저장 기능을 제�
 
 ## 방법 3: Cheese! OCR 사용하기
 
-Cheese! OCR은 단축키 하나로 화면의 텍스트를 즉시 인식하는 도구입니다. 기본 단축키는 Shift+Command+E이며, 설정에서 변경할 수 있습니다. 단축키를 누르면 화면에 선택 영역이 나타나고, 드래그하여 텍스트를 선택하면 자동으로 클립보드에 복사됩니다. 이 과정은 약 2초밖에 걸리지 않으며, 근육 기억이 형성되면 더욱 빨라집니다. Cheese! OCR은 Apple Vision 프레임워크를 기반으로 하므로, 라이브 텍스트와 동일한 엔진을 사용합니다. 영어, 중국어 간체, 중국어 번체, 일본어, 한국어를 자동으로 감지하며, 별도의 언어 전환이 필요 없습니다. 모든 처리는 기기 내에서 이루어지며, 샌드박스는 네트워크 권한을 전혀 선언하지 않았으므로 개인 정보가 외부로 유출될 염려가 없습니다.
+Cheese! OCR은 단축키 하나로 화면의 텍스트를 즉시 인식하는 도구입니다. 단축키는 Shift+Command+E입니다. 단축키를 누르면 화면에 선택 영역이 나타나고, 드래그하여 텍스트를 선택하면 자동으로 클립보드에 복사됩니다. 이 과정은 약 2초밖에 걸리지 않으며, 근육 기억이 형성되면 더욱 빨라집니다. Cheese! OCR은 Apple Vision 프레임워크를 기반으로 하므로, 라이브 텍스트와 동일한 엔진을 사용합니다. 영어, 중국어 간체, 중국어 번체, 일본어, 한국어를 자동으로 감지하며, 별도의 언어 전환이 필요 없습니다. 모든 처리는 기기 내에서 이루어지며, 샌드박스는 네트워크 권한을 전혀 선언하지 않았으므로 개인 정보가 외부로 유출될 염려가 없습니다.
 
 ## 세 가지 방법 비교
 

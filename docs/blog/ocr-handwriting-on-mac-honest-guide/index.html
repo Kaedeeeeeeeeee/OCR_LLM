@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 
-    <title>Handwriting OCR on Mac: An Honest Guide to What Works and What Doesn't — Cheese! OCR Blog</title>
-    <meta name="description" content="What Apple Vision can and can't read in handwritten notes, why cursive Chinese fails, and which tools actually help when Live Text gives up.">
+    <title>Handwriting OCR on Mac: What Works and What Doesn't</title>
+    <meta name="description" content="Yes, a Mac can turn handwriting into text. Start with Preview, which is free. See real results for cursive English and Japanese notes, and what to use when it fails.">
 
     <link rel="canonical" href="https://cheeseocr.zhangshifeng.dev/blog/ocr-handwriting-on-mac-honest-guide/">
     <link rel="alternate" hreflang="en" href="https://cheeseocr.zhangshifeng.dev/blog/ocr-handwriting-on-mac-honest-guide/">
@@ -26,18 +26,19 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cheese! OCR">
     <meta property="og:title" content="Handwriting OCR on Mac: An Honest Guide to What Works and What Doesn't">
-    <meta property="og:description" content="What Apple Vision can and can't read in handwritten notes, why cursive Chinese fails, and which tools actually help when Live Text gives up.">
+    <meta property="og:description" content="Yes, a Mac can turn handwriting into text. Start with Preview, which is free. See real results for cursive English and Japanese notes, and what to use when it fails.">
     <meta property="og:url" content="https://cheeseocr.zhangshifeng.dev/blog/ocr-handwriting-on-mac-honest-guide/">
     <meta property="og:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_US">
     <meta property="article:published_time" content="2026-04-29">
+    <meta property="article:modified_time" content="2026-12-29">
     <meta property="article:author" content="Cheese! OCR Team">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Handwriting OCR on Mac: An Honest Guide to What Works and What Doesn't">
-    <meta name="twitter:description" content="What Apple Vision can and can't read in handwritten notes, why cursive Chinese fails, and which tools actually help when Live Text gives up.">
+    <meta name="twitter:description" content="Yes, a Mac can turn handwriting into text. Start with Preview, which is free. See real results for cursive English and Japanese notes, and what to use when it fails.">
     <meta name="twitter:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
 
     <script type="application/ld+json">
@@ -45,7 +46,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Handwriting OCR on Mac: An Honest Guide to What Works and What Doesn't",
-  "description": "What Apple Vision can and can't read in handwritten notes, why cursive Chinese fails, and which tools actually help when Live Text gives up.",
+  "description": "Yes, a Mac can turn handwriting into text. Start with Preview, which is free. See real results for cursive English and Japanese notes, and what to use when it fails.",
   "author": {
     "@type": "Organization",
     "name": "Cheese! OCR",
@@ -57,7 +58,7 @@
     "url": "https://cheeseocr.zhangshifeng.dev/"
   },
   "datePublished": "2026-04-29",
-  "dateModified": "2026-04-29",
+  "dateModified": "2026-12-29",
   "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
   "url": "https://cheeseocr.zhangshifeng.dev/blog/ocr-handwriting-on-mac-honest-guide/",
   "inLanguage": "en",
@@ -78,7 +79,15 @@
       "name": "Can Live Text read my handwritten notes from a whiteboard photo?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on the handwriting style. If your notes are in English and written in clear print letters with good contrast, Live Text may recognize some words. Cursive, messy handwriting, or non-Latin scripts will likely fail. For dense handwritten notes, Apple Notes' 'Search Handwriting' feature is a better bet."
+        "text": "Often, if the letters are clear and the photo is sharp and evenly lit. Open the photo in Preview and try to select the writing. If nothing can be selected, retake the photo straight on, without glare, and closer to the board."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a Mac read cursive handwriting?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Partly. In our test on a cursive note from 1918, most ordinary words were readable, but surnames and a phone number came out wrong. Treat the output as a draft to correct."
       }
     },
     {
@@ -86,7 +95,7 @@
       "name": "Does Cheese! OCR handle handwriting better than Live Text?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cheese! OCR uses the same Apple Vision framework as Live Text, so it inherits the same strengths and limitations. It can recognize some printed English handwriting, but cursive and non-Latin scripts remain unreliable. The main advantage of Cheese! OCR is convenience — you can trigger it from anywhere with a hotkey, rather than opening a specific app."
+        "text": "Don't expect better accuracy. Cheese! OCR uses Apple's on-device text recognition, so it struggles with the same messy writing. The difference is where it works: press Shift+Command+E and select any area of the screen, in any app."
       }
     },
     {
@@ -94,7 +103,7 @@
       "name": "What's the best tool for OCR on old handwritten letters or archival documents?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "For archive-quality handwriting OCR, Transkribus is the dedicated tool. It's research-grade and uses specialized models trained on historical handwriting. The free tier is limited, but it's far more accurate than Apple Vision for cursive or faded ink. GoodNotes and Notability also have their own handwriting models that work well for cursive English notes."
+        "text": "Transkribus is built for historical handwriting. Every user gets 50 free credits a month, and one handwritten page costs one credit. It runs online, so you upload the pages."
       }
     },
     {
@@ -102,7 +111,7 @@
       "name": "How can I improve handwriting OCR results without switching tools?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Start with the photo quality. Good lighting, sharp focus, and high contrast between ink and background make the biggest difference. Avoid shadows, glare, or wrinkled paper. Scanning with a flatbed scanner or using Apple Notes' 'Scan Documents' feature often yields better results than a phone photo. These improvements help more than any tool switch."
+        "text": "Improve the photo first. Use even light, hold the camera parallel to the page, fill the frame with the writing, and avoid shadows. Then recognize a few lines at a time instead of the whole page."
       }
     }
   ]
@@ -151,61 +160,145 @@
         <h1>Handwriting OCR on Mac: An Honest Guide to What Works and What Doesn't</h1>
         <p class="article-meta">
         <time datetime="2026-04-29">April 29, 2026</time>
-            · 9 min read
+            · Updated <time datetime="2026-12-29">December 29, 2026</time>
+            · 6 min read
         </p>
     </header>
 
     <aside class="tldr">
         <strong>TL;DR</strong>
-        Apple Vision handles printed text well, but handwriting recognition is a different story. Live Text on macOS 14 Sonoma can read some English print-style handwriting, but it struggles with cursive and most non-Latin scripts. Chinese cursive, Japanese freehand, and Korean handwriting are essentially unrecognizable. Apple Notes' dedicated handwriting search model works better for dense handwritten notes, and third-party apps like GoodNotes and Transkribus fill specific gaps. The practical takeaway: improve your photo quality first, then pick the tool that matches your handwriting style and language.
+        Yes, your Mac can turn handwriting into text, and you can try it for free. Open the photo in Preview, drag across the writing, and copy it. Clear handwriting on horizontal lines often comes out mostly right, including some cursive English and Japanese. Names, numbers, and messy or vertical writing are where it fails, so check the result against the original.
     </aside>
 
+    <p class="article-quick-cta">
+        Handwriting stuck in an app where you can't select it? Cheese! OCR reads any area of your screen, with the same limits on messy writing described here.
+        <a href="https://apps.apple.com/app/id6760889131?pt=128653551&amp;ct=guide_handwriting&amp;mt=8">Try Cheese! OCR — Mac App Store</a>
+    </p>
+
     <article class="article-body">
-<p>You snap a photo of a whiteboard full of meeting notes, or scan a handwritten letter from a relative. You expect to copy the text and move on. Instead, you get gibberish, or nothing at all. Handwriting OCR on a Mac is a different beast from printed text, and the gap between what you hope for and what you get can be frustrating.</p>
-<p>Apple Vision, the framework behind Live Text and Cheese! OCR, is trained primarily on printed text. Handwriting recognition is a secondary capability, and it shows. The results vary wildly depending on the language, the writing style, and the quality of the image. This guide walks through what actually works, what doesn't, and where to turn when Live Text gives up.</p>
-<h2 id="background--whats-actually-happening">Background — what's actually happening</h2>
-<p>Apple Vision's handwriting recognition is not a single model. It's a set of models optimized for different scripts and styles. For English, the model can handle some print-style handwriting — think neat block letters on a whiteboard or a sticky note. But cursive, where letters connect and vary in shape, is a different problem. The model wasn't trained on enough cursive samples to generalize well.</p>
-<p>For non-Latin scripts, the situation is worse. Chinese cursive (草书 / 行书) recognition rate with Apple Vision is near zero. The model can't distinguish the flowing strokes from noise. Japanese tegaki (手書き) printed-style works partially, but freehand and cursive are not reliable. Korean handwriting (손글씨) follows the same pattern — printed forms recognize, freehand does not. The underlying issue is that Apple Vision's training data skews heavily toward printed text in Latin scripts, leaving handwriting as an afterthought.</p>
-<p>Recognition rate also depends on legibility, ink-to-background contrast, and lighting in the photo. A well-lit, high-contrast image of neat print will work. A dim photo of cursive on a wrinkled napkin will not. These factors matter more than the specific tool you use.</p>
+<p>You snap a photo of a whiteboard full of meeting notes, or scan a handwritten letter from a relative. You expect to copy the text and move on. Sometimes that works. Sometimes you get gibberish, or nothing at all.</p>
+<p>Here is how to try it with what's already on your Mac, what we got when we tested it, and where to turn when it fails.</p>
+<h2 id="try-this-first-copy-handwriting-in-preview">Try this first: copy handwriting in Preview</h2>
+<ol>
+<li>Open the photo in Preview.</li>
+<li>Hold the pointer over the writing and drag to select it. If you can't select anything, choose <strong>Tools > Text Selection</strong>.</li>
+<li>Control-click the selection and choose <strong>Copy Text</strong>.</li>
+<li>Paste it into a document and compare it with the original.</li>
+</ol>
+<p>The same feature, Live Text, works in Photos too. It isn't available in every language or region.</p>
+<h2 id="what-actually-works-two-real-examples">What actually works: two real examples</h2>
+<p>We ran two handwritten images through Apple Vision, Apple's text recognition framework, on macOS 27.2 with the settings Cheese! OCR uses. This is one run on two images, not a benchmark, but it shows the kind of mistakes to expect.</p>
+<p><strong>Cursive English, pen on lined paper, 1918</strong> (<a href="https://commons.wikimedia.org/wiki/File:Handwritten_note,_ca._1918_December_-_DPLA_-_65285abb9b084add5d8d6ea988e22400.jpg">image</a>)</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Recognized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mr. Thompson City #4658</td>
+<td>M. Thompen At 4 658</td>
+</tr>
+<tr>
+<td>Mr. Ames, Regional Director #39</td>
+<td>Mr. Ames, Reginal Direstor #39</td>
+</tr>
+<tr>
+<td>Mr. Rogers, Finance Dept. #39</td>
+<td>Mr. Mops, Finance Dept. #39</td>
+</tr>
+<tr>
+<td>Mr. Hazzard, Religious Dept. #39</td>
+<td>Mr: Hazzard, Religions Dopt, ¥39</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Everyday Japanese handwriting, red pen in a notebook</strong> (<a href="https://commons.wikimedia.org/wiki/File:%E7%B4%84%E6%9D%9F%E3%81%AF%E7%B4%84%E6%9D%9F%E3%81%A7%E3%81%99_(6731401081).jpg">image</a>)</p>
+<table>
+<thead>
+<tr>
+<th>Written</th>
+<th>Recognized</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ないのかな？</td>
+<td>1いのかてよ？</td>
+</tr>
+<tr>
+<td>朝、きちんとお父さんに説明してね。</td>
+<td>朝、きちんとお父さんに説明してね。</td>
+</tr>
+<tr>
+<td>それまでは、約束通り</td>
+<td>それまでは、新東通り</td>
+</tr>
+<tr>
+<td>説明を聞いてから考えます。</td>
+<td>説明を開いてから考えます。</td>
+</tr>
+</tbody>
+</table>
+<p>Two things stand out. Ordinary words survive, because the software can lean on context. Names and numbers don't, and the mistakes look plausible: "Rogers" became "Mops", and 約束 (promise) became 新東, which isn't a word. Always check those by eye.</p>
+<p>Vertical writing did much worse. <a href="https://commons.wikimedia.org/wiki/File:Diary_-Japan.jpg">A photo of a child's vertical Japanese diary</a> in pencil returned a single character.</p>
 <h2 id="practical-considerations">Practical considerations</h2>
-<p>When you need to OCR handwriting, the first question is: what kind of handwriting? If it's English print-style on a whiteboard or a sticky note, Live Text in macOS 14 Sonoma may work. Try it. Open the image in Preview, hover over the text, and see if the cursor turns into a text caret. If it does, you're in luck.</p>
-<p>If it doesn't, or if you're dealing with cursive or a non-Latin script, you have options:</p>
+<p>The photo matters more than most people expect. Before you switch tools:</p>
 <ul>
-<li><strong>Apple Notes' 'Search Handwriting' feature</strong> uses a different model tuned specifically for handwriting. It works better than Live Text for dense handwritten notes. Scan the document using the 'Scan Documents' feature in Apple Notes, and the resulting PDF will be searchable via the same handwriting model.</li>
-<li><strong>GoodNotes and Notability</strong> use their own handwriting recognition models. They are often more accurate for cursive English, because they were trained on handwriting data from note-taking scenarios.</li>
-<li><strong>Transkribus</strong> is the dedicated tool for archive-quality handwriting OCR. It's research-grade and handles historical documents, faded ink, and cursive scripts that consumer tools can't touch. The free tier is limited, but it's the best option for serious archival work.</li>
+<li><strong>Light:</strong> even light, no shadow from your hand or phone, no glare on a whiteboard.</li>
+<li><strong>Angle:</strong> hold the camera parallel to the page so the lines run straight.</li>
+<li><strong>Size:</strong> fill the frame. Two close photos beat one distant photo.</li>
+<li><strong>Contrast:</strong> dark pen on white paper is easier than pencil.</li>
+<li><strong>Amount:</strong> select a few lines at a time, so mistakes are easier to spot.</li>
 </ul>
-<p>Cheese! OCR uses Apple Vision, so it inherits the same strengths and limits. Printed handwriting may work, cursive will not. The main advantage is convenience — you can trigger it from anywhere with a hotkey, rather than opening a specific app.</p>
 <h2 id="when-the-built-in-tool-is-enough-vs-when-it-isnt">When the built-in tool is enough vs when it isn't</h2>
-<p>If you only OCR handwriting occasionally, and it's English print-style on a well-lit surface, Live Text is free, fast, and right there. Stop reading and use the tool you already have. Apple Notes' handwriting search is also a solid option for dense notes, and it's built into every Mac.</p>
-<p>If you need to OCR cursive English, non-Latin scripts, or historical documents, the built-in tools will disappoint. GoodNotes or Notability are worth the investment for cursive notes. Transkribus is the only real option for archival work. And for everything else — improve your photo quality first. Good lighting, sharp focus, and high contrast help far more than switching tools.</p>
+<p>If you want the words from a photo now and then, Preview is free and already there. Stop reading and use it.</p>
+<p>If you only need to <strong>find</strong> a note later, you may not need to convert it at all. Search in the Notes app on Mac covers handwritten text in your notes and text inside scanned documents you've attached.</p>
+<p>If you <strong>write notes on an iPad</strong>, look at the note-taking app itself. <a href="https://support.goodnotes.com/hc/en-us/articles/7353727932047-Handwriting-Recognition-and-Search-Languages-in-Goodnotes">Goodnotes</a> and <a href="https://intercom.help/notability/en-us/articles/16300114-handwriting-and-math-conversion">Notability</a> both recognize handwriting you write in the app, and both list English, Japanese, Korean, and Chinese as supported languages.</p>
+<p>If you have <strong>old letters or archives</strong>, use <a href="https://www.transkribus.org/credits">Transkribus</a>. It is made for historical handwriting. You get 50 free credits a month, and a handwritten page costs one credit. Your pages are uploaded, so consider that for private papers.</p>
+<p>If the handwriting is <strong>inside another app</strong>, such as a video call, a chat window, or a web page where you can't select anything, a screen OCR tool helps. That's what we make: <a href="../../">Cheese! OCR, a Mac OCR app</a>. Press Shift+Command+E, drag over the writing, and the text is on your clipboard. Everything is processed on your Mac. It won't read writing that Apple's recognition can't read.</p>
 <h2 id="a-short-checklist">A short checklist</h2>
 <ol>
-<li>Start with the photo quality — good lighting, sharp focus, high contrast between ink and background.</li>
-<li>Try Live Text in Preview or Photos for English print-style handwriting.</li>
-<li>Use Apple Notes' 'Scan Documents' feature for dense handwritten notes.</li>
-<li>Switch to GoodNotes or Notability for cursive English handwriting.</li>
-<li>Use Transkribus for archival or historical documents with faded ink or cursive scripts.</li>
+<li>Start with the photo quality: good light, straight angle, writing that fills the frame.</li>
+<li>Try selecting the text in Preview or Photos.</li>
+<li>Check every name, number, and date against the original.</li>
+<li>If you only need to search, keep the scan in Apple Notes.</li>
+<li>For iPad notes, use the recognition in Goodnotes or Notability.</li>
+<li>For historical documents, use Transkribus.</li>
 </ol>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Apple Support: <a href="https://support.apple.com/guide/preview/interact-with-text-in-a-photo-prvw625a5b2c/mac">Interact with text in a photo using Live Text in Preview on Mac</a></li>
+<li>Apple Support: <a href="https://support.apple.com/guide/notes/search-your-notes-not18ab658ed/mac">Search your notes on Mac</a></li>
+<li>Goodnotes: <a href="https://support.goodnotes.com/hc/en-us/articles/7353727932047-Handwriting-Recognition-and-Search-Languages-in-Goodnotes">Handwriting recognition and search languages</a></li>
+<li>Notability: <a href="https://intercom.help/notability/en-us/articles/16300114-handwriting-and-math-conversion">Handwriting and math conversion</a></li>
+<li>Transkribus: <a href="https://www.transkribus.org/credits">Understanding Transkribus credits</a> and <a href="https://help.transkribus.org/what-plans-and-features-are-available">plans</a></li>
+</ul>
     </article>
 
     <section class="article-faq">
         <h2>Frequently Asked Questions</h2>
         <details class="faq-item">
             <summary>Can Live Text read my handwritten notes from a whiteboard photo?</summary>
-            <div class="answer">It depends on the handwriting style. If your notes are in English and written in clear print letters with good contrast, Live Text may recognize some words. Cursive, messy handwriting, or non-Latin scripts will likely fail. For dense handwritten notes, Apple Notes' 'Search Handwriting' feature is a better bet.</div>
+            <div class="answer">Often, if the letters are clear and the photo is sharp and evenly lit. Open the photo in Preview and try to select the writing. If nothing can be selected, retake the photo straight on, without glare, and closer to the board.</div>
+        </details>
+        <details class="faq-item">
+            <summary>Can a Mac read cursive handwriting?</summary>
+            <div class="answer">Partly. In our test on a cursive note from 1918, most ordinary words were readable, but surnames and a phone number came out wrong. Treat the output as a draft to correct.</div>
         </details>
         <details class="faq-item">
             <summary>Does Cheese! OCR handle handwriting better than Live Text?</summary>
-            <div class="answer">Cheese! OCR uses the same Apple Vision framework as Live Text, so it inherits the same strengths and limitations. It can recognize some printed English handwriting, but cursive and non-Latin scripts remain unreliable. The main advantage of Cheese! OCR is convenience — you can trigger it from anywhere with a hotkey, rather than opening a specific app.</div>
+            <div class="answer">Don't expect better accuracy. Cheese! OCR uses Apple's on-device text recognition, so it struggles with the same messy writing. The difference is where it works: press Shift+Command+E and select any area of the screen, in any app.</div>
         </details>
         <details class="faq-item">
             <summary>What's the best tool for OCR on old handwritten letters or archival documents?</summary>
-            <div class="answer">For archive-quality handwriting OCR, Transkribus is the dedicated tool. It's research-grade and uses specialized models trained on historical handwriting. The free tier is limited, but it's far more accurate than Apple Vision for cursive or faded ink. GoodNotes and Notability also have their own handwriting models that work well for cursive English notes.</div>
+            <div class="answer">Transkribus is built for historical handwriting. Every user gets 50 free credits a month, and one handwritten page costs one credit. It runs online, so you upload the pages.</div>
         </details>
         <details class="faq-item">
             <summary>How can I improve handwriting OCR results without switching tools?</summary>
-            <div class="answer">Start with the photo quality. Good lighting, sharp focus, and high contrast between ink and background make the biggest difference. Avoid shadows, glare, or wrinkled paper. Scanning with a flatbed scanner or using Apple Notes' 'Scan Documents' feature often yields better results than a phone photo. These improvements help more than any tool switch.</div>
+            <div class="answer">Improve the photo first. Use even light, hold the camera parallel to the page, fill the frame with the writing, and avoid shadows. Then recognize a few lines at a time instead of the whole page.</div>
         </details>
     </section>
 
@@ -213,20 +306,21 @@
         <div class="cta-card">
             <h2>Try Cheese! OCR</h2>
             <p>One hotkey. Drag-select. Text on your clipboard. $5.99 one-time, on-device, works in any app you can see.</p>
-            <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <a href="https://apps.apple.com/app/id6760889131?pt=128653551&amp;ct=guide_handwriting&amp;mt=8" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <p class="cta-more"><a href="../../">What this Mac OCR app does</a></p>
         </div>
     </section>
 
     <section class="article-related">
         <h2>Related articles</h2>
         <div class="related-grid">
+            <a href="../how-to-ocr-receipt-on-mac/" class="related-card">
+                <h3>How to OCR a Receipt on Mac (For Expense Reports and Tax Time)</h3>
+                <p>Copy text from a receipt photo or scanned PDF with Preview, or with a hotkey tool when Preview can't reach it.</p>
+            </a>
             <a href="../ocr-asian-languages-on-mac/" class="related-card">
                 <h3>How to OCR Chinese, Japanese, and Korean Text on Mac</h3>
                 <p>Specific tips and tools for each language, with a focus on what Live Text can and can't recognize out of the box.</p>
-            </a>
-            <a href="../how-on-device-ocr-works/" class="related-card">
-                <h3>How On-Device OCR Works: Apple Vision Framework Explained</h3>
-                <p>A technical look at how Apple Vision performs OCR on-device, why it's faster than the cloud, and what it means for privacy.</p>
             </a>
             <a href="../extract-text-from-screenshot-on-mac/" class="related-card">
                 <h3>How to Extract Text from a Screenshot on Mac (Three Methods Compared)</h3>

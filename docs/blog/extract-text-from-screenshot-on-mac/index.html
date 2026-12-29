@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/blog/extract-text-from-screenshot-on-mac/",
       "inLanguage": "en",
@@ -78,7 +78,7 @@
         { "@type": "Question", "name": "Can I capture a screenshot on Mac without creating a file?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Press Cmd+Shift+5, click Options, and set Save to: Clipboard. The image goes straight to your clipboard with no file written to disk. A dedicated OCR hotkey tool like Cheese! OCR goes one step further — it never writes a file at all and gives you the recognized text on the clipboard instead of an image." } },
         { "@type": "Question", "name": "Does the Cmd+Shift+5 method work on older versions of macOS?", "acceptedAnswer": { "@type": "Answer", "text": "The Cmd+Shift+5 floating capture toolbar has existed since macOS Mojave (10.14) in 2018, so it works on virtually any Mac you'd still use today. However, Live Text inside the floating thumbnail preview requires macOS 13 Ventura or later. On older macOS you can still capture, but you'll need to open the file in Preview to use Live Text on the captured image." } },
         { "@type": "Question", "name": "Which method is fastest for extracting text from a screenshot?", "acceptedAnswer": { "@type": "Answer", "text": "Method 3 — a dedicated screenshot-to-text hotkey like Cheese! OCR. One keystroke, one drag-select, and the text is already on your clipboard. No file is created and you skip Preview entirely. Live Text adds at least two extra steps (click Live Text, copy) and Cmd+Shift+5 with the floating preview is similar." } },
-        { "@type": "Question", "name": "Can Cheese! OCR work on screenshots I already saved?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can drop an existing image into the Cheese! OCR menu bar window or the OCR History pane and re-recognize it. The primary workflow is the global hotkey, but the app handles already-captured PNGs and JPEGs as well." } }
+        { "@type": "Question", "name": "Can Cheese! OCR work on screenshots I already saved?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, by opening the image first. Open the screenshot in Preview or any other app, press ⇧⌘E, and drag over the text. Cheese! OCR reads what is on your screen; it does not import image files." } }
       ]
     }
     </script>
@@ -203,18 +203,18 @@
         <p>This is what we make, so factor that in. But here's the workflow honestly:</p>
 
         <ol>
-            <li>Press ⇧⌘E (or whatever hotkey you've configured).</li>
+            <li>Press ⇧⌘E.</li>
             <li>Drag-select the area containing text.</li>
         </ol>
 
-        <p>That's it. No file is created. No window opens. The recognized text is already on your clipboard, ready to paste anywhere. A small confirmation chip appears briefly near where you finished dragging, and the result is also stored in a searchable history that lives in the menu bar.</p>
+        <p>That's it. You don't have to save or manage a screenshot file. The recognized text is already on your clipboard, ready to paste anywhere. A short confirmation appears, and the result is added to your recent history in the menu bar.</p>
 
         <p>The reason this is faster than Methods 1 and 2 isn't the OCR itself — Cheese! OCR uses the same Apple Vision framework that powers Live Text, so the recognition step takes effectively the same amount of time. The reason is that everything between "I want this text" and "the text is in my clipboard" is collapsed. No file save. No app switch. No Markup window. No drag-select inside the captured image. The drag you do to select the screenshot region is also the drag that defines the OCR area.</p>
 
         <p>A few other things that matter when this is your daily workflow:</p>
 
         <ul>
-            <li><strong>Searchable history.</strong> Every OCR result is saved locally with a thumbnail of the source. You can search across past extractions weeks later when you remember "I OCR'd that error message somewhere."</li>
+            <li><strong>Recent history.</strong> Your recent results, 20 by default, stay on your Mac. Click one to copy it again.</li>
             <li><strong>Multi-language defaults.</strong> English, Simplified Chinese, Japanese, and Korean are recognized out of the box without switching modes. Mixed-language screenshots (which are common in real life — a Slack thread with a code snippet, an English UI with a Japanese error message) work transparently.</li>
             <li><strong>100% on-device.</strong> Cheese! OCR has zero network entitlements, verifiable in the App Store sandbox. Nothing about your screenshot leaves the Mac. For people who screenshot internal dashboards, contracts, customer data, or anything sensitive, this matters.</li>
             <li><strong>One-time price.</strong> $5.99 once. No subscription. The Mac App Store handles the receipt and updates.</li>
@@ -222,7 +222,7 @@
 
         <h3>The honest trade-off</h3>
 
-        <p>You're installing another app, configuring another hotkey, and paying $5.99. If your screenshot-OCR frequency is low — once a week, once a month — Methods 1 and 2 are perfectly fine and free. The math flips somewhere around "more than once a day." At that frequency, the saved seconds and the searchable history start adding up to real time.</p>
+        <p>You're installing another app, learning another hotkey, and paying $5.99. If your screenshot-OCR frequency is low — once a week, once a month — Methods 1 and 2 are perfectly fine and free. The math flips somewhere around "more than once a day." At that frequency, the saved seconds start adding up to real time.</p>
 
         <h2>Side-by-side comparison</h2>
 
@@ -233,7 +233,7 @@
                     <th>Steps</th>
                     <th>File created?</th>
                     <th>Multi-lang default</th>
-                    <th>Searchable history</th>
+                    <th>Recent results kept</th>
                     <th>Cost</th>
                 </tr>
             </thead>
@@ -314,17 +314,17 @@
 
         <p>Same idea, but launchable from the floating capture controls. Useful when you forget the keyboard shortcut.</p>
 
-        <h3>Cheese! OCR-specific: pin frequent captures via the OCR History</h3>
+        <h3>Cheese! OCR-specific: copy a recent result again</h3>
 
-        <p>If you find yourself OCR'ing the same kind of region repeatedly — say, copying customer IDs out of a recurring dashboard — the searchable history doubles as a timeline of past extractions. Open the menu bar window, Cmd+F to filter, and you can find a result from days ago in seconds.</p>
+        <p>If you copied something else before pasting, open the menu bar menu. Your five latest results are listed there, and Show More Result opens the rest. Click one to copy it again. There is no search, so save anything you need to keep.</p>
 
-        <h3>Cheese! OCR-specific: feed an existing image into the app</h3>
+        <h3>Cheese! OCR-specific: use it on an image you already have</h3>
 
-        <p>If you receive a screenshot via email or AirDrop, you don't have to re-take it. Drop the image onto the Cheese! OCR menu bar window or paste it from the clipboard, and it gets recognized the same way. So even when Method 3 isn't the original capture path, it can still be the extraction path.</p>
+        <p>If you receive a screenshot by email or AirDrop, you don't have to retake it. Open it so the text is visible, press ⇧⌘E, and drag over the part you need.</p>
 
-        <h3>Customize hotkeys per workflow</h3>
+        <h3>Avoid hotkey conflicts</h3>
 
-        <p>If your fingers are happier with a different combination than ⇧⌘E (some people prefer F-key bindings, some prefer ⌃⌥⌘ combos for fewer collisions), you can change the hotkey in Cheese! OCR's Settings. The same advice applies to macOS itself — you can rebind Cmd+Shift+3/4/5 in System Settings → Keyboard → Keyboard Shortcuts → Screenshots if any of those collide with another tool you use.</p>
+        <p>Cheese! OCR always uses ⇧⌘E. If another app uses the same shortcut, change it in that app. You can change the macOS screenshot shortcuts in System Settings → Keyboard → Keyboard Shortcuts → Screenshots.</p>
 
         <p>None of the three methods is wrong. They're just optimized for different frequencies and different workflows. If you take one screenshot a week to share with a teammate and occasionally need to grab a couple of words out of it, the built-in tools are excellent. If text extraction is part of how you work — pulling quotes from PDFs of slides, grabbing error messages from chat threads, copying numbers out of dashboard screenshots half a dozen times a day — a dedicated hotkey makes a noticeable difference. Try the free workflows first; if you find yourself wishing the keystrokes would collapse, that's the moment a tool like Cheese! OCR is paying for itself.</p>
     </article>
@@ -349,7 +349,7 @@
         </details>
         <details class="faq-item">
             <summary>Can Cheese! OCR work on screenshots I already saved?</summary>
-            <div class="answer">Yes. You can drop an existing image into the Cheese! OCR menu bar window or the OCR History pane and re-recognize it. The primary workflow is the global hotkey, but the app handles already-captured PNGs and JPEGs as well.</div>
+            <div class="answer">Yes, by opening the image first. Open the screenshot in Preview or any other app, press ⇧⌘E, and drag over the text. Cheese! OCR reads what is on your screen; it does not import image files.</div>
         </details>
     </section>
 
@@ -358,6 +358,7 @@
             <h2>Try Cheese! OCR</h2>
             <p>One hotkey, one drag-select, text on your clipboard. 100% on-device, $5.99 one-time, no subscription.</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <p class="cta-more"><a href="../../">What this Mac OCR app does</a></p>
         </div>
     </section>
 

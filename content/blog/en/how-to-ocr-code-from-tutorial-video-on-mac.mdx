@@ -4,6 +4,7 @@ description: "Why Live Text only catches code in Safari, the common 0/O confusio
 slug: how-to-ocr-code-from-tutorial-video-on-mac
 locale: en
 date: 2026-04-29
+updated: 2026-12-29
 category: How-to
 read_min: 8
 tags: ["Mac OCR", "code", "tutorial video", "YouTube", "Loom", "developer", "screenshot OCR"]
@@ -16,7 +17,7 @@ key_facts:
   - "Special characters in code can misrecognize: `→` may read as `>` or `-`, `=>` as `=`, ligatures from Fira Code/Cascadia may produce odd results"
   - "Higher source resolution improves accuracy substantially — 1080p source is fine, 720p is risky for small fonts"
   - "Cheese! OCR works in Chrome and any other browser because it reads screen pixels via Screen Recording, not Live Text"
-  - "Cheese! OCR's default hotkey is Shift+Command+E, configurable in Settings"
+  - "Cheese! OCR's hotkey is Shift+Command+E (fixed)"
   - "Cheese! OCR uses Apple Vision under the hood — accuracy comparable to Live Text on the same content"
   - "After OCR'ing code, manually validate by running it; common substitutions to search for: 0↔O, 1↔l, 5↔S, rn↔m"
   - "Tutorial videos on YouTube paused in Safari work with Live Text; the same video paused in Chrome does not"
@@ -63,7 +64,7 @@ Transcripts don't always include code blocks accurately. Auto-generated captions
 
 Cheese! OCR reads text from any part of your screen, regardless of the app displaying it. Press Shift+Command+E, drag a selection rectangle around the code in the paused video, and the text appears in a popup window. Copy it with one click.
 
-This works in Chrome, Firefox, Safari, IINA, VLC — any app that shows video. It uses Apple Vision on-device, so no data leaves your Mac. The default hotkey is configurable in Settings, and you can OCR multiple languages if the tutorial uses mixed text.
+This works in Chrome, Firefox, Safari, IINA, VLC — any app that shows video. It uses Apple Vision on-device, so no data leaves your Mac. The hotkey is Shift+Command+E, and you can OCR multiple languages if the tutorial uses mixed text.
 
 Cheese! OCR has the same accuracy as Live Text on the same content, because both use the same underlying framework. The key difference is that Cheese! OCR works everywhere, not just in Safari.
 

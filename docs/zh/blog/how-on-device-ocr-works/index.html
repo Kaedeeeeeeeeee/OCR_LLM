@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/zh/blog/how-on-device-ocr-works/",
       "inLanguage": "zh-Hans",
@@ -236,7 +236,7 @@ func recognizeText(in cgImage: CGImage) {
 
         <h2>这一切对 Cheese! OCR 这类工具意味着什么</h2>
         <p>这些底层细节对一款 Mac OCR 工具的意义在于：选哪套框架，决定了这个应用能承诺什么、不能承诺什么。一个走云端的 OCR 应用宣传「极速识字」，本质上有一个网络延迟的硬下限和一个永远去不掉的隐私脚注。一个完全本地、基于 Apple Vision 的 OCR 应用，则会同时继承框架的下限（非常快）和它的天花板（苹果支持的语种和准确度）。</p>
-        <p>Cheese! OCR 直接构建在 Apple Vision 之上。按下快捷键、拖选屏幕区域，得到的 CGImage 被交给 <code>VNRecognizeTextRequest</code>，默认开启中英日韩四种语言。识别结果稍后落入剪贴板，并被写入本地的 SQLite 历史库。没有服务器。没有网络权限。没有遥测。这个应用跑的是和 Live Text 一样的模型，只是上面套了一个不一样、坦白说更顺手的 UI。</p>
+        <p>Cheese! OCR 直接构建在 Apple Vision 之上。按下快捷键、拖选屏幕区域，截取的图像被交给 <code>VNRecognizeTextRequest</code>，开启简体中文、繁体中文、英文、日文和韩文。识别结果稍后落入剪贴板，并被写入本地的历史文件。没有服务器。没有网络权限。没有遥测。这个应用跑的是和 Live Text 一样的模型，只是上面套了一个不一样、坦白说更顺手的 UI。</p>
         <p>这个选择是用户能感觉到的。它在飞机上能用。它在某些封锁了大半个互联网的公司 VPN 里能用。它在 Google 服务无法访问的地区能用。家里 Wi-Fi 抽风时它不会卡。当你截一张机密合同、内部聊天或私人短信的截图来 OCR，你不需要再多想一个「现在哪家第三方看到了这张图」的问题。</p>
 
         <p>给自己挑 OCR 方案时，「框架」这件事应该是最先讨论的话题。云端和本地各有合理用途。日常在自己的 Mac 上做截图 OCR，本地的 Apple Vision 很难被超越——下面的常见问题列出了大家最常问的那几条。</p>
@@ -269,8 +269,9 @@ func recognizeText(in cgImage: CGImage) {
     <section class="article-cta">
         <div class="cta-card">
             <h2>试试 Cheese! OCR</h2>
-            <p>一款把 Apple Vision 包到全局快捷键背后的 Mac 菜单栏应用。100% 本地、零网络权限，Mac App Store 一次性 5.99 美元。</p>
+            <p>一款把 Apple Vision 包到全局快捷键背后的 Mac 菜单栏应用。100% 本地、零网络权限，Mac App Store 一次性 ¥38。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">在 Mac App Store 试用 Cheese! OCR</a>
+            <p class="cta-more"><a href="../../">了解这款 Mac OCR 工具</a></p>
         </div>
     </section>
 

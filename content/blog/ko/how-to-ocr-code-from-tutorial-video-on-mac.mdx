@@ -4,6 +4,7 @@ description: "Safari에서만 코드를 인식하는 라이브 텍스트의 한�
 slug: how-to-ocr-code-from-tutorial-video-on-mac
 locale: ko
 date: 2026-04-29
+updated: 2026-12-29
 category: How-to
 read_min: 8
 tags: ["Mac OCR", "코드", "튜토리얼 영상", "YouTube", "Loom", "개발자", "스크린샷 OCR"]
@@ -16,7 +17,7 @@ key_facts:
   - "Special characters in code can misrecognize: `→` may read as `>` or `-`, `=>` as `=`, ligatures from Fira Code/Cascadia may produce odd results"
   - "Higher source resolution improves accuracy substantially — 1080p source is fine, 720p is risky for small fonts"
   - "Cheese! OCR works in Chrome and any other browser because it reads screen pixels via Screen Recording, not Live Text"
-  - "Cheese! OCR's default hotkey is Shift+Command+E, configurable in Settings"
+  - "Cheese! OCR's hotkey is Shift+Command+E (fixed)"
   - "Cheese! OCR uses Apple Vision under the hood — accuracy comparable to Live Text on the same content"
   - "After OCR'ing code, manually validate by running it; common substitutions to search for: 0↔O, 1↔l, 5↔S, rn↔m"
   - "Tutorial videos on YouTube paused in Safari work with Live Text; the same video paused in Chrome does not"
@@ -59,7 +60,7 @@ YouTube에는 영상의 자동 생성 자막을 보거나 전체 대본을 내�
 
 ## Cheese! OCR로 모든 앱에서 코드 추출하기
 
-Cheese! OCR은 화면 녹화 권한을 통해 모든 앱의 화면을 읽을 수 있기 때문에 Safari뿐만 아니라 Chrome, Firefox, VLC 등 어떤 환경에서도 동작합니다. 기본 단축키는 Shift+Command+E이며, 설정에서 원하는 키 조합으로 변경할 수 있습니다. 단축키를 누르면 화면에 선택 영역이 나타나고, 코드 영역을 드래그하여 선택하면 OCR이 즉시 실행됩니다.
+Cheese! OCR은 화면 녹화 권한을 통해 모든 앱의 화면을 읽을 수 있기 때문에 Safari뿐만 아니라 Chrome, Firefox, VLC 등 어떤 환경에서도 동작합니다. 단축키는 Shift+Command+E입니다. 단축키를 누르면 화면에 선택 영역이 나타나고, 코드 영역을 드래그하여 선택하면 OCR이 즉시 실행됩니다.
 
 Cheese! OCR도 내부적으로는 Apple Vision 프레임워크를 사용하므로 인식 정확도는 라이브 텍스트와 비슷합니다. 하지만 라이브 텍스트와 달리 브라우저나 앱의 종류에 제한을 받지 않는다는 점이 가장 큰 차이점입니다. 또한 Cheese! OCR은 온디바이스에서 모든 처리를 수행하므로 인터넷 연결이 필요 없고 개인 정보가 외부로 전송되지 않습니다.
 

@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/ko/blog/ocr-asian-languages-on-mac/",
       "inLanguage": "ko",
@@ -78,7 +78,7 @@
         { "@type": "Question", "name": "한글, 영어, 한자가 섞인 문장도 정확히 인식됩니까?", "acceptedAnswer": { "@type": "Answer", "text": "정확히 인식됩니다. Apple Vision은 처음부터 다중 스크립트 혼용을 전제로 설계되어 있어, 한글 본문에 영어 약어나 한자가 섞여 있어도 한 번의 인식으로 모두 추출됩니다. 한자는 중국어 문자로 분류되지만 결과 텍스트는 정상적으로 출력됩니다." } },
         { "@type": "Question", "name": "손글씨 한국어도 인식됩니까?", "acceptedAnswer": { "@type": "Answer", "text": "인쇄체에 비해 정확도가 크게 떨어집니다. 정자체로 또박또박 쓴 글씨는 어느 정도 인식되지만, 빠르게 쓴 메모나 흘려 쓴 글씨는 오인식이 많습니다. 손글씨는 OCR 결과를 초안으로 사용하고 반드시 사람이 검수해야 합니다." } },
         { "@type": "Question", "name": "Cheese! OCR은 한자 혼용 문서나 옛 한국어 자료도 처리할 수 있습니까?", "acceptedAnswer": { "@type": "Answer", "text": "Cheese! OCR은 Apple Vision을 그대로 사용하므로 라이브 텍스트와 동일한 범위를 지원합니다. 현대 한자 혼용 문서는 실용 가능하지만, 옛 활자나 사료는 오인식이 늘어납니다. 본격적인 고문헌 OCR은 한국학중앙연구원이나 국사편찬위원회의 전용 도구가 더 적합합니다." } },
-        { "@type": "Question", "name": "Cheese! OCR이 라이브 텍스트보다 정확합니까?", "acceptedAnswer": { "@type": "Answer", "text": "같은 이미지에 대한 인식 정확도는 동일합니다. 두 도구 모두 내부적으로 Apple Vision을 호출하므로 인식 결과는 같습니다. 차이는 워크플로우입니다. Cheese! OCR은 모든 앱 위에서 단축키로 직접 호출할 수 있고, 인식 기록을 검색할 수 있다는 점이 일상에서 큰 차이를 만듭니다." } }
+        { "@type": "Question", "name": "Cheese! OCR이 라이브 텍스트보다 정확합니까?", "acceptedAnswer": { "@type": "Answer", "text": "같은 이미지에 대한 인식 정확도는 동일합니다. 두 도구 모두 내부적으로 Apple Vision을 호출하므로 인식 결과는 같습니다. 차이는 워크플로우입니다. Cheese! OCR은 모든 앱 위에서 단축키로 직접 호출할 수 있고, 최근 결과를 다시 복사할 수 있습니다." } }
       ]
     }
     </script>
@@ -185,7 +185,7 @@
 
         <h3>업무 문서 스캔과 사내 자료</h3>
 
-        <p>견적서, 계약서, 회의록, 사내 매뉴얼의 스캔본 등은 한국 직장인이 가장 자주 OCR하는 자료입니다. 라이브 텍스트로도 인식 자체는 가능하지만, 대상이 보통 업무 앱 안에 있기 때문에 단축키 호출 방식이 절차상 한 단계 짧습니다. Cheese! OCR의 검색 가능한 기록 기능은 과거에 추출했던 견적서 번호나 품목 코드를 다시 찾을 때 특히 유용합니다.</p>
+        <p>견적서, 계약서, 회의록, 사내 매뉴얼의 스캔본 등은 한국 직장인이 가장 자주 OCR하는 자료입니다. 라이브 텍스트로도 인식 자체는 가능하지만, 대상이 보통 업무 앱 안에 있기 때문에 단축키 호출 방식이 절차상 한 단계 짧습니다. Cheese! OCR의 최근 기록에서 방금 추출한 견적서 번호나 품목 코드를 다시 복사할 수도 있습니다.</p>
 
         <h2>Cheese! OCR을 활용하는 방법</h2>
 
@@ -194,9 +194,9 @@
         <p>구체적인 차이는 다음과 같습니다.</p>
 
         <ul>
-            <li><strong>전역 단축키</strong>: 기본값은 ⇧⌘E이며 사용자가 변경할 수 있습니다. 카카오톡, 슬랙, Zoom, 브라우저 일시정지 화면 등 어떤 앱 창 위에서도 사각형으로 영역을 지정해 OCR을 실행할 수 있습니다.</li>
+            <li><strong>전역 단축키</strong>: ⇧⌘E로 고정되어 있습니다. 카카오톡, 슬랙, Zoom, 브라우저 일시정지 화면 등 어떤 앱 창 위에서도 사각형으로 영역을 지정해 OCR을 실행할 수 있습니다.</li>
             <li><strong>다국어 기본 활성화</strong>: 영어, 중국어 간체, 일본어, 한국어 네 가지 언어가 처음부터 켜져 있습니다. 한국어와 영어가 섞인 메일 캡처도 별도 설정 없이 한 번에 인식됩니다.</li>
-            <li><strong>기록 검색</strong>: 메뉴 바에서 과거에 추출한 모든 텍스트를 검색할 수 있습니다. 일주일 전에 OCR한 회의 안건 한 줄도 키워드 검색으로 다시 찾을 수 있습니다.</li>
+            <li><strong>최근 기록</strong>: 메뉴 바에서 최근 결과(기본 20개)를 열어 다시 복사할 수 있습니다.</li>
             <li><strong>완전 온디바이스 동작</strong>: Mac App Store 샌드박스 정보에서 확인할 수 있듯 네트워크 권한이 전혀 없는 앱입니다. 의료 자료, 계약서, 카카오톡 사적인 대화 캡처처럼 외부 유출이 곤란한 자료를 다룰 때 신뢰할 수 있는 구조입니다.</li>
         </ul>
 
@@ -254,15 +254,16 @@
         </details>
         <details class="faq-item">
             <summary>Cheese! OCR이 라이브 텍스트보다 정확합니까?</summary>
-            <div class="answer">같은 이미지에 대한 인식 정확도는 동일합니다. 두 도구 모두 내부적으로 Apple Vision을 호출하므로 인식 결과는 같습니다. 차이는 워크플로우입니다. Cheese! OCR은 모든 앱 위에서 단축키로 직접 호출할 수 있고, 인식 기록을 검색할 수 있다는 점이 일상에서 큰 차이를 만듭니다.</div>
+            <div class="answer">같은 이미지에 대한 인식 정확도는 동일합니다. 두 도구 모두 내부적으로 Apple Vision을 호출하므로 인식 결과는 같습니다. 차이는 워크플로우입니다. Cheese! OCR은 모든 앱 위에서 단축키로 직접 호출할 수 있고, 최근 결과를 다시 복사할 수 있습니다.</div>
         </details>
     </section>
 
     <section class="article-cta">
         <div class="cta-card">
             <h2>Cheese! OCR 사용해 보기</h2>
-            <p>단축키 하나로 어떤 앱 위에서도 한국어 OCR이 가능합니다. ⇧⌘E를 누르고 영역을 지정하면 인식 결과가 클립보드에 들어옵니다. Mac App Store에서 5.99달러 일회 구매, 구독 없음, 네트워크 권한 없음.</p>
+            <p>단축키 하나로 어떤 앱 위에서도 한국어 OCR이 가능합니다. ⇧⌘E를 누르고 영역을 지정하면 인식 결과가 클립보드에 들어옵니다. Mac App Store에서 ₩9,900 일회 구매, 구독 없음, 네트워크 권한 없음.</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Mac App Store에서 받기</a>
+            <p class="cta-more"><a href="../../">Mac OCR 앱 Cheese! OCR 살펴보기</a></p>
         </div>
     </section>
 

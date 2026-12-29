@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 
-    <title>How to OCR a Receipt on Mac (For Expense Reports and Tax Time) — Cheese! OCR Blog</title>
-    <meta name="description" content="Three reliable ways to extract text from a receipt on Mac — Live Text in Photos, scanned PDF OCR, and a hotkey OCR tool — plus the cases where each one fails.">
+    <title>How to OCR a Receipt on Mac: 3 Ways, 2 Built In</title>
+    <meta name="description" content="Open the receipt in Preview, drag across the text, and copy it. For scanned PDFs, use Export &gt; Embed Text. Both are free on your Mac. Steps, limits, and a hotkey option.">
 
     <link rel="canonical" href="https://cheeseocr.zhangshifeng.dev/blog/how-to-ocr-receipt-on-mac/">
     <link rel="alternate" hreflang="en" href="https://cheeseocr.zhangshifeng.dev/blog/how-to-ocr-receipt-on-mac/">
@@ -26,18 +26,19 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cheese! OCR">
     <meta property="og:title" content="How to OCR a Receipt on Mac (For Expense Reports and Tax Time)">
-    <meta property="og:description" content="Three reliable ways to extract text from a receipt on Mac — Live Text in Photos, scanned PDF OCR, and a hotkey OCR tool — plus the cases where each one fails.">
+    <meta property="og:description" content="Open the receipt in Preview, drag across the text, and copy it. For scanned PDFs, use Export &gt; Embed Text. Both are free on your Mac. Steps, limits, and a hotkey option.">
     <meta property="og:url" content="https://cheeseocr.zhangshifeng.dev/blog/how-to-ocr-receipt-on-mac/">
     <meta property="og:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="en_US">
     <meta property="article:published_time" content="2026-04-29">
+    <meta property="article:modified_time" content="2026-12-29">
     <meta property="article:author" content="Cheese! OCR Team">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="How to OCR a Receipt on Mac (For Expense Reports and Tax Time)">
-    <meta name="twitter:description" content="Three reliable ways to extract text from a receipt on Mac — Live Text in Photos, scanned PDF OCR, and a hotkey OCR tool — plus the cases where each one fails.">
+    <meta name="twitter:description" content="Open the receipt in Preview, drag across the text, and copy it. For scanned PDFs, use Export &gt; Embed Text. Both are free on your Mac. Steps, limits, and a hotkey option.">
     <meta name="twitter:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
 
     <script type="application/ld+json">
@@ -45,7 +46,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "How to OCR a Receipt on Mac (For Expense Reports and Tax Time)",
-  "description": "Three reliable ways to extract text from a receipt on Mac — Live Text in Photos, scanned PDF OCR, and a hotkey OCR tool — plus the cases where each one fails.",
+  "description": "Open the receipt in Preview, drag across the text, and copy it. For scanned PDFs, use Export \u003e Embed Text. Both are free on your Mac. Steps, limits, and a hotkey option.",
   "author": {
     "@type": "Organization",
     "name": "Cheese! OCR",
@@ -57,7 +58,7 @@
     "url": "https://cheeseocr.zhangshifeng.dev/"
   },
   "datePublished": "2026-04-29",
-  "dateModified": "2026-04-29",
+  "dateModified": "2026-12-29",
   "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
   "url": "https://cheeseocr.zhangshifeng.dev/blog/how-to-ocr-receipt-on-mac/",
   "inLanguage": "en",
@@ -78,7 +79,7 @@
       "name": "Do I need to OCR a receipt that came as a PDF in my email?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Probably not. Most receipts from Uber Eats, Amazon, airlines, and online stores are native PDFs with selectable text already embedded. Just highlight and copy the text directly. You only need OCR if the PDF is a scanned image of a paper receipt."
+        "text": "Often not. Open it in Preview and try to select a line. If the text highlights, copy it directly. You only need OCR if the PDF is a scan or a photo of a paper receipt."
       }
     },
     {
@@ -86,7 +87,7 @@
       "name": "Can I OCR a receipt from a screenshot on my Mac?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, but Live Text only works in certain apps like Photos, Preview, and Quick Look. If you take a screenshot and open it in a third-party image viewer, Live Text won't activate. Cheese! OCR works on any receipt photo open in any app, so it's a reliable fallback for screenshots."
+        "text": "Yes. Open the screenshot in Preview and select the text. If you'd rather not save a file first, a screen OCR tool such as Cheese! OCR reads the area you drag over."
       }
     },
     {
@@ -94,15 +95,15 @@
       "name": "What if my receipt is in a language like Chinese or Korean?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Apple Vision supports English, Simplified and Traditional Chinese, Japanese, Korean, French, German, Italian, Spanish, and Portuguese on receipts. If your receipt uses a script outside that list, like Russian Cyrillic or Arabic, you'll need Tesseract or a cloud OCR service."
+        "text": "Apple's text recognition reads English, Chinese, Japanese, and Korean, and more languages have been added over time. What you get depends on your macOS version, so try one receipt first."
       }
     },
     {
       "@type": "Question",
-      "name": "Will OCR preserve the decimal separator in receipt amounts?",
+      "name": "Can I process a stack of receipts at once?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. OCR reads the characters as they appear, so a US receipt with a dot (12.99) and an EU receipt with a comma (12,99) will both be preserved exactly. The OCR engine doesn't normalize or convert the format."
+        "text": "Scan them into one PDF and use Embed Text in Preview, or run ocrmypdf on a folder. Cheese! OCR reads one selected area at a time, so it suits a few receipts, not a year's worth."
       }
     },
     {
@@ -110,7 +111,7 @@
       "name": "Is it safe to OCR receipts with personal information using Cheese! OCR?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Cheese! OCR processes everything on-device using Apple's Vision framework. It has no network entitlements, so your receipt data never leaves your Mac. This is especially relevant for receipts containing addresses, phone numbers, or payment details."
+        "text": "Recognition runs on your Mac, and the app has no network permission, so the receipt isn't sent anywhere. The recognized text goes to your clipboard and to the app's local history on your Mac."
       }
     }
   ]
@@ -159,31 +160,59 @@
         <h1>How to OCR a Receipt on Mac (For Expense Reports and Tax Time)</h1>
         <p class="article-meta">
         <time datetime="2026-04-29">April 29, 2026</time>
-            · 8 min read
+            · Updated <time datetime="2026-12-29">December 29, 2026</time>
+            · 5 min read
         </p>
     </header>
 
     <aside class="tldr">
         <strong>TL;DR</strong>
-        You have three solid ways to OCR a receipt on a Mac. If the receipt is a photo in your Photos library, Live Text works instantly with no extra tools. If it's a scanned PDF, Preview's Live Text handles most cases, and Adobe Acrobat Pro or ocrmypdf covers the rest. For receipts that are open in any app — a browser, a third-party viewer, or a screenshot — Cheese! OCR gives you a hotkey-driven fallback that runs entirely on your machine. Start with the built-in tool; reach for the dedicated one when Live Text won't cooperate.
+        Open the receipt photo in Preview, drag across the text, and copy it. It's free and already on your Mac. If the receipt is a scanned PDF, choose File &gt; Export and select Embed Text to make the whole file selectable. If it came by email as a PDF, try selecting the text first, because you may not need OCR at all. Always check the total and the date.
     </aside>
 
+    <p class="article-quick-cta">
+        Receipt open in an app where you can't select the text? Cheese! OCR copies text from any area of your screen, without uploading it.
+        <a href="https://apps.apple.com/app/id6760889131?pt=128653551&amp;ct=guide_receipt&amp;mt=8">Try Cheese! OCR — Mac App Store</a>
+    </p>
+
     <article class="article-body">
-<p>It's the night before your expense report is due. You have a stack of paper receipts — coffee meetings, taxi rides, a lunch with a client — and you need to get the dates, amounts, and vendor names into a spreadsheet. Typing them by hand is slow and error-prone. OCR is the obvious answer, but which tool actually works on a Mac?</p>
-<p>This guide covers three reliable methods. Start with the built-in macOS tools, because they're free and already on your machine. When they fall short, a dedicated hotkey-driven OCR app picks up the slack. No cloud uploads, no subscription fees, just text extraction that respects your privacy.</p>
+<p>It's the night before your expense report is due. You have a stack of paper receipts and need the dates, amounts, and vendor names in a spreadsheet.</p>
+<p>Which method to use depends on what you have:</p>
+<ul>
+<li><strong>A photo or screenshot:</strong> Method 1, Preview.</li>
+<li><strong>A scanned PDF:</strong> Method 2, Embed Text.</li>
+<li><strong>A receipt inside another app or web page:</strong> Method 3, a hotkey tool.</li>
+</ul>
 <h2 id="method-1-live-text-in-photos-and-preview">Method 1: Live Text in Photos and Preview</h2>
-<p>If you have a photo of a receipt in your Photos library, Live Text is the fastest path. Open the photo, hover over any text, and the cursor turns into a text caret. You can highlight, copy, and paste directly into your expense report. Live Text also surfaces phone numbers, addresses, dates, and amounts as tappable data — useful for quickly grabbing a vendor's phone number or the total.</p>
-<p>For scanned PDF receipts, open the PDF in Preview. Live Text works the same way: select the text, copy it, and you're done. This handles most receipts captured in good lighting with clear thermal print. Apple Vision does a solid job with English, Chinese, Japanese, Korean, and several European languages.</p>
+<ol>
+<li>Open the receipt photo in Preview.</li>
+<li>Hold the pointer over the text and drag to select it. If you can't select anything, choose <strong>Tools > Text Selection</strong>.</li>
+<li>Control-click the selection and choose <strong>Copy Text</strong>.</li>
+<li>Paste it into your expense report.</li>
+</ol>
+<p>This works in the Photos app too. If your receipt photos are scattered, look in the Photos sidebar under <strong>Utilities</strong>. macOS 15 and later collects receipts there.</p>
 <h3 id="when-live-text-fails">When Live Text fails</h3>
-<p>Live Text only works inside Apple's own apps — Photos, Preview, Quick Look, and Safari. If you open a receipt photo in a third-party image viewer or a browser-based expense tool, Live Text won't activate. Faded thermal print is another common failure point. If the receipt is old or the ink has degraded, no OCR engine will reliably extract the text. And if your receipt uses a script Apple Vision doesn't support, like Russian Cyrillic or Arabic, you'll need a different approach.</p>
-<h2 id="method-2-scanned-pdf-ocr-with-adobe-acrobat-pro-or-ocrmypdf">Method 2: Scanned PDF OCR with Adobe Acrobat Pro or ocrmypdf</h2>
-<p>If you have a scanned PDF — say, from a flatbed scanner or the iPhone Notes scan feature — Preview's Live Text handles many cases, but not all. For complex layouts, poor contrast, or multi-page receipts, Adobe Acrobat Pro's built-in OCR tool is more reliable. Open the PDF, go to Tools > Scan &#x26; OCR, and run the recognition. It gives you searchable text you can copy and paste.</p>
-<p>If you prefer open-source tools, ocrmypdf is a command-line utility that adds an OCR text layer to scanned PDFs. It uses Tesseract under the hood, which supports many more languages than Apple Vision. Install it via Homebrew (<code>brew install ocrmypdf</code>) and run <code>ocrmypdf input.pdf output.pdf</code>. It's fast, free, and works well for batch processing.</p>
+<ul>
+<li><strong>Faded thermal paper.</strong> If you can barely read it, OCR will struggle too. Photograph receipts while they're fresh.</li>
+<li><strong>Columns.</strong> Item names and prices may be copied as separate blocks. Select the total line by itself if that's all you need.</li>
+<li><strong>Apps without Live Text.</strong> If the receipt is open in an app that doesn't let you select text in images, use Method 3.</li>
+</ul>
+<h2 id="method-2-scanned-pdf-ocr-with-preview-or-ocrmypdf">Method 2: Scanned PDF OCR with Preview or ocrmypdf</h2>
+<p>First try to select a line of text. If it highlights, the PDF already contains text and you can copy it.</p>
+<p>If it doesn't, Preview can add the text for you:</p>
+<ol>
+<li>Open the PDF in Preview.</li>
+<li>Choose <strong>File > Export</strong>.</li>
+<li>Select <strong>Embed Text</strong>, then save.</li>
+</ol>
+<p>The exported PDF can be selected and searched in any PDF viewer. The option only appears if no text was recognized in the document before.</p>
+<p>For many files, <a href="https://github.com/ocrmypdf/OCRmyPDF">ocrmypdf</a> is a free command-line tool. Install it with <code>brew install ocrmypdf</code> and run <code>ocrmypdf input.pdf output.pdf</code>. It assumes English unless you set another language with <code>-l</code>. If you already pay for Adobe Acrobat Pro, its OCR does the same job.</p>
 <h3 id="when-this-method-fails">When this method fails</h3>
-<p>Adobe Acrobat Pro requires a subscription, which is overkill if you only OCR a few receipts a year. ocrmypdf is powerful but requires comfort with the terminal. Neither tool helps if the receipt is a screenshot or an image open in a non-PDF app — you'd need to save it as a PDF first, adding an extra step.</p>
+<p>A blurry or low-resolution scan gives poor text in any tool. Rescan it if you still have the paper. Handwritten receipts are harder still. See <a href="../ocr-handwriting-on-mac-honest-guide/">what a Mac can read in handwriting</a>.</p>
 <h2 id="method-3-use-cheese-ocr">Method 3: Use Cheese! OCR</h2>
-<p>Cheese! OCR fills the gap where Live Text doesn't reach. If you have a receipt photo open in any app — a browser, a third-party viewer, or even a screenshot tool — you press Shift+Command+E, drag a selection box around the text, and it's copied to your clipboard. No need to save the image to Photos or convert it to a PDF first.</p>
-<p>The processing happens entirely on-device using Apple's Vision framework, so your receipt data never leaves your Mac. That matters when the receipt contains your home address, phone number, or payment details. Cheese! OCR supports the same languages as Apple Vision — English, Chinese, Japanese, Korean, and European languages — and preserves decimal separators exactly as they appear on the receipt.</p>
+<p>Use this when the receipt is on your screen but you can't select the text: in a chat window, a web page, or an expense tool.</p>
+<p>Press Shift+Command+E, drag a box around the part you need, and the text is on your clipboard. We make this app, so here is the plain version. <a href="../../">Cheese! OCR is a Mac OCR app</a> with a one-time price of $5.99 in the US. It needs macOS 14 or later. It uses Apple's text recognition, so it isn't more accurate than Preview on the same image. It doesn't fill in spreadsheets or sort receipts either. It saves you the step of saving and opening a file.</p>
+<p>Recognition happens on your Mac, and the app has no network permission. That matters when a receipt shows your address or phone number.</p>
 <h2 id="quick-comparison">Quick comparison</h2>
 <table>
 <thead>
@@ -196,47 +225,55 @@
 <tbody>
 <tr>
 <td>Live Text (Photos/Preview)</td>
-<td>Receipt photos in Photos library or PDFs in Preview</td>
-<td>Only works in Apple apps; fails on faded thermal print</td>
+<td>A few receipt photos or screenshots</td>
+<td>Columns may be copied out of order</td>
 </tr>
 <tr>
-<td>Scanned PDF OCR (Acrobat/ocrmypdf)</td>
-<td>Complex or multi-page scanned PDFs</td>
-<td>Requires subscription or terminal; doesn't work on images</td>
+<td>Embed Text (Preview) or ocrmypdf</td>
+<td>Scanned PDFs, many pages</td>
+<td>Needs a clear scan; ocrmypdf uses the Terminal</td>
 </tr>
 <tr>
 <td>Cheese! OCR</td>
-<td>Receipts open in any app; screenshots; privacy-sensitive data</td>
-<td>Requires a one-time purchase; same language limits as Apple Vision</td>
+<td>Receipts inside any app or web page</td>
+<td>Paid; one area at a time</td>
 </tr>
 </tbody>
 </table>
 <h2 id="common-troubleshooting">Common troubleshooting</h2>
-<p>If Live Text doesn't show the text cursor, make sure your Mac is running macOS 12 Monterey or later. The feature is also region-dependent — check that your system language and region settings include a supported language. For Cheese! OCR, verify that the app has screen recording permission in System Settings > Privacy &#x26; Security > Screen Recording. If the hotkey doesn't respond, check for conflicts with other apps that use the same shortcut.</p>
-<p>For faded receipts, try increasing the contrast or brightness of the image before running OCR. If the text is still unreadable, you may need to manually type the data — no OCR tool can recover what the human eye can't read.</p>
+<p><strong>Check these every time:</strong> the total, the tax, the date, and any 0/8, 1/7, or decimal point. One wrong digit in an expense report is worse than typing it by hand. Keep the original receipt or photo as well, because copied text doesn't replace it.</p>
+<p><strong>Nothing can be selected in Preview:</strong> turn on Tools > Text Selection. Live Text needs macOS 12 or later and isn't available in every language or region.</p>
+<p><strong>Cheese! OCR captures nothing:</strong> open System Settings > Privacy &#x26; Security, allow Cheese! OCR under Screen &#x26; System Audio Recording, and reopen the app.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Apple Support: <a href="https://support.apple.com/guide/preview/interact-with-text-in-a-photo-prvw625a5b2c/mac">Interact with text in a photo using Live Text in Preview on Mac</a></li>
+<li>Apple Support: <a href="https://support.apple.com/guide/preview/embed-text-prvw1ddb1cdf/mac">Embed text in a PDF</a></li>
+<li>Apple Support: <a href="https://support.apple.com/guide/photos/find-receipts-documents-edited-photos-pht986175f5f/mac">Find receipts, documents, recently edited photos, and more on Mac</a></li>
+<li><a href="https://ocrmypdf.readthedocs.io/">OCRmyPDF documentation</a></li>
+</ul>
     </article>
 
     <section class="article-faq">
         <h2>Frequently Asked Questions</h2>
         <details class="faq-item">
             <summary>Do I need to OCR a receipt that came as a PDF in my email?</summary>
-            <div class="answer">Probably not. Most receipts from Uber Eats, Amazon, airlines, and online stores are native PDFs with selectable text already embedded. Just highlight and copy the text directly. You only need OCR if the PDF is a scanned image of a paper receipt.</div>
+            <div class="answer">Often not. Open it in Preview and try to select a line. If the text highlights, copy it directly. You only need OCR if the PDF is a scan or a photo of a paper receipt.</div>
         </details>
         <details class="faq-item">
             <summary>Can I OCR a receipt from a screenshot on my Mac?</summary>
-            <div class="answer">Yes, but Live Text only works in certain apps like Photos, Preview, and Quick Look. If you take a screenshot and open it in a third-party image viewer, Live Text won't activate. Cheese! OCR works on any receipt photo open in any app, so it's a reliable fallback for screenshots.</div>
+            <div class="answer">Yes. Open the screenshot in Preview and select the text. If you'd rather not save a file first, a screen OCR tool such as Cheese! OCR reads the area you drag over.</div>
         </details>
         <details class="faq-item">
             <summary>What if my receipt is in a language like Chinese or Korean?</summary>
-            <div class="answer">Apple Vision supports English, Simplified and Traditional Chinese, Japanese, Korean, French, German, Italian, Spanish, and Portuguese on receipts. If your receipt uses a script outside that list, like Russian Cyrillic or Arabic, you'll need Tesseract or a cloud OCR service.</div>
+            <div class="answer">Apple's text recognition reads English, Chinese, Japanese, and Korean, and more languages have been added over time. What you get depends on your macOS version, so try one receipt first.</div>
         </details>
         <details class="faq-item">
-            <summary>Will OCR preserve the decimal separator in receipt amounts?</summary>
-            <div class="answer">Yes. OCR reads the characters as they appear, so a US receipt with a dot (12.99) and an EU receipt with a comma (12,99) will both be preserved exactly. The OCR engine doesn't normalize or convert the format.</div>
+            <summary>Can I process a stack of receipts at once?</summary>
+            <div class="answer">Scan them into one PDF and use Embed Text in Preview, or run ocrmypdf on a folder. Cheese! OCR reads one selected area at a time, so it suits a few receipts, not a year's worth.</div>
         </details>
         <details class="faq-item">
             <summary>Is it safe to OCR receipts with personal information using Cheese! OCR?</summary>
-            <div class="answer">Yes. Cheese! OCR processes everything on-device using Apple's Vision framework. It has no network entitlements, so your receipt data never leaves your Mac. This is especially relevant for receipts containing addresses, phone numbers, or payment details.</div>
+            <div class="answer">Recognition runs on your Mac, and the app has no network permission, so the receipt isn't sent anywhere. The recognized text goes to your clipboard and to the app's local history on your Mac.</div>
         </details>
     </section>
 
@@ -244,24 +281,25 @@
         <div class="cta-card">
             <h2>Try Cheese! OCR</h2>
             <p>One hotkey. Drag-select. Text on your clipboard. $5.99 one-time, on-device, works in any app you can see.</p>
-            <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <a href="https://apps.apple.com/app/id6760889131?pt=128653551&amp;ct=guide_receipt&amp;mt=8" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <p class="cta-more"><a href="../../">What this Mac OCR app does</a></p>
         </div>
     </section>
 
     <section class="article-related">
         <h2>Related articles</h2>
         <div class="related-grid">
+            <a href="../ocr-handwriting-on-mac-honest-guide/" class="related-card">
+                <h3>Handwriting OCR on Mac: An Honest Guide to What Works and What Doesn't</h3>
+                <p>What a Mac can read in handwritten notes, with real results, and which tools help when Live Text gives up.</p>
+            </a>
+            <a href="../how-to-ocr-pdf-on-mac/" class="related-card">
+                <h3>How to OCR a PDF on Mac (2026): Native, Scanned, and Everything In Between</h3>
+                <p>A practical guide to extracting text from native, scanned, and protected PDFs on Mac — without uploading anything to the cloud.</p>
+            </a>
             <a href="../extract-text-from-screenshot-on-mac/" class="related-card">
                 <h3>How to Extract Text from a Screenshot on Mac (Three Methods Compared)</h3>
                 <p>Live Text, Cmd+Shift+5 floating actions, and dedicated OCR tools — when each one is worth the keystrokes.</p>
-            </a>
-            <a href="../how-on-device-ocr-works/" class="related-card">
-                <h3>How On-Device OCR Works: Apple Vision Framework Explained</h3>
-                <p>A technical look at how Apple Vision performs OCR on-device, why it's faster than the cloud, and what it means for privacy.</p>
-            </a>
-            <a href="../ocr-asian-languages-on-mac/" class="related-card">
-                <h3>How to OCR Chinese, Japanese, and Korean Text on Mac</h3>
-                <p>Specific tips and tools for each language, with a focus on what Live Text can and can't recognize out of the box.</p>
             </a>
         </div>
     </section>

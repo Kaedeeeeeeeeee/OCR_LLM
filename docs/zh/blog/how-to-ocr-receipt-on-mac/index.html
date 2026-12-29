@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 
-    <title>如何在 Mac 上 OCR 识别小票（报销与报税） — Cheese! OCR Blog</title>
-    <meta name="description" content="Mac 上从小票中提取文字的三种方法——Photos 里的 Live Text、扫描 PDF OCR、快捷键 OCR 工具——以及它们各自失效的场景。">
+    <title>Mac 识别小票、收据文字的 3 种方法｜先用免费自带功能</title>
+    <meta name="description" content="用“预览”打开小票照片，拖选文字就能拷贝。扫描的 PDF 用“嵌入文本”，整份文件都能选中文字。这里写了免费的操作步骤、识别不了时的处理办法，以及快捷键识别方案。">
 
     <link rel="canonical" href="https://cheeseocr.zhangshifeng.dev/zh/blog/how-to-ocr-receipt-on-mac/">
     <link rel="alternate" hreflang="en" href="https://cheeseocr.zhangshifeng.dev/blog/how-to-ocr-receipt-on-mac/">
@@ -26,18 +26,19 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cheese! OCR">
     <meta property="og:title" content="如何在 Mac 上 OCR 识别小票（报销与报税）">
-    <meta property="og:description" content="Mac 上从小票中提取文字的三种方法——Photos 里的 Live Text、扫描 PDF OCR、快捷键 OCR 工具——以及它们各自失效的场景。">
+    <meta property="og:description" content="用“预览”打开小票照片，拖选文字就能拷贝。扫描的 PDF 用“嵌入文本”，整份文件都能选中文字。这里写了免费的操作步骤、识别不了时的处理办法，以及快捷键识别方案。">
     <meta property="og:url" content="https://cheeseocr.zhangshifeng.dev/zh/blog/how-to-ocr-receipt-on-mac/">
     <meta property="og:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="zh_CN">
     <meta property="article:published_time" content="2026-04-29">
+    <meta property="article:modified_time" content="2026-12-29">
     <meta property="article:author" content="Cheese! OCR Team">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="如何在 Mac 上 OCR 识别小票（报销与报税）">
-    <meta name="twitter:description" content="Mac 上从小票中提取文字的三种方法——Photos 里的 Live Text、扫描 PDF OCR、快捷键 OCR 工具——以及它们各自失效的场景。">
+    <meta name="twitter:description" content="用“预览”打开小票照片，拖选文字就能拷贝。扫描的 PDF 用“嵌入文本”，整份文件都能选中文字。这里写了免费的操作步骤、识别不了时的处理办法，以及快捷键识别方案。">
     <meta name="twitter:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
 
     <script type="application/ld+json">
@@ -45,7 +46,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "如何在 Mac 上 OCR 识别小票（报销与报税）",
-  "description": "Mac 上从小票中提取文字的三种方法——Photos 里的 Live Text、扫描 PDF OCR、快捷键 OCR 工具——以及它们各自失效的场景。",
+  "description": "用“预览”打开小票照片，拖选文字就能拷贝。扫描的 PDF 用“嵌入文本”，整份文件都能选中文字。这里写了免费的操作步骤、识别不了时的处理办法，以及快捷键识别方案。",
   "author": {
     "@type": "Organization",
     "name": "Cheese! OCR",
@@ -57,7 +58,7 @@
     "url": "https://cheeseocr.zhangshifeng.dev/"
   },
   "datePublished": "2026-04-29",
-  "dateModified": "2026-04-29",
+  "dateModified": "2026-12-29",
   "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
   "url": "https://cheeseocr.zhangshifeng.dev/zh/blog/how-to-ocr-receipt-on-mac/",
   "inLanguage": "zh-Hans",
@@ -75,26 +76,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Live Text 能识别所有小票上的文字吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "不能。Live Text 依赖 Apple Vision 框架，对打印清晰的收据效果很好，但热敏纸褪色、字体模糊或光线不足时，识别率会大幅下降。此外，它不支持俄语、阿拉伯语、希伯来语等脚本，这些情况需要 Tesseract 或云端 OCR 服务。"
-      }
-    },
-    {
-      "@type": "Question",
       "name": "从邮件里收到的 PDF 小票需要 OCR 吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "通常不需要。Uber Eats、亚马逊、航空公司等发来的 PDF 小票大多是原生 PDF，文字本身就是可选的，直接复制即可。只有扫描生成的 PDF（比如用平板扫描仪做的）才需要 OCR 处理。"
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "用 Cheese! OCR 处理小票安全吗？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "安全。Cheese! OCR 所有处理都在设备本地完成，不联网，不发送任何数据到服务器。小票上包含姓名、地址、消费金额等个人信息，本地处理能避免隐私泄露风险。默认快捷键是 Shift+Command+E。"
+        "text": "很多时候不需要。用“预览”打开，能选中文字就直接拷贝。选不中，说明它是图片形式的 PDF，才需要 OCR。"
       }
     },
     {
@@ -102,7 +87,23 @@
       "name": "批量处理几十张小票照片，最快的方法是什么？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "用 iPhone 拍照后 AirDrop 到 Mac，在 Photos 中全选，用 Live Text 逐张复制粘贴。如果需要更高效的批量流程，可以考虑用 Cheese! OCR 配合自动化工具（如 Shortcuts），或者用 Adobe Acrobat Pro 的批量 OCR 功能。"
+        "text": "把小票扫描成一个 PDF，用“预览”的“嵌入文本”一次处理；文件很多时可以用免费的命令行工具 ocrmypdf。Cheese! OCR 每次识别一个框选区域，适合零散几张，不适合大批量。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "手写的收据能识别吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "字迹清楚时有可能识别出来，但金额和姓名容易出错，必须逐项核对。字数不多时，直接手动输入往往更快。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "用 Cheese! OCR 处理小票安全吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "识别在你的 Mac 上完成，应用没有网络权限，图片不会发送出去。识别出的文字会进入剪贴板，并保存在本机的历史记录里。"
       }
     }
   ]
@@ -151,36 +152,63 @@
         <h1>如何在 Mac 上 OCR 识别小票（报销与报税）</h1>
         <p class="article-meta">
         <time datetime="2026-04-29">2026年4月29日</time>
-            · 约 8 分钟
+            · 更新于 <time datetime="2026-12-29">2026年12月29日</time>
+            · 约 5 分钟
         </p>
     </header>
 
     <aside class="tldr">
         <strong>速览</strong>
-        报销或报税时，从小票照片或扫描件里提取文字是常见需求。本文对比了三种方法：macOS 自带的 Live Text（在 Photos 和 Preview 中可用）、扫描 PDF 的 OCR 处理（Adobe Acrobat Pro 或 ocrmypdf），以及快捷键驱动的 OCR 工具（如 Cheese! OCR）。如果你的小票是清晰的照片，先用 Live Text；如果是扫描 PDF，Preview 的 Live Text 通常够用，不行再用专业工具；如果你需要从任意应用中快速提取文字，Cheese! OCR 的全局快捷键是最省事的方案。
+        用“预览”打开小票照片，拖选文字，然后拷贝。这是 Mac 自带的功能，免费。如果是扫描的 PDF，选取“文件”&gt;“导出”，勾选“嵌入文本”，整份文件的文字就都能选中。邮件里收到的 PDF 先试着直接选中文字，可能根本不需要 OCR。金额和日期一定要和原件核对。
     </aside>
 
+    <p class="article-quick-cta">
+        小票在微信、网页等无法选中文字的地方？Cheese! OCR 可以识别屏幕上任意区域，图片不会上传。
+        <a href="https://apps.apple.com/cn/app/id6760889131?pt=128653551&amp;ct=guide_receipt&amp;mt=8">在 Mac App Store 下载</a>
+    </p>
+
     <article class="article-body">
-<p>你刚吃完一顿商务午餐，服务员递来一张热敏纸小票。回到工位，你需要把上面的金额、日期和商户名录入报销系统。手动打字？太慢，还容易出错。截图后用 Live Text？如果小票是照片格式，这确实可行。但如果你收到的是一份扫描 PDF，或者小票在某个不支持 Live Text 的图片查看器里打开，事情就变得麻烦了。</p>
-<p>本文会介绍三种从小票中提取文字的方法：macOS 自带的 Live Text、扫描 PDF 的 OCR 处理，以及一个快捷键驱动的 OCR 工具。我们会说清楚每种方法适合什么场景，以及什么时候它们会失效。</p>
-<h2 id="方法一用-live-text-从小票照片中提取文字">方法一：用 Live Text 从小票照片中提取文字</h2>
-<p>如果你的小票是照片格式（用 iPhone 拍的，或者从微信里保存的），macOS 自带的 Live Text 是最直接的方案。在 Photos 或 Preview 中打开图片，光标移到文字上会自动变成文本选择工具。你可以直接选中金额、日期、商户名，然后复制粘贴。</p>
-<p>具体步骤很简单：在 Photos 中打开小票照片，点击右下角的 Live Text 按钮（一个文本识别图标），或者直接用鼠标拖选文字。Live Text 还会自动识别电话号码、地址和日期，点击即可拨号或添加到日历——这对报销时核对信息很有用。</p>
-<p>如果你有一批小票照片，可以全部 AirDrop 到 Mac，在 Photos 中全选，然后逐张用 Live Text 复制。这个流程对偶尔报销一两张的情况完全够用。</p>
+<p>报销前，你要把一叠小票上的日期、商户名和金额录入系统。手动输入又慢又容易出错，能直接拷贝文字会省事很多。</p>
+<p>用哪种方法，取决于你手上的是什么：</p>
+<ul>
+<li><strong>照片或截图</strong>：方法一，“预览”。</li>
+<li><strong>扫描的 PDF</strong>：方法二，“嵌入文本”。</li>
+<li><strong>显示在其他应用或网页里的小票</strong>：方法三，快捷键工具。</li>
+</ul>
+<h2 id="方法一用实况文本live-text从小票照片中提取文字">方法一：用实况文本（Live Text）从小票照片中提取文字</h2>
+<ol>
+<li>用“预览”打开小票照片。</li>
+<li>将指针放在文字上，拖移选中。如果选不中，选取“工具”>“文本选择”。</li>
+<li>按住 Control 键点按选中的内容，然后拷贝文本。</li>
+<li>粘贴到报销表格里。</li>
+</ol>
+<p>“照片”应用里也能这样操作。找不到小票照片时，可以看看“照片”边栏的“更多项目”，macOS 15 及以上版本会把收据归到一起。</p>
 <h3 id="什么时候-live-text-失效">什么时候 Live Text 失效</h3>
-<p>Live Text 对打印清晰、光线充足的热敏纸小票效果很好。但热敏纸放久了会褪色，字迹变淡——这时候无论用什么 OCR 引擎，识别率都会大幅下降。Live Text 也不例外。</p>
-<p>另外，Live Text 只支持 macOS 12 Monterey 及更新版本。如果你的 Mac 系统较旧，或者小票是在第三方图片查看器（如 XnView、Adobe Bridge）中打开的，Live Text 不会出现。这时候就需要其他方法了。</p>
+<ul>
+<li><strong>褪色的热敏纸</strong>：肉眼都难辨认的字，OCR 也很难认。拿到小票后尽早拍照。</li>
+<li><strong>品名和金额分在两侧</strong>：两列可能会被分开拷贝。只需要总额时，单独选中那一行。</li>
+<li><strong>不能选中图片文字的应用</strong>：用方法三。</li>
+</ul>
 <h2 id="方法二扫描-pdf-小票的-ocr-处理">方法二：扫描 PDF 小票的 OCR 处理</h2>
-<p>很多报销场景下，你收到的不是照片，而是一份扫描 PDF——比如用平板扫描仪做的，或者从公司系统导出的。这种 PDF 本质上是图片，文字不可选，需要 OCR 才能提取。</p>
-<p>Preview 的 Live Text 能处理不少扫描 PDF：在 Preview 中打开 PDF，点击文字区域，如果 Live Text 生效，直接复制即可。如果不行，你需要更专业的工具。Adobe Acrobat Pro 的 OCR 功能（工具 → 扫描与 OCR → 识别文本）可以处理复杂的扫描件，但需要付费订阅。开源方案是 ocrmypdf，一个命令行工具，免费且效果不错，适合有技术背景的用户。</p>
-<p>还有一个容易被忽略的选项：iPhone 的 Notes 和 Files 应用有“扫描文稿”功能，生成的 PDF 会自动 OCR，文字可直接搜索。如果你用 iPhone 扫描小票，这个功能已经帮你处理好了。</p>
+<p>先试着选中 PDF 里的文字。能选中就直接拷贝，不需要 OCR。</p>
+<p>选不中的话，可以让“预览”把文字加进去：</p>
+<ol>
+<li>用“预览”打开 PDF。</li>
+<li>选取“文件”>“导出”。</li>
+<li>选择“嵌入文本”，然后存储。</li>
+</ol>
+<p>导出的 PDF 在任何 PDF 阅读器里都能选中文字。如果文稿里的文字之前已经识别过，这个选项不会出现。</p>
+<p>文件很多时，可以用免费的命令行工具 <a href="https://github.com/ocrmypdf/OCRmyPDF">ocrmypdf</a>。识别中文需要安装语言数据，并加上 <code>-l chi_sim</code>：</p>
+<pre><code class="language-bash">brew install ocrmypdf tesseract-lang
+ocrmypdf -l chi_sim input.pdf output.pdf
+</code></pre>
 <h3 id="什么时候这个方法失效">什么时候这个方法失效</h3>
-<p>扫描 PDF 的 OCR 成功率取决于扫描质量。如果原稿模糊、有折痕、或者背景有图案，OCR 可能会漏掉或错认文字。Adobe Acrobat Pro 的纠错能力更强，但也不是万能的。</p>
-<p>此外，如果小票上的文字是手写的（比如餐厅手写账单），OCR 基本无能为力。Apple Vision 框架对手写体的支持有限，专业 OCR 工具也好不到哪去。</p>
+<p>扫描件模糊或分辨率太低时，换什么工具都很难识别准确。原件还在的话，重新扫描更可靠。手写收据更难，可以参考<a href="../ocr-handwriting-on-mac-honest-guide/">Mac 手写文字 OCR 实情指南</a>。</p>
 <h2 id="方法三用-cheese-ocr-从任意应用中提取文字">方法三：用 Cheese! OCR 从任意应用中提取文字</h2>
-<p>如果你经常需要从小票中提取文字，而且这些文字出现在各种应用里——比如在微信聊天记录里、在 Safari 打开的网页上、或者在某个不支持 Live Text 的图片查看器中——那么一个全局快捷键驱动的 OCR 工具会更高效。</p>
-<p>Cheese! OCR 就是这样的工具。安装后，默认快捷键是 Shift+Command+E。按下快捷键，屏幕会变暗，你拖选小票所在的区域，文字就会被识别并自动复制到剪贴板。整个过程在设备本地完成，不联网，不发送任何数据——小票上包含姓名、地址、消费金额等个人信息，本地处理能避免隐私泄露风险。</p>
-<p>Cheese! OCR 基于 Apple Vision 框架，支持英文、简体中文、繁体中文、日文、韩文、法文、德文、意大利文、西班牙文、葡萄牙文。如果你经常处理多语言小票（比如海外消费），这个功能很实用。而且它不限制应用——只要文字在屏幕上，就能提取。</p>
+<p>小票就在屏幕上，却选不中文字，比如在微信聊天、网页或报销系统里，这时适合用它。</p>
+<p>按下 Shift+Command+E，框选需要的部分，文字就会进入剪贴板，不用先把图片存下来再打开。</p>
+<p><a href="../../">Cheese! OCR 是我们做的 Mac OCR 工具</a>，在中国区一次性付费 ¥38，需要 macOS 14 或更高版本。它用的是 Apple 的文字识别，所以同一张图不会比“预览”更准。它也不会自动整理小票或填写报销表。</p>
+<p>识别在你的 Mac 上完成，应用没有网络权限。小票上有地址、电话时，这一点比较重要。</p>
 <h2 id="三种方法对比">三种方法对比</h2>
 <table>
 <thead>
@@ -192,69 +220,78 @@
 </thead>
 <tbody>
 <tr>
-<td>Live Text（Photos/Preview）</td>
-<td>清晰的小票照片或扫描 PDF，偶尔使用</td>
-<td>不支持第三方图片查看器；热敏纸褪色时失效；系统需 macOS 12+</td>
+<td>实况文本（照片/预览）</td>
+<td>几张小票照片或截图</td>
+<td>品名和金额可能被分开拷贝</td>
 </tr>
 <tr>
-<td>扫描 PDF OCR（Adobe Acrobat Pro / ocrmypdf）</td>
-<td>批量处理扫描 PDF，需要高精度</td>
-<td>需要付费或命令行操作；手写体无效</td>
+<td>嵌入文本（预览）或 ocrmypdf</td>
+<td>扫描的 PDF、页数较多</td>
+<td>需要清晰的扫描件；ocrmypdf 要用终端</td>
 </tr>
 <tr>
 <td>Cheese! OCR</td>
-<td>从任意应用中快速提取文字，注重隐私</td>
-<td>需要安装第三方应用；对褪色热敏纸同样有限</td>
+<td>显示在其他应用或网页里的小票</td>
+<td>付费；每次只识别一个框选区域</td>
 </tr>
 </tbody>
 </table>
 <h2 id="常见问题排查">常见问题排查</h2>
-<p>如果你发现 OCR 识别不出文字，先检查几个常见原因。第一，小票是否清晰？热敏纸褪色或光线不足是最大的敌人——换个角度重新拍照，或者用扫描仪提高对比度。第二，系统版本是否够新？Live Text 需要 macOS 12 或更新版本。第三，语言设置是否正确？Apple Vision 支持的语言列表有限，如果小票是俄语或阿拉伯语，需要改用 Tesseract 或云端 OCR 服务。</p>
-<p>如果使用 Cheese! OCR 时快捷键没反应，检查系统偏好设置 → 隐私与安全性 → 辅助功能，确保 Cheese! OCR 已被授权。截图类工具都需要这个权限。</p>
+<p><strong>每次都要核对的内容</strong>：总额、税额和日期。0 和 8、1 和 7、小数点最容易出错。拷贝出来的文字不能代替小票，原件或照片也要保留。</p>
+<p><strong>“预览”里选不中文字</strong>：打开“工具”>“文本选择”。实况文本需要 macOS 12 或更高版本，部分语言和地区不可用。</p>
+<p><strong>Cheese! OCR 识别不到内容</strong>：它需要的是屏幕录制权限，不是辅助功能权限。请在“系统设置”>“隐私与安全性”里找到录屏权限，允许 Cheese! OCR，然后重新打开应用。</p>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li>Apple 支持：<a href="https://support.apple.com/zh-cn/guide/preview/prvw625a5b2c/mac">在 Mac 上的“预览”中使用“实况文本”与照片中的文本交互</a></li>
+<li>Apple 支持：<a href="https://support.apple.com/zh-cn/guide/preview/prvw1ddb1cdf/mac">在 PDF 中嵌入文本</a></li>
+<li>Apple 支持：<a href="https://support.apple.com/zh-cn/guide/photos/pht986175f5f/mac">在 Mac 上查找收据、文稿和最近编辑的照片等</a></li>
+<li><a href="https://ocrmypdf.readthedocs.io/">OCRmyPDF 文档（英文）</a></li>
+</ul>
     </article>
 
     <section class="article-faq">
         <h2>常见问题</h2>
         <details class="faq-item">
-            <summary>Live Text 能识别所有小票上的文字吗？</summary>
-            <div class="answer">不能。Live Text 依赖 Apple Vision 框架，对打印清晰的收据效果很好，但热敏纸褪色、字体模糊或光线不足时，识别率会大幅下降。此外，它不支持俄语、阿拉伯语、希伯来语等脚本，这些情况需要 Tesseract 或云端 OCR 服务。</div>
-        </details>
-        <details class="faq-item">
             <summary>从邮件里收到的 PDF 小票需要 OCR 吗？</summary>
-            <div class="answer">通常不需要。Uber Eats、亚马逊、航空公司等发来的 PDF 小票大多是原生 PDF，文字本身就是可选的，直接复制即可。只有扫描生成的 PDF（比如用平板扫描仪做的）才需要 OCR 处理。</div>
-        </details>
-        <details class="faq-item">
-            <summary>用 Cheese! OCR 处理小票安全吗？</summary>
-            <div class="answer">安全。Cheese! OCR 所有处理都在设备本地完成，不联网，不发送任何数据到服务器。小票上包含姓名、地址、消费金额等个人信息，本地处理能避免隐私泄露风险。默认快捷键是 Shift+Command+E。</div>
+            <div class="answer">很多时候不需要。用“预览”打开，能选中文字就直接拷贝。选不中，说明它是图片形式的 PDF，才需要 OCR。</div>
         </details>
         <details class="faq-item">
             <summary>批量处理几十张小票照片，最快的方法是什么？</summary>
-            <div class="answer">用 iPhone 拍照后 AirDrop 到 Mac，在 Photos 中全选，用 Live Text 逐张复制粘贴。如果需要更高效的批量流程，可以考虑用 Cheese! OCR 配合自动化工具（如 Shortcuts），或者用 Adobe Acrobat Pro 的批量 OCR 功能。</div>
+            <div class="answer">把小票扫描成一个 PDF，用“预览”的“嵌入文本”一次处理；文件很多时可以用免费的命令行工具 ocrmypdf。Cheese! OCR 每次识别一个框选区域，适合零散几张，不适合大批量。</div>
+        </details>
+        <details class="faq-item">
+            <summary>手写的收据能识别吗？</summary>
+            <div class="answer">字迹清楚时有可能识别出来，但金额和姓名容易出错，必须逐项核对。字数不多时，直接手动输入往往更快。</div>
+        </details>
+        <details class="faq-item">
+            <summary>用 Cheese! OCR 处理小票安全吗？</summary>
+            <div class="answer">识别在你的 Mac 上完成，应用没有网络权限，图片不会发送出去。识别出的文字会进入剪贴板，并保存在本机的历史记录里。</div>
         </details>
     </section>
 
     <section class="article-cta">
         <div class="cta-card">
             <h2>试试 Cheese! OCR</h2>
-            <p>一个快捷键,框选,文字到剪贴板。一次性 $5.99,完全本地运行,任何你能看到的 app 都能用。</p>
-            <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">在 Mac App Store 下载</a>
+            <p>一个快捷键,框选,文字到剪贴板。一次性付费 ¥38,完全本地运行,任何你能看到的 app 都能用。</p>
+            <a href="https://apps.apple.com/cn/app/id6760889131?pt=128653551&amp;ct=guide_receipt&amp;mt=8" class="cta-button">在 Mac App Store 下载</a>
+            <p class="cta-more"><a href="../../">了解这款 Mac OCR 工具</a></p>
         </div>
     </section>
 
     <section class="article-related">
         <h2>相关文章</h2>
         <div class="related-grid">
+            <a href="../ocr-handwriting-on-mac-honest-guide/" class="related-card">
+                <h3>Mac 手写文字 OCR 实情指南：哪些能识，哪些识不出</h3>
+                <p>Mac 可以把手写文字转成文本，先用免费的“预览”试。这里写了操作步骤、实测中出现的错误，以及识别不出来时该用什么工具。</p>
+            </a>
+            <a href="../how-to-ocr-pdf-on-mac/" class="related-card">
+                <h3>如何在 Mac 上 OCR 识别 PDF（2026）：原生版、扫描版、混合版完整指南</h3>
+                <p>在 Mac 上识别原生 PDF、扫描版 PDF 和受保护 PDF 的实用指南——不上传任何文件到云端。</p>
+            </a>
             <a href="../extract-text-from-screenshot-on-mac/" class="related-card">
                 <h3>如何在 Mac 上从截图中提取文字（三种方法对比）</h3>
                 <p>实况文本、Cmd+Shift+5 浮动操作、Cheese! OCR 三种从截图取文的方法，何时用哪个最划算。</p>
-            </a>
-            <a href="../how-on-device-ocr-works/" class="related-card">
-                <h3>设备端 OCR 是如何工作的：Apple Vision 框架解析</h3>
-                <p>从技术角度解读 Apple Vision 如何在设备端完成 OCR，以及为什么它比云端更快、对隐私更友好。</p>
-            </a>
-            <a href="../ocr-asian-languages-on-mac/" class="related-card">
-                <h3>Mac 上中文 OCR 完整指南：繁简、混排、古籍与外刊</h3>
-                <p>从繁简识别到中英混排，从扫描古籍到外刊学术论文——一篇覆盖中文 OCR 的所有典型场景。</p>
             </a>
         </div>
     </section>

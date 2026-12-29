@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 
-    <title>Mac でレシートを OCR する方法（経費精算・確定申告に） — Cheese! OCR Blog</title>
-    <meta name="description" content="Mac でレシートからテキストを取り出す確実な 3 つの方法——写真アプリのライブテキスト、スキャン PDF の OCR、ホットキー OCR ツール——それぞれが効かないケースも解説。">
+    <title>Macでレシート・領収書をOCRする方法3つ｜無料の標準機能から</title>
+    <meta name="description" content="レシートの写真を「プレビュー」で開き、文字をドラッグしてコピーするだけ。スキャンしたPDFは「テキストを埋め込む」で文字を選べるようになります。無料の手順と、うまくいかないときの対処をまとめました。">
 
     <link rel="canonical" href="https://cheeseocr.zhangshifeng.dev/ja/blog/how-to-ocr-receipt-on-mac/">
     <link rel="alternate" hreflang="en" href="https://cheeseocr.zhangshifeng.dev/blog/how-to-ocr-receipt-on-mac/">
@@ -25,27 +25,28 @@
 
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cheese! OCR">
-    <meta property="og:title" content="Mac でレシートを OCR する方法（経費精算・確定申告に）">
-    <meta property="og:description" content="Mac でレシートからテキストを取り出す確実な 3 つの方法——写真アプリのライブテキスト、スキャン PDF の OCR、ホットキー OCR ツール——それぞれが効かないケースも解説。">
+    <meta property="og:title" content="Mac でレシート・領収書を OCR する方法（経費精算・確定申告に）">
+    <meta property="og:description" content="レシートの写真を「プレビュー」で開き、文字をドラッグしてコピーするだけ。スキャンしたPDFは「テキストを埋め込む」で文字を選べるようになります。無料の手順と、うまくいかないときの対処をまとめました。">
     <meta property="og:url" content="https://cheeseocr.zhangshifeng.dev/ja/blog/how-to-ocr-receipt-on-mac/">
     <meta property="og:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ja_JP">
     <meta property="article:published_time" content="2026-04-29">
+    <meta property="article:modified_time" content="2026-12-29">
     <meta property="article:author" content="Cheese! OCR Team">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Mac でレシートを OCR する方法（経費精算・確定申告に）">
-    <meta name="twitter:description" content="Mac でレシートからテキストを取り出す確実な 3 つの方法——写真アプリのライブテキスト、スキャン PDF の OCR、ホットキー OCR ツール——それぞれが効かないケースも解説。">
+    <meta name="twitter:title" content="Mac でレシート・領収書を OCR する方法（経費精算・確定申告に）">
+    <meta name="twitter:description" content="レシートの写真を「プレビュー」で開き、文字をドラッグしてコピーするだけ。スキャンしたPDFは「テキストを埋め込む」で文字を選べるようになります。無料の手順と、うまくいかないときの対処をまとめました。">
     <meta name="twitter:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
 
     <script type="application/ld+json">
     {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Mac でレシートを OCR する方法（経費精算・確定申告に）",
-  "description": "Mac でレシートからテキストを取り出す確実な 3 つの方法——写真アプリのライブテキスト、スキャン PDF の OCR、ホットキー OCR ツール——それぞれが効かないケースも解説。",
+  "headline": "Mac でレシート・領収書を OCR する方法（経費精算・確定申告に）",
+  "description": "レシートの写真を「プレビュー」で開き、文字をドラッグしてコピーするだけ。スキャンしたPDFは「テキストを埋め込む」で文字を選べるようになります。無料の手順と、うまくいかないときの対処をまとめました。",
   "author": {
     "@type": "Organization",
     "name": "Cheese! OCR",
@@ -57,7 +58,7 @@
     "url": "https://cheeseocr.zhangshifeng.dev/"
   },
   "datePublished": "2026-04-29",
-  "dateModified": "2026-04-29",
+  "dateModified": "2026-12-29",
   "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
   "url": "https://cheeseocr.zhangshifeng.dev/ja/blog/how-to-ocr-receipt-on-mac/",
   "inLanguage": "ja",
@@ -75,18 +76,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "ライブテキストはどんなレシートでも認識できますか？",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "ライブテキストは、macOS 12 以降の写真アプリとプレビューで利用できます。印刷された感熱紙のレシートは、照明が良ければ問題なく認識します。ただし、経年で文字が薄くなった感熱紙は、どの OCR エンジンでも認識が不安定です。また、ロシア語やアラビア語など、Apple Vision が対応していない言語のレシートは認識できません。"
-      }
-    },
-    {
-      "@type": "Question",
       "name": "メールで届いたレシート PDF は OCR が必要ですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Uber Eats や Amazon、航空会社などから届く PDF レシートの多くは、最初からテキストが選択可能なネイティブ PDF です。その場合は OCR は不要で、そのままテキストをコピーできます。スキャナーで取り込んだ PDF の場合は、プレビューのライブテキストか、Adobe Acrobat Pro の OCR 機能を使ってテキスト化します。"
+        "text": "不要なことも多いです。プレビューで開いて、文字を選択できればそのままコピーできます。選択できなければ、画像として保存された PDF なので OCR が必要です。"
       }
     },
     {
@@ -94,15 +87,23 @@
       "name": "複数のレシートをまとめて処理する方法はありますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "iPhone のメモアプリやファイルアプリには「書類をスキャン」機能があり、スキャンした書類は自動的に検索可能な PDF になります。その PDF を Mac に転送して、写真アプリで開けばライブテキストが使えます。大量のレシート写真を一括処理する場合は、Cheese! OCR のようなホットキー型ツールが効率的です。"
+        "text": "1 つの PDF にまとめてスキャンし、プレビューの「テキストを埋め込む」を使う方法があります。ファイルが多いなら、無料のコマンドラインツール ocrmypdf も便利です。Cheese! OCR は選んだ範囲を 1 回ずつ読み取るアプリなので、大量の処理には向きません。"
       }
     },
     {
       "@type": "Question",
-      "name": "レシートの金額にカンマとドットの違いは影響しますか？",
+      "name": "手書きの領収書も読み取れますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "OCR は金額の表記をそのままテキストとして抽出します。アメリカ式のドット区切り（$12.50）もヨーロッパ式のカンマ区切り（€12,50）も、そのままの形式で出力されます。OCR が自動的に正規化することはありませんので、経費精算の際はご自身で確認してください。"
+        "text": "はっきりした横書きなら読めることがありますが、金額や宛名は間違いやすい部分です。手書きの領収書は、入力してから見比べるほうが早いこともあります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cheese! OCR でレシートを読み取ると、画像はどこかに送信されますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "送信されません。文字の認識は Mac の中で行い、アプリにはネットワークの権限がありません。読み取った文字はクリップボードと、Mac 内の履歴に残ります。"
       }
     }
   ]
@@ -129,7 +130,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Mac でレシートを OCR する方法（経費精算・確定申告に）"
+      "name": "Mac でレシート・領収書を OCR する方法（経費精算・確定申告に）"
     }
   ]
 }
@@ -148,114 +149,149 @@
     </nav>
 
     <header class="article-header">
-        <h1>Mac でレシートを OCR する方法（経費精算・確定申告に）</h1>
+        <h1>Mac でレシート・領収書を OCR する方法（経費精算・確定申告に）</h1>
         <p class="article-meta">
         <time datetime="2026-04-29">2026年4月29日</time>
-            · 約 8 分
+            · 更新日 <time datetime="2026-12-29">2026年12月29日</time>
+            · 約 5 分
         </p>
     </header>
 
     <aside class="tldr">
         <strong>要点</strong>
-        この記事では、Mac でレシートからテキストを抽出する 3 つの方法を比較します。まずは macOS 標準のライブテキストを試すのがおすすめです。写真アプリやプレビューでレシート写真を開き、テキストを選択してコピーできます。次に、メールで届いた PDF レシートは多くの場合、すでにテキスト選択可能です。スキャンした PDF にはプレビューのライブテキストが有効ですが、認識できない場合は Adobe Acrobat Pro や ocrmypdf を使います。最後に、ライブテキストが対応していないアプリで開いた画像や、バッチ処理が必要な場合は、Cheese! OCR のようなホットキー駆動のツールが便利です。すべてオンデバイスで処理されるため、個人情報を含むレシートにも安心です。
+        レシートの写真を「プレビュー」で開き、文字をドラッグしてコピーします。無料で、追加のアプリはいりません。スキャンした PDF なら、「ファイル」＞「書き出す」で「テキストを埋め込む」を選ぶと、文字を選択できる PDF になります。メールで届いた PDF は、そのままコピーできることもあります。合計金額と日付は、必ず元のレシートと見比べてください。
     </aside>
 
+    <p class="article-quick-cta">
+        文字を選択できないアプリや Web ページのレシートには、画面の好きな範囲を読み取れる Cheese! OCR が使えます。画像は外部に送信しません。
+        <a href="https://apps.apple.com/jp/app/id6760889131?pt=128653551&amp;ct=guide_receipt&amp;mt=8">Mac App Store で入手</a>
+    </p>
+
     <article class="article-body">
-<p>経費精算や確定申告の時期になると、机の上に溜まったレシートの山を前にため息をついた経験はありませんか。一枚一枚手で入力するのは時間がかかりますし、入力ミスも心配です。Mac を使っているなら、レシートからテキストを自動で抽出する方法がいくつかあります。</p>
-<p>この記事では、3 つの方法を紹介します。まずは macOS に標準搭載されているライブテキストを使う方法、次にメールやスキャナーで受け取った PDF を扱う方法、そして最後に、より柔軟なホットキー駆動の OCR ツールを使う方法です。それぞれに得意な場面と苦手な場面がありますので、ご自身の作業に合ったものを選んでください。</p>
-<h2 id="写真アプリのライブテキストを使う方法">写真アプリのライブテキストを使う方法</h2>
-<p>macOS 12 Monterey 以降、写真アプリとプレビューにはライブテキスト機能が搭載されています。これは、画像内の文字を認識して選択・コピーできる機能です。レシートの写真を撮って Mac に取り込めば、すぐにテキスト化できます。</p>
-<p>具体的な手順は次の通りです。まず、iPhone でレシートを撮影します。明るい場所で、文字がはっきり写るように撮ってください。その写真を AirDrop で Mac に送り、写真アプリで開きます。すると、画像内のテキスト部分にカーソルを合わせると自動的に選択可能になります。あとはコピーして、経費精算のスプレッドシートや会計ソフトに貼り付けるだけです。</p>
-<p>ライブテキストは、電話番号や住所、日付、金額などをタップ可能なデータとして認識します。レシートからこれらの情報を素早く取り出したい場合に便利です。</p>
-<h3 id="ライブテキストが効かないケース">ライブテキストが効かないケース</h3>
-<p>ライブテキストは便利ですが、すべてのレシートで完璧に動作するわけではありません。特に、経年で印字が薄くなった感熱紙のレシートは認識率が低下します。これはライブテキストに限らず、どの OCR エンジンでも同様です。</p>
-<p>また、ライブテキストは Apple Vision フレームワークを使用しており、対応言語が限られています。英語、中国語（簡体字・繁体字）、日本語、韓国語、フランス語、ドイツ語、イタリア語、スペイン語、ポルトガル語には対応していますが、ロシア語やアラビア語、ヘブライ語、タイ語などは認識できません。これらの言語のレシートを扱う場合は、Tesseract やクラウド OCR サービスを検討する必要があります。</p>
-<p>さらに、ライブテキストは写真アプリとプレビューでのみ動作します。サードパーティ製の画像ビューアで開いたレシート画像には適用できません。</p>
+<p>経費精算や確定申告の前に、たまったレシートを 1 枚ずつ手で入力するのは大変です。日付、店名、金額をコピーできれば、入力の手間を減らせます。</p>
+<p>手元にあるものに合わせて、方法を選んでください。</p>
+<ul>
+<li><strong>写真やスクリーンショット</strong>：方法 1「プレビュー」</li>
+<li><strong>スキャンした PDF</strong>：方法 2「テキストを埋め込む」</li>
+<li><strong>アプリや Web ページに表示されたレシート</strong>：方法 3「Cheese! OCR」</li>
+</ul>
+<h2 id="写真アプリやプレビューのテキスト認識表示を使う方法">写真アプリやプレビューのテキスト認識表示を使う方法</h2>
+<ol>
+<li>レシートの写真を「プレビュー」で開きます。</li>
+<li>文字の上にポインタを置き、ドラッグして選択します。選択できないときは、「ツール」＞「テキスト選択」を選びます。</li>
+<li>Control キーを押しながら選択部分をクリックし、「テキストをコピー」を選びます。</li>
+<li>表計算ソフトや会計ソフトに貼り付けます。</li>
+</ol>
+<p>「写真」アプリでも同じようにコピーできます。レシートの写真が見つからないときは、「写真」のサイドバーにある「ユーティリティ」を開いてみてください。macOS 15 以降では、「領収書」にまとまっています。</p>
+<h3 id="テキスト認識表示が効かないケース">テキスト認識表示が効かないケース</h3>
+<ul>
+<li><strong>印字が薄くなった感熱紙</strong>：目で読みにくいものは、OCR でも読みにくくなります。受け取ったら早めに撮っておきましょう。</li>
+<li><strong>品名と金額が左右に離れたレシート</strong>：品名と金額が別々にコピーされることがあります。必要なのが合計だけなら、その行だけを選びます。</li>
+<li><strong>画像の文字を選択できないアプリ</strong>：方法 3 を使います。</li>
+</ul>
 <h2 id="メールやスキャン-pdf-のテキストを抽出する方法">メールやスキャン PDF のテキストを抽出する方法</h2>
-<p>Uber Eats や Amazon、航空会社などから届くレシート PDF は、多くの場合、最初からテキストが選択可能なネイティブ PDF です。この場合は OCR は不要で、そのままテキストを選択してコピーできます。まずは PDF 内でテキストが選択できるかどうかを確認してください。</p>
-<p>一方、スキャナーで取り込んだ PDF は画像として保存されているため、OCR 処理が必要です。プレビューで開けばライブテキストが機能しますが、認識精度が不十分な場合もあります。そのような場合は、Adobe Acrobat Pro の OCR 機能や、オープンソースのコマンドラインツール ocrmypdf を使うと良いでしょう。</p>
-<p>iPhone のメモアプリやファイルアプリには「書類をスキャン」機能があり、スキャンした書類は自動的に検索可能な PDF になります。この機能を使えば、スキャンしたレシートを Mac に転送して、すぐにテキストを抽出できます。</p>
+<p>まず、PDF の文字を選択してみてください。選択できれば OCR は不要で、そのままコピーできます。</p>
+<p>選択できないときは、プレビューで文字を埋め込めます。</p>
+<ol>
+<li>PDF を「プレビュー」で開きます。</li>
+<li>「ファイル」＞「書き出す」を選びます。</li>
+<li>「テキストを埋め込む」を選択して保存します。</li>
+</ol>
+<p>書き出した PDF は、ほかの PDF ビューアでも文字を選択できます。すでに文字が認識されている書類では、この項目は表示されません。</p>
+<p>ファイルが多いなら、無料のコマンドラインツール <a href="https://github.com/ocrmypdf/OCRmyPDF">ocrmypdf</a> があります。日本語のレシートには日本語の言語データを入れ、<code>-l jpn</code> を付けて実行します。</p>
+<pre><code class="language-bash">brew install ocrmypdf tesseract-lang
+ocrmypdf -l jpn input.pdf output.pdf
+</code></pre>
 <h3 id="この方法が向かないケース">この方法が向かないケース</h3>
-<p>メールで届いた PDF が画像ベースの場合、プレビューのライブテキストが認識できないことがあります。また、スキャンした PDF の解像度が低い場合や、文字がかすれている場合も認識率が低下します。大量のレシートを一括処理する場合、一枚ずつ PDF を開いてコピーするのは手間がかかります。</p>
+<p>ぼやけたスキャンや解像度の低い PDF は、どのツールでもうまく読めません。紙が残っているなら、スキャンし直すほうが確実です。手書きの領収書については、「<a href="../ocr-handwriting-on-mac-honest-guide/">Mac で手書き文字を OCR する方法</a>」にまとめました。</p>
 <h2 id="cheese-ocr-を使う方法">Cheese! OCR を使う方法</h2>
-<p>ライブテキストが対応していないアプリでレシート画像を開いている場合や、より素早くテキストを抽出したい場合には、Cheese! OCR が便利です。このアプリは、デフォルトのホットキー Shift+Command+E を押すと、画面上の任意の領域をドラッグ選択して OCR を実行します。認識されたテキストは自動的にクリップボードにコピーされるので、そのまま貼り付けるだけです。</p>
-<p>Cheese! OCR は Apple Vision フレームワークを使用しており、すべての処理がオンデバイスで行われます。そのため、レシートに含まれる個人情報がネットワークに送信されることはありません。経費精算や確定申告で扱うレシートには、住所や電話番号などの個人情報が含まれていることが多いので、セキュリティ面でも安心です。</p>
-<p>また、Cheese! OCR は写真アプリやプレビュー以外のアプリでも動作します。例えば、ブラウザで開いたレシート画像や、サードパーティ製の画像ビューアで開いた画像でも OCR が可能です。複数のレシートを連続して処理する場合も、ホットキー一つで素早くテキストを抽出できます。</p>
+<p>チャットや Web ページ、経費精算のサービスなど、画面には見えているのに文字を選択できないときに使います。</p>
+<p>Shift+Command+E を押して必要な部分を囲むと、読み取った文字がクリップボードに入ります。画像を保存して開き直す手間がありません。</p>
+<p><a href="../../">Mac OCR アプリ「Cheese! OCR」</a>は、私たちが作っているアプリです。1,000 円の買い切りで、macOS 14 以降に対応しています。Apple の文字認識を使っているので、同じ画像ならプレビューより正確に読めるわけではありません。レシートの仕分けや、会計ソフトへの自動入力の機能もありません。</p>
+<p>文字の認識は Mac の中で行い、アプリにはネットワークの権限がありません。住所や電話番号が載ったレシートも、外部に送信せずに読み取れます。</p>
 <h2 id="3-つの方法を比較する">3 つの方法を比較する</h2>
 <table>
 <thead>
 <tr>
 <th>方法</th>
-<th>最適な場面</th>
-<th>制限</th>
+<th>向いている場面</th>
+<th>注意点</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ライブテキスト（写真アプリ）</td>
-<td>撮影したレシート写真を一枚ずつ処理する場合</td>
-<td>写真アプリとプレビュー限定、対応言語に制限あり</td>
+<td>プレビュー・写真</td>
+<td>写真やスクリーンショットが数枚</td>
+<td>品名と金額が別々にコピーされることがある</td>
 </tr>
 <tr>
-<td>PDF の OCR（プレビュー・Acrobat）</td>
-<td>スキャン PDF やメール添付の PDF を処理する場合</td>
-<td>バッチ処理には不向き、画像 PDF は認識率が低下</td>
+<td>テキストを埋め込む・ocrmypdf</td>
+<td>スキャンした PDF、枚数が多いとき</td>
+<td>鮮明なスキャンが必要。ocrmypdf はターミナルで操作する</td>
 </tr>
 <tr>
 <td>Cheese! OCR</td>
-<td>あらゆるアプリの画像から素早くテキストを抽出したい場合</td>
-<td>専用アプリのインストールが必要</td>
+<td>アプリや Web ページに表示されたレシート</td>
+<td>有料。1 回に読み取れるのは選んだ範囲だけ</td>
 </tr>
 </tbody>
 </table>
 <h2 id="よくあるトラブルと対処法">よくあるトラブルと対処法</h2>
-<p>OCR を実行しようとしても、テキストが認識されないことがあります。まず確認してほしいのは、画像の明るさと解像度です。暗い場所で撮影したレシートや、ピントが合っていない写真は認識率が下がります。可能であれば、明るい場所で撮り直してください。</p>
-<p>また、ライブテキストが機能しない場合、macOS のバージョンが 12 以上であることを確認してください。それ以前のバージョンではライブテキストは利用できません。さらに、システム環境設定で写真アプリとプレビューに画像へのアクセス許可が与えられているかも確認しましょう。</p>
-<p>Cheese! OCR を使用する場合、初回起動時に画面収録の許可を求められます。これは OCR のために画面の一部をキャプチャするために必要な権限です。許可しないと OCR が実行できませんので、指示に従って設定してください。</p>
+<p><strong>毎回確認したいところ</strong>：合計、消費税、日付です。0 と 8、1 と 7、カンマとピリオドは特に見間違えやすいので、元のレシートと見比べてください。コピーした文字は、レシートの代わりにはなりません。原本や画像も残しておきましょう。</p>
+<p><strong>プレビューで文字を選択できない</strong>：「ツール」＞「テキスト選択」をオンにします。テキスト認識表示は macOS 12 以降の機能で、言語や地域によっては使えません。</p>
+<p><strong>Cheese! OCR で読み取れない</strong>：「システム設定」＞「プライバシーとセキュリティ」の「画面収録とシステムオーディオ録音」で Cheese! OCR を許可し、アプリを開き直してください。</p>
+<h2 id="参考にした資料">参考にした資料</h2>
+<ul>
+<li>Apple サポート「<a href="https://support.apple.com/ja-jp/guide/preview/prvw625a5b2c/mac">Macの「プレビュー」でテキスト認識表示を使用して写真の中のテキストを操作する</a>」</li>
+<li>Apple サポート「<a href="https://support.apple.com/ja-jp/guide/preview/prvw1ddb1cdf/mac">PDFにテキストを埋め込む</a>」</li>
+<li>Apple サポート「<a href="https://support.apple.com/ja-jp/guide/photos/pht986175f5f/mac">Macで領収書、書類、最近編集した写真などを検索する</a>」</li>
+<li><a href="https://ocrmypdf.readthedocs.io/">OCRmyPDF のドキュメント（英語）</a></li>
+</ul>
     </article>
 
     <section class="article-faq">
         <h2>よくある質問</h2>
         <details class="faq-item">
-            <summary>ライブテキストはどんなレシートでも認識できますか？</summary>
-            <div class="answer">ライブテキストは、macOS 12 以降の写真アプリとプレビューで利用できます。印刷された感熱紙のレシートは、照明が良ければ問題なく認識します。ただし、経年で文字が薄くなった感熱紙は、どの OCR エンジンでも認識が不安定です。また、ロシア語やアラビア語など、Apple Vision が対応していない言語のレシートは認識できません。</div>
-        </details>
-        <details class="faq-item">
             <summary>メールで届いたレシート PDF は OCR が必要ですか？</summary>
-            <div class="answer">Uber Eats や Amazon、航空会社などから届く PDF レシートの多くは、最初からテキストが選択可能なネイティブ PDF です。その場合は OCR は不要で、そのままテキストをコピーできます。スキャナーで取り込んだ PDF の場合は、プレビューのライブテキストか、Adobe Acrobat Pro の OCR 機能を使ってテキスト化します。</div>
+            <div class="answer">不要なことも多いです。プレビューで開いて、文字を選択できればそのままコピーできます。選択できなければ、画像として保存された PDF なので OCR が必要です。</div>
         </details>
         <details class="faq-item">
             <summary>複数のレシートをまとめて処理する方法はありますか？</summary>
-            <div class="answer">iPhone のメモアプリやファイルアプリには「書類をスキャン」機能があり、スキャンした書類は自動的に検索可能な PDF になります。その PDF を Mac に転送して、写真アプリで開けばライブテキストが使えます。大量のレシート写真を一括処理する場合は、Cheese! OCR のようなホットキー型ツールが効率的です。</div>
+            <div class="answer">1 つの PDF にまとめてスキャンし、プレビューの「テキストを埋め込む」を使う方法があります。ファイルが多いなら、無料のコマンドラインツール ocrmypdf も便利です。Cheese! OCR は選んだ範囲を 1 回ずつ読み取るアプリなので、大量の処理には向きません。</div>
         </details>
         <details class="faq-item">
-            <summary>レシートの金額にカンマとドットの違いは影響しますか？</summary>
-            <div class="answer">OCR は金額の表記をそのままテキストとして抽出します。アメリカ式のドット区切り（$12.50）もヨーロッパ式のカンマ区切り（€12,50）も、そのままの形式で出力されます。OCR が自動的に正規化することはありませんので、経費精算の際はご自身で確認してください。</div>
+            <summary>手書きの領収書も読み取れますか？</summary>
+            <div class="answer">はっきりした横書きなら読めることがありますが、金額や宛名は間違いやすい部分です。手書きの領収書は、入力してから見比べるほうが早いこともあります。</div>
+        </details>
+        <details class="faq-item">
+            <summary>Cheese! OCR でレシートを読み取ると、画像はどこかに送信されますか？</summary>
+            <div class="answer">送信されません。文字の認識は Mac の中で行い、アプリにはネットワークの権限がありません。読み取った文字はクリップボードと、Mac 内の履歴に残ります。</div>
         </details>
     </section>
 
     <section class="article-cta">
         <div class="cta-card">
             <h2>Cheese! OCR を試す</h2>
-            <p>ホットキー一つ、ドラッグで範囲選択、テキストはクリップボードへ。買い切り $5.99、完全オンデバイス、画面に表示されているものなら何でも対応。</p>
-            <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Mac App Store で入手</a>
+            <p>ホットキー一つ、ドラッグで範囲選択、テキストはクリップボードへ。買い切り 1,000 円、処理はすべて Mac の中。画面に見えている文字なら、アプリを問わず使えます。</p>
+            <a href="https://apps.apple.com/jp/app/id6760889131?pt=128653551&amp;ct=guide_receipt&amp;mt=8" class="cta-button">Mac App Store で入手</a>
+            <p class="cta-more"><a href="../../">Mac OCR アプリ「Cheese! OCR」の機能を見る</a></p>
         </div>
     </section>
 
     <section class="article-related">
         <h2>関連記事</h2>
         <div class="related-grid">
+            <a href="../ocr-handwriting-on-mac-honest-guide/" class="related-card">
+                <h3>Mac で手書き文字を OCR する方法：できること・できないこと</h3>
+                <p>Mac は手書きのメモをどこまで読めるのか。実際に試した結果と、読めないときの手段をまとめました。</p>
+            </a>
+            <a href="../how-to-ocr-pdf-on-mac/" class="related-card">
+                <h3>Mac で PDF を OCR する方法（2026）: ネイティブ・スキャン・混在まで完全ガイド</h3>
+                <p>Mac でネイティブ／スキャン／保護付き PDF を OCR する実用ガイド。クラウドアップロードは一切なし。</p>
+            </a>
             <a href="../extract-text-from-screenshot-on-mac/" class="related-card">
                 <h3>Mac でスクリーンショットからテキストを抽出する方法（3 つの方法を比較）</h3>
                 <p>Live Text、Cmd+Shift+5、Cheese! OCR の 3 つの方法。それぞれをいつ使うべきか。</p>
-            </a>
-            <a href="../how-on-device-ocr-works/" class="related-card">
-                <h3>オンデバイス OCR はどう動くのか：Apple Vision Framework 解説</h3>
-                <p>Apple Vision がデバイス上で OCR を行う仕組み。なぜクラウドより速いのか、プライバシーへの意味は何か。</p>
-            </a>
-            <a href="../ocr-asian-languages-on-mac/" class="related-card">
-                <h3>Mac で日本語 OCR を使う完全ガイド：漫画・PDF・ビジネス文書</h3>
-                <p>漫画やスキャン本から駅看板、業務文書まで。日本語 OCR の典型シーンを一通りカバー。</p>
             </a>
         </div>
     </section>

@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#7EC8E3" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 
-    <title>Cheese! OCR — Mac 向けスクリーンショット OCR ツール｜英中日韓対応</title>
-    <meta name="description" content="ホットキーを押して範囲を選択するだけで、Mac 画面上のテキストを瞬時にクリップボードへ。Apple Vision による 100% オンデバイス処理。日本語・英語・中国語・韓国語に対応。Mac App Store で提供中。">
+    <title>Mac OCR アプリ「Cheese! OCR」｜画面の文字を範囲選択でコピー</title>
+    <meta name="description" content="Mac の画面に見えている文字を、⇧⌘E を押して囲むだけでコピーできる OCR アプリです。画像、動画、スキャン PDF の文字も読み取れます。オフラインで動作。1,000 円の買い切り、macOS 14 以降。">
 
     <link rel="canonical" href="https://cheeseocr.zhangshifeng.dev/ja/">
     <link rel="alternate" hreflang="en" href="https://cheeseocr.zhangshifeng.dev/">
@@ -24,7 +24,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cheese! OCR">
-    <meta property="og:title" content="Cheese! OCR — Mac 向けスクリーンショット OCR ツール">
+    <meta property="og:title" content="Mac OCR アプリ「Cheese! OCR」">
     <meta property="og:description" content="ホットキーを押して範囲を選択するだけで、Mac 画面上のテキストを瞬時にクリップボードへ。Apple Vision による 100% オンデバイス処理。">
     <meta property="og:url" content="https://cheeseocr.zhangshifeng.dev/ja/">
     <meta property="og:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
@@ -36,7 +36,7 @@
     <meta property="og:locale:alternate" content="ko_KR">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cheese! OCR — Mac 向けスクリーンショット OCR">
+    <meta name="twitter:title" content="Mac OCR アプリ「Cheese! OCR」">
     <meta name="twitter:description" content="ホットキーを押して範囲を選択するだけで、Mac 画面上のテキストをクリップボードへ。100% オンデバイス処理。">
     <meta name="twitter:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
 
@@ -167,6 +167,18 @@
             margin-right: auto;
             letter-spacing: 0;
         }
+
+        .hero-lead {
+            max-width: 600px;
+            margin: 1.25rem auto 0;
+            color: var(--hero-text);
+            font-size: 1.05rem;
+        }
+
+        .uc-card h3 a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
+        .final-cta { text-align: center; padding-top: 0; }
+        .final-cta .section-subtitle { margin-bottom: 0; }
 
         .cta {
             display: inline-flex;
@@ -370,14 +382,15 @@
       "name": "Cheese! OCR",
       "description": "ホットキーを押して範囲を選択するだけで、Mac 画面上のテキストを瞬時にクリップボードへ。Apple Vision による 100% オンデバイス処理。",
       "url": "https://cheeseocr.zhangshifeng.dev/ja/",
+      "dateModified": "2026-12-29",
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Productivity",
-      "operatingSystem": "macOS 13 and later",
+      "operatingSystem": "macOS 14 and later",
       "inLanguage": ["ja", "en", "zh-Hans", "ko"],
       "offers": {
         "@type": "Offer",
-        "price": "5.99",
-        "priceCurrency": "USD",
+        "price": "1000",
+        "priceCurrency": "JPY",
         "availability": "https://schema.org/InStock",
         "url": "https://apps.apple.com/app/cheese-ocr/id6760889131"
       },
@@ -395,11 +408,11 @@
         "https://cheeseocr.zhangshifeng.dev/screenshots/ja/slide5.png"
       ],
       "featureList": [
-        "カスタマイズ可能なホットキーで瞬時にスクリーンキャプチャ",
+        "ホットキー（Shift+Command+E）で画面の範囲をキャプチャ",
         "Apple Vision による 100% オンデバイス OCR",
-        "英語・中国語・日本語・韓国語に対応",
+        "日本語・英語・中国語（簡体字・繁体字）・韓国語に対応",
         "認識結果をクリップボードへ自動コピー",
-        "検索可能な OCR 履歴",
+        "直近の OCR 結果を Mac 内に保存",
         "軽量なメニューバーアプリ"
       ],
       "publisher": {
@@ -437,7 +450,7 @@
           "name": "対応している言語は？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "英語・中国語（簡体字）・日本語・韓国語に標準対応しています。一つの画像に複数言語（例：日本語と英語の混在）が含まれていても正しく認識されます。"
+            "text": "日本語・英語・中国語（簡体字・繁体字）・韓国語に対応しています。言語は自動で検出します。日本語と英語が混ざった画像も、まとめて読み取れます。"
           }
         },
         {
@@ -445,7 +458,7 @@
           "name": "macOS 標準のテキスト認識 (Live Text) とどう違いますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Live Text はプレビュー・写真・Safari など一部の Apple 純正アプリ内でしか使えません。Cheese! OCR はグローバルホットキーで、動画プレーヤー・会議アプリ・保護された PDF・リモートデスクトップなど、画面上のあらゆる場所のテキストを認識できます。"
+            "text": "テキスト認識表示（Live Text）は無料で、プレビュー・写真・Safari など対応しているアプリの中で使えます。Cheese! OCR はグローバルホットキーで、動画プレーヤー・会議アプリ・保護された PDF・リモートデスクトップなど、画面上のあらゆる場所のテキストを認識できます。"
           }
         },
         {
@@ -453,7 +466,7 @@
           "name": "必要な macOS のバージョンは？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cheese! OCR は macOS 13 Ventura 以降で動作します。Apple Silicon・Intel 両方の Mac に対応しています。"
+            "text": "Cheese! OCR は macOS 14 Sonoma 以降で動作します。Apple Silicon・Intel 両方の Mac に対応しています。"
           }
         },
         {
@@ -461,7 +474,7 @@
           "name": "ホットキーは変更できますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "はい。アプリの設定画面で任意のショートカットを録音できます。デフォルトは ⇧⌘E です。"
+            "text": "いいえ。ショートカットは ⇧⌘E 固定です。"
           }
         },
         {
@@ -469,7 +482,7 @@
           "name": "スクリーンショットはどこかにアップロードされますか？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "一切されません。スクリーンショットはメモリ内で Apple Vision により処理され、ディスクに保存されることも、ネットワーク経由で送信されることもありません。アプリにはネットワーク権限自体がありません。"
+            "text": "されません。文字の認識は Mac の中で行い、アプリにはネットワークの権限がありません。選択した範囲は一時ファイルに書き出され、読み取ったあとにアプリが削除します。"
           }
         }
       ]
@@ -494,9 +507,10 @@
         </picture>
         <h1 class="hero-title">
             Cheese! OCR
-            <span class="hero-subtitle">高速・プライベートな Mac 向けスクリーンショット OCR</span>
+            <span class="hero-subtitle">選択できない文字をコピーする Mac OCR アプリ</span>
         </h1>
-        <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta" aria-label="Mac App Store から Cheese! OCR をダウンロード">
+        <p class="hero-lead">Cheese! OCR は、画像や一時停止した動画、スキャン PDF など、画面に見えている文字をコピーできる Mac 用の OCR アプリです。⇧⌘E を押して文字を囲み、あとは貼り付けるだけ。macOS 14 以降に対応、1,000 円の買い切りです。</p>
+        <a href="https://apps.apple.com/jp/app/id6760889131?pt=128653551&amp;ct=website&amp;mt=8" class="cta" aria-label="Mac App Store から Cheese! OCR をダウンロード">
             <svg class="cta-icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
             Mac App Store からダウンロード
         </a>
@@ -546,7 +560,7 @@
             <div class="feature-card">
                 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                 <h3>履歴管理</h3>
-                <p>過去の OCR 結果を一覧で確認・検索できます。一度取ったテキストを失う心配なし。</p>
+                <p>直近の結果（初期設定では 20 件）を Mac に残します。クリックすれば、もう一度コピーできます。</p>
             </div>
         </div>
     </section>
@@ -594,7 +608,7 @@
                 <figure>
                     <picture>
                         <source srcset="../screenshots/ja/slide5.webp" type="image/webp">
-                        <img src="../screenshots/ja/slide5.png" alt="Cheese! OCR メニューバーアプリと検索可能な履歴"
+                        <img src="../screenshots/ja/slide5.png" alt="Cheese! OCR メニューバーアプリと直近の履歴"
                              loading="lazy" decoding="async" width="2560" height="1600">
                     </picture>
                     <figcaption>メニューバーに常駐</figcaption>
@@ -642,7 +656,7 @@
             <div class="step">
                 <div class="step-number">1</div>
                 <h3>ホットキーを押す</h3>
-                <p>カスタムショートカットでスクリーンキャプチャを起動します。</p>
+                <p>⇧⌘E を押すと、範囲選択が始まります。</p>
             </div>
             <div class="step">
                 <div class="step-number">2</div>
@@ -653,6 +667,25 @@
                 <div class="step-number">3</div>
                 <h3>クリップボードへ</h3>
                 <p>認識されたテキストが即座にクリップボードに入ります。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="guides">
+        <h2 class="section-title">Mac の OCR ガイド</h2>
+        <p class="section-subtitle">まずは Mac に入っている無料の機能から。</p>
+        <div class="uc-grid">
+            <div class="uc-card">
+                <h3><a href="blog/ocr-handwriting-on-mac-honest-guide/">手書き文字を OCR する</a></h3>
+                <p>手書きのメモで読める字、読めない字をまとめました。</p>
+            </div>
+            <div class="uc-card">
+                <h3><a href="blog/how-to-ocr-receipt-on-mac/">レシート・領収書を OCR する</a></h3>
+                <p>写真やスキャン PDF から、日付や金額をコピーします。</p>
+            </div>
+            <div class="uc-card">
+                <h3><a href="blog/how-to-ocr-pdf-on-mac/">PDF を OCR する</a></h3>
+                <p>スキャンした PDF の文字を選択、検索できるようにします。</p>
             </div>
         </div>
     </section>
@@ -671,25 +704,34 @@
             </details>
             <details class="faq-item">
                 <summary>対応している言語は？</summary>
-                <div class="answer">英語・中国語（簡体字）・日本語・韓国語に標準対応しています。一つの画像に複数言語（例：日本語と英語の混在）が含まれていても正しく認識されます。</div>
+                <div class="answer">日本語・英語・中国語（簡体字・繁体字）・韓国語に対応しています。言語は自動で検出します。日本語と英語が混ざった画像も、まとめて読み取れます。</div>
             </details>
             <details class="faq-item">
                 <summary>macOS 標準のテキスト認識 (Live Text) とどう違いますか？</summary>
-                <div class="answer">Live Text はプレビュー・写真・Safari など一部の Apple 純正アプリ内でしか使えません。Cheese! OCR はグローバルホットキーで、動画プレーヤー・会議アプリ・保護された PDF・リモートデスクトップなど、画面上の<em>あらゆる場所</em>のテキストを認識できます。</div>
+                <div class="answer">テキスト認識表示（Live Text）は無料で、プレビュー・写真・Safari など対応しているアプリの中で使えます。Cheese! OCR はグローバルホットキーで、動画プレーヤー・会議アプリ・保護された PDF・リモートデスクトップなど、画面上の<em>あらゆる場所</em>のテキストを認識できます。</div>
             </details>
             <details class="faq-item">
                 <summary>必要な macOS のバージョンは？</summary>
-                <div class="answer">Cheese! OCR は macOS 13 Ventura 以降で動作します。Apple Silicon・Intel 両方の Mac に対応しています。</div>
+                <div class="answer">Cheese! OCR は macOS 14 Sonoma 以降で動作します。Apple Silicon・Intel 両方の Mac に対応しています。</div>
             </details>
             <details class="faq-item">
                 <summary>ホットキーは変更できますか？</summary>
-                <div class="answer">はい。アプリの設定画面で任意のショートカットを録音できます。デフォルトは ⇧⌘E です。</div>
+                <div class="answer">いいえ。ショートカットは ⇧⌘E 固定です。</div>
             </details>
             <details class="faq-item">
                 <summary>スクリーンショットはどこかにアップロードされますか？</summary>
-                <div class="answer">一切されません。スクリーンショットはメモリ内で Apple Vision により処理され、ディスクに保存されることも、ネットワーク経由で送信されることもありません。アプリにはネットワーク権限自体がありません。</div>
+                <div class="answer">されません。文字の認識は Mac の中で行い、アプリにはネットワークの権限がありません。選択した範囲は一時ファイルに書き出され、読み取ったあとにアプリが削除します。</div>
             </details>
         </div>
+    </section>
+
+    <section class="final-cta">
+        <h2 class="section-title">選択できない文字を、すぐコピー</h2>
+        <p class="section-subtitle">1,000 円の買い切り。macOS 14 以降に対応。</p>
+        <a href="https://apps.apple.com/jp/app/id6760889131?pt=128653551&amp;ct=website&amp;mt=8" class="cta" aria-label="Mac App Store から Cheese! OCR をダウンロード">
+            <svg class="cta-icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            Mac App Store からダウンロード
+        </a>
     </section>
 
     <script>

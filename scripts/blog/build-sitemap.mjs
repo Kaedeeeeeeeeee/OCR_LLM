@@ -125,7 +125,13 @@ async function collectPostSlugs() {
   return ordered;
 }
 
-function urlBlock(loc, hreflangPairs, priority, changefreq = "monthly") {
+/** Last real edit, read from the page's own JSON-LD so the two never disagree. */
+async function lastModified(diskPath) {
+  const html = await readFile(diskPath, "utf8");
+  return html.match(/"dateModified":\s*"(\d{4}-\d{2}-\d{2})"/)?.[1] || null;
+}
+
+function urlBlock(loc, hreflangPairs, priority, lastmod = null, changefreq = "monthly") {
   const lines = [`  <url>`, `    <loc>${loc}</loc>`];
   for (const { locale, url } of hreflangPairs) {
     lines.push(
@@ -138,6 +144,7 @@ function urlBlock(loc, hreflangPairs, priority, changefreq = "monthly") {
     hreflangPairs[0]?.url ||
     loc;
   lines.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefault}"/>`);
+  if (lastmod) lines.push(`    <lastmod>${lastmod}</lastmod>`);
   lines.push(`    <changefreq>${changefreq}</changefreq>`);
   lines.push(`    <priority>${priority}</priority>`);
   lines.push(`  </url>`);
@@ -151,7 +158,7 @@ async function main() {
   const landingExisting = existingLocales(landingDiskPath);
   for (const locale of landingExisting) {
     const pairs = landingExisting.map((l) => ({ locale: l, url: landingUrl(l) }));
-    blocks.push(urlBlock(landingUrl(locale), pairs, "1.0"));
+    blocks.push(urlBlock(landingUrl(locale), pairs, "1.0", await lastModified(landingDiskPath(locale))));
   }
 
   // 2) Blog index pages
@@ -171,7 +178,7 @@ async function main() {
     if (slugLocales.length === 0) continue;
     const pairs = slugLocales.map((l) => ({ locale: l, url: postUrl(l, slug) }));
     for (const locale of slugLocales) {
-      blocks.push(urlBlock(postUrl(locale, slug), pairs, "0.8"));
+      blocks.push(urlBlock(postUrl(locale, slug), pairs, "0.8", await lastModified(postDiskPath(locale, slug))));
     }
   }
 

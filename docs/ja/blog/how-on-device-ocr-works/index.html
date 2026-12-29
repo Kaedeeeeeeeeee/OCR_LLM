@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/ja/blog/how-on-device-ocr-works/",
       "inLanguage": "ja",
@@ -236,7 +236,7 @@ func recognizeText(in cgImage: CGImage) {
 
         <h2>Cheese! OCR のようなツールにとっての意味</h2>
         <p>こうした基盤の話が Mac の OCR ユーティリティに関係するのは、フレームワーク選びがそのアプリに約束できることの上限と下限を決めてしまうからです。クラウド前提の OCR アプリが「爆速 OCR」と謳っても、ネットワークレイテンシーという床と、消えないプライバシーの注釈は付いて回ります。Apple Vision を使う完全ローカルの OCR アプリは、フレームワークの床（とても速い）と天井（Apple が出荷する言語と精度）の両方を引き継ぎます。</p>
-        <p>Cheese! OCR は Apple Vision の上に直接組み立てられています。ホットキーを押し、画面の領域をドラッグで選ぶと、得られた CGImage が <code>VNRecognizeTextRequest</code> に渡されます。デフォルトで CJK + 英語の 4 言語を有効にした構成です。一瞬後にはクリップボードに認識結果が入り、ローカルの SQLite 履歴 DB に書き込まれます。サーバーは無く、ネットワーク権限は無く、テレメトリも無し。Live Text と同じモデルを、別の — 率直に言ってより使いやすい — UI で動かしているだけです。</p>
+        <p>Cheese! OCR は Apple Vision の上に直接組み立てられています。ホットキーを押し、画面の領域をドラッグで選ぶと、取り込んだ画像が <code>VNRecognizeTextRequest</code> に渡されます。日本語・英語・中国語（簡体字・繁体字）・韓国語を有効にした構成です。一瞬後にはクリップボードに認識結果が入り、ローカルの履歴ファイルにも残ります。サーバーは無く、ネットワーク権限は無く、テレメトリも無し。Live Text と同じモデルを、別の — 率直に言ってより使いやすい — UI で動かしているだけです。</p>
         <p>この設計は実利として効きます。飛行機の機内でも動きます。インターネットの半分を遮断する社内 VPN でも動きます。Google サービスにアクセスできない地域でも動きます。家の Wi-Fi が不安定でも遅くなりません。機密契約書や個人的なメッセージのスクリーンショットを OCR するときに、「今この画像を誰が見たか」と気を揉む必要もありません。</p>
 
         <p>自分の Mac で使う OCR を選ぶときに、最初に話すべきはフレームワークのレイヤーです。クラウドにもローカルにも正当な使いどころがあります。個人の Mac で日常のスクリーンショット OCR をする限り、オンデバイスの Apple Vision を超えるのは難しい — そして、よく聞かれる疑問は次の FAQ にまとめてあります。</p>
@@ -269,8 +269,9 @@ func recognizeText(in cgImage: CGImage) {
     <section class="article-cta">
         <div class="cta-card">
             <h2>Cheese! OCR を試す</h2>
-            <p>Apple Vision をグローバルホットキーの裏に置いた Mac のメニューバーアプリです。100% オンデバイス、ネットワーク権限ゼロ、Mac App Store で 5.99 ドルの買い切り。</p>
+            <p>Apple Vision をグローバルホットキーの裏に置いた Mac のメニューバーアプリです。100% オンデバイス、ネットワーク権限ゼロ、Mac App Store で 1,000 円の買い切り。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Mac App Store で試す</a>
+            <p class="cta-more"><a href="../../">Mac OCR アプリ「Cheese! OCR」の機能を見る</a></p>
         </div>
     </section>
 

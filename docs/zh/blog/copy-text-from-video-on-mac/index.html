@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/zh/blog/copy-text-from-video-on-mac/",
       "inLanguage": "zh-Hans",
@@ -170,14 +170,14 @@
 
         <ol>
             <li><strong>暂停视频。</strong>按空格。让播放器停一下。</li>
-            <li><strong>按下 OCR 快捷键。</strong>Cheese! OCR 默认是 ⇧⌘E。屏幕变暗，出现十字光标。</li>
+            <li><strong>按下 OCR 快捷键。</strong>Cheese! OCR 是 ⇧⌘E。屏幕上会出现十字光标。</li>
             <li><strong>框选包含文字的区域。</strong>教程里的终端窗口、PPT 上的某条要点、网课里的板书——按需框选。</li>
             <li><strong>粘贴。</strong>识别出来的文字已经在剪贴板里。Cmd+V 到笔记、代码编辑器、微信对话框，都行。</li>
         </ol>
 
         <p>这套流程不挑播放器，因为 Cheese! OCR 不去问浏览器、video 元素或者会议客户端"你在显示什么"。它通过 macOS 屏幕捕获 API 直接从显示输出抓像素，然后在本地用 Apple Vision 做识别。从操作系统的视角看，这跟 ⇧⌘4 是同一类操作——只要东西在屏幕上画出来了、又没有被 DRM 主动遮掉，都能截下来识别。</p>
 
-        <p>有两个实操层面的好处值得一提。第一，全程本地。Apple Vision 完全在你的 Mac 上跑，截下来的画面不离开本机，Cheese! OCR 没有任何网络权限。读机密会议录像或者尚未发布的课程材料时，这点比平时更重要。第二，有历史记录。Cheese! OCR 把最近的识别结果保存在一个可搜索的列表里。如果你从一段教程里连抓四段代码截图，不会因为抓最新的一段就丢掉前面三段。</p>
+        <p>有两个实操层面的好处值得一提。第一，全程本地。Apple Vision 完全在你的 Mac 上跑，截下来的画面不离开本机，Cheese! OCR 没有任何网络权限。读机密会议录像或者尚未发布的课程材料时，这点比平时更重要。第二，有历史记录。Cheese! OCR 把最近的识别结果保存在一个列表里。如果你从一段教程里连抓四段代码截图，不会因为抓最新的一段就丢掉前面三段。</p>
 
         <h2>真实使用场景</h2>
 
@@ -209,7 +209,7 @@
 
         <p><strong>文字太小先放大网页再暂停。</strong>大多数浏览器对 B 站、YouTube 这类网页播放器都支持 Cmd+加号。放大一档常常能把 12px 字幕拉到 18px，识别准确率有明显提升。</p>
 
-        <p><strong>用 OCR 历史拼接多帧。</strong>较长的代码段经常一帧塞不下。逐帧捕获，Cheese! OCR 会把每一次识别都留在可搜索列表里，最后到编辑器里把片段拼起来即可，不会丢中间结果。</p>
+        <p><strong>用 OCR 历史拼接多帧。</strong>较长的代码段经常一帧塞不下。逐帧捕获，Cheese! OCR 会把最近的结果（默认 20 条）留在列表里，最后到编辑器里把片段拼起来即可，不会丢中间结果。</p>
 
         <p><strong>有现成字幕就别 OCR。</strong>如果视频带字幕、你又只关心台词，字幕一定比 OCR 烧录字幕更准。视频画面 OCR 适合的是字幕里没有的内容——代码、PPT 要点、聊天面板、屏幕共享文档——而不是替代字幕本身。</p>
 
@@ -256,8 +256,9 @@
     <section class="article-cta">
         <div class="cta-card">
             <h2>试试 Cheese! OCR</h2>
-            <p>面向任何视频、任何播放器的全局热键 OCR。100% 本地运行，使用 Apple Vision，无任何网络权限，Mac App Store 一次性 $5.99。</p>
+            <p>面向任何视频、任何播放器的全局热键 OCR。100% 本地运行，使用 Apple Vision，无任何网络权限，Mac App Store 一次性 ¥38。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">在 Mac App Store 试用 Cheese! OCR</a>
+            <p class="cta-more"><a href="../../">了解这款 Mac OCR 工具</a></p>
         </div>
     </section>
 

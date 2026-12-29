@@ -8,7 +8,7 @@
     <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 
     <title>Mac 手写文字 OCR 实情指南：哪些能识，哪些识不出 — Cheese! OCR Blog</title>
-    <meta name="description" content="Apple Vision 在手写笔记上能识别什么、识不出什么，为什么中文草书几乎完全失效，以及 Live Text 不行时用哪些工具。">
+    <meta name="description" content="Mac 可以把手写文字转成文本，先用免费的“预览”试。这里写了操作步骤、实测中出现的错误，以及识别不出来时该用什么工具。">
 
     <link rel="canonical" href="https://cheeseocr.zhangshifeng.dev/zh/blog/ocr-handwriting-on-mac-honest-guide/">
     <link rel="alternate" hreflang="en" href="https://cheeseocr.zhangshifeng.dev/blog/ocr-handwriting-on-mac-honest-guide/">
@@ -26,18 +26,19 @@
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="Cheese! OCR">
     <meta property="og:title" content="Mac 手写文字 OCR 实情指南：哪些能识，哪些识不出">
-    <meta property="og:description" content="Apple Vision 在手写笔记上能识别什么、识不出什么，为什么中文草书几乎完全失效，以及 Live Text 不行时用哪些工具。">
+    <meta property="og:description" content="Mac 可以把手写文字转成文本，先用免费的“预览”试。这里写了操作步骤、实测中出现的错误，以及识别不出来时该用什么工具。">
     <meta property="og:url" content="https://cheeseocr.zhangshifeng.dev/zh/blog/ocr-handwriting-on-mac-honest-guide/">
     <meta property="og:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="zh_CN">
     <meta property="article:published_time" content="2026-04-29">
+    <meta property="article:modified_time" content="2026-12-29">
     <meta property="article:author" content="Cheese! OCR Team">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Mac 手写文字 OCR 实情指南：哪些能识，哪些识不出">
-    <meta name="twitter:description" content="Apple Vision 在手写笔记上能识别什么、识不出什么，为什么中文草书几乎完全失效，以及 Live Text 不行时用哪些工具。">
+    <meta name="twitter:description" content="Mac 可以把手写文字转成文本，先用免费的“预览”试。这里写了操作步骤、实测中出现的错误，以及识别不出来时该用什么工具。">
     <meta name="twitter:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
 
     <script type="application/ld+json">
@@ -45,7 +46,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Mac 手写文字 OCR 实情指南：哪些能识，哪些识不出",
-  "description": "Apple Vision 在手写笔记上能识别什么、识不出什么，为什么中文草书几乎完全失效，以及 Live Text 不行时用哪些工具。",
+  "description": "Mac 可以把手写文字转成文本，先用免费的“预览”试。这里写了操作步骤、实测中出现的错误，以及识别不出来时该用什么工具。",
   "author": {
     "@type": "Organization",
     "name": "Cheese! OCR",
@@ -57,7 +58,7 @@
     "url": "https://cheeseocr.zhangshifeng.dev/"
   },
   "datePublished": "2026-04-29",
-  "dateModified": "2026-04-29",
+  "dateModified": "2026-12-29",
   "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
   "url": "https://cheeseocr.zhangshifeng.dev/zh/blog/ocr-handwriting-on-mac-honest-guide/",
   "inLanguage": "zh-Hans",
@@ -75,34 +76,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "Apple Vision 能识别中文手写吗？",
+      "name": "Mac 能识别中文手写吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "能识别一部分，但仅限于工整的印刷体风格。如果你写的字接近楷书或宋体，笔画清晰、间距均匀，Apple Vision 有可能识别出部分内容。但一旦涉及行书或草书，识别率会骤降至接近零。对于日常随手写的笔记，不要指望它可靠工作。"
+        "text": "字迹工整、横向书写时可以试试，但不能保证结果。我们用两张中文手写图片（一幅草书、一张地面书法的照片）测试，都没有识别出文字。先用“预览”试一小段，比看别人的说法更准。"
       }
     },
     {
       "@type": "Question",
-      "name": "Live Text 和 Apple 备忘录的“搜索手写”有什么区别？",
+      "name": "只想搜索手写笔记，需要先转成文本吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Live Text 是系统级的 OCR 功能，能在照片、截图、预览等任何地方提取文字，但它对手写的支持很有限。Apple 备忘录的“搜索手写”使用一个专门针对手写优化的模型，能搜索你在备忘录里手写的内容，效果明显更好。不过这个功能只限于备忘录应用内部，不能用于其他地方的图片。"
+        "text": "不一定。Mac 上“备忘录”的搜索范围包括笔记里的手写文字，以及附加的扫描文稿中的文字。"
       }
     },
     {
       "@type": "Question",
-      "name": "GoodNotes 和 Notability 的手写识别比系统自带强吗？",
+      "name": "GoodNotes 和 Notability 支持中文手写吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "对于英文草书，是的。GoodNotes 和 Notability 使用自己的手写识别引擎，对英文连笔字的识别准确率通常高于 Apple Vision。对于中文和日文，它们的优势没那么明显，但依然比 Live Text 可靠。缺点是这些功能通常需要付费订阅，且识别结果只能在应用内使用。"
+        "text": "两者的手写识别语言列表里都有中文。它们适合识别你在应用里写下的笔记。准确率我们没有测试。"
       }
     },
     {
       "@type": "Question",
-      "name": "如果我要 OCR 历史档案或古籍手稿，该用什么工具？",
+      "name": "历史手稿该用什么工具？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Transkribus 是专门为学术级手写识别设计的工具，支持多种历史字体和语言，包括中文古籍。它基于深度学习模型，可以针对特定手写风格训练。免费版有使用次数限制，但对于研究用途来说，这是目前最可靠的选择。"
+        "text": "可以看看 Transkribus，它是为历史手写资料做的在线服务，每月有 50 个免费额度，一页手写内容用 1 个。页面需要上传，私密文件请先考虑清楚。"
       }
     },
     {
@@ -110,7 +111,7 @@
       "name": "Cheese! OCR 能处理手写文字吗？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cheese! OCR 底层调用 Apple Vision 框架，所以手写识别能力与 Live Text 完全一致。印刷体风格的手写可能部分识别，草书和潦草字迹基本无效。如果你主要处理印刷体文字，Cheese! OCR 是很好的工具；如果手写是刚需，建议搭配 Apple 备忘录或 GoodNotes 使用。"
+        "text": "它使用 Apple 的文字识别，字迹清楚时有可能识别，潦草字迹同样识别不好。它的不同之处是可以识别屏幕上的任意区域，不限应用。"
       }
     }
   ]
@@ -159,83 +160,111 @@
         <h1>Mac 手写文字 OCR 实情指南：哪些能识，哪些识不出</h1>
         <p class="article-meta">
         <time datetime="2026-04-29">2026年4月29日</time>
-            · 约 9 分钟
+            · 更新于 <time datetime="2026-12-29">2026年12月29日</time>
+            · 约 5 分钟
         </p>
     </header>
 
     <aside class="tldr">
         <strong>速览</strong>
-        Mac 上的手写文字识别远没有印刷体那么可靠。Apple Vision 框架主要针对印刷文本训练，对手写的支持因语言和书写风格差异巨大：英文印刷体在 macOS 14 Sonoma 及更新版本上部分可用，但中文草书（行书、草书）的识别率几乎为零，日文和韩文的手写体也仅有印刷风格的部分识别。Apple 备忘录内置的“搜索手写”功能使用专门模型，效果比 Live Text 好得多。GoodNotes、Notability 和 Transkribus 各有专长，而 Cheese! OCR 继承 Apple Vision 的能力，所以手写识别同样受限。提升拍照质量（光线、对焦、对比度）比换工具更有效。
+        Mac 可以把手写文字转成文本，而且可以免费试。用“预览”打开照片，拖选文字，然后拷贝。横向书写、字迹清楚的内容，有机会识别出大部分。行书、草书、竖写和很淡的铅笔字很难识别。人名和数字容易出错，一定要和原件核对。
     </aside>
 
     <article class="article-body">
-<p>你刚拍了一张会议白板的照片，或者扫描了一页手写笔记，想快速把文字提取出来。你打开 Mac 上的 OCR 工具，选中区域，然后——什么也没发生，或者吐出一堆乱码。</p>
-<p>这不是你的问题。Mac 上的手写文字识别，尤其是非英文的手写，远没有印刷体那么可靠。Apple Vision 框架主要针对印刷文本训练，对手写的支持因语言和书写风格差异巨大。这篇文章会告诉你哪些能识别、哪些不能，以及什么时候该换工具。</p>
-<h2 id="底层原理为什么-apple-vision-对手写这么挑剔">底层原理：为什么 Apple Vision 对手写这么挑剔</h2>
-<p>Apple Vision 的 OCR 模型在训练时，数据主体是印刷体文字——书籍、文档、屏幕截图、路牌。这些文字有固定的字形、均匀的笔画宽度和清晰的字符间距。手写文字则完全不同：笔画粗细不一、字符倾斜、连笔、重叠，而且每个人的字迹都是独特的。</p>
-<p>对于英文，Apple Vision 在 macOS 14 Sonoma 及更新版本上能识别一部分印刷风格的手写体——比如你工整地写“Hello World”，每个字母分开、没有连笔，它有可能识别出来。但一旦进入草书（cursive），识别率会急剧下降。</p>
-<p>对于中文，情况更严峻。中文手写有楷书、行书、草书等多种风格，Apple Vision 对行书和草书的识别率接近零。原因很简单：训练数据里几乎没有这些风格。日文手写（手書き）和韩文手写（손글씨）同样如此——印刷风格的部分识别，自由书写和连笔基本无效。</p>
-<h2 id="实操注意事项拍照质量比换工具更重要">实操注意事项：拍照质量比换工具更重要</h2>
-<p>很多人遇到手写识别失败时，第一反应是换一个 OCR 工具。但在此之前，你应该先检查照片质量。光线充足、对焦清晰、纸张与文字对比度高——这些因素对识别率的影响，往往比工具本身更大。</p>
-<p>具体来说：避免阴影覆盖文字，确保照片不模糊，尽量让纸张平整（不要有褶皱或弯曲）。如果你拍的是白板，注意反光。如果你扫描的是笔记本，尽量压平页面。</p>
-<p>另一个容易被忽略的点：Apple 备忘录的“扫描文稿”功能，在扫描后生成的 PDF 中内置了手写搜索能力。这个功能使用一个专门针对手写优化的模型，效果比 Live Text 好得多。如果你只是想在笔记里搜索手写内容，直接用备忘录扫描即可，不需要额外工具。</p>
+<p>你拍了一张会议白板，或者扫描了一页手写笔记，想把文字提取出来。有时能成功，有时得到一堆乱码，有时什么都没有。</p>
+<p>下面先说怎么用 Mac 自带的功能试，再说实测中哪些能识别、哪些不能，以及识别不了时的办法。</p>
+<h2 id="先试试用预览拷贝手写文字">先试试：用“预览”拷贝手写文字</h2>
+<ol>
+<li>用“预览”打开照片。</li>
+<li>将指针放在文字上，拖移选中。如果选不中，选取“工具”>“文本选择”。</li>
+<li>按住 Control 键点按选中的内容，然后拷贝文本。</li>
+<li>粘贴到文稿里，和原件逐字核对。</li>
+</ol>
+<p>这个功能叫“实况文本”，在“照片”应用里也能用。</p>
+<h2 id="哪些能识别实测例子">哪些能识别：实测例子</h2>
+<p>我们用 Apple 的文字识别框架 Apple Vision，按 Cheese! OCR 的设置识别了几张手写图片，系统是 macOS 27.2。每张只跑了一次，不代表准确率，只用来说明会出什么样的错。</p>
+<ul>
+<li><strong>日文横写便条，红笔</strong>（<a href="https://commons.wikimedia.org/wiki/File:%E7%B4%84%E6%9D%9F%E3%81%AF%E7%B4%84%E6%9D%9F%E3%81%A7%E3%81%99_(6731401081).jpg">原图</a>）：“朝、きちんとお父さんに説明してね。”整行正确；“約束通り”变成了“新東通り”。</li>
+<li><strong>1918 年的英文连笔字</strong>（<a href="https://commons.wikimedia.org/wiki/File:Handwritten_note,_ca._1918_December_-_DPLA_-_65285abb9b084add5d8d6ea988e22400.jpg">原图</a>）：“Finance Dept.”等常见词可以读出，人名“Rogers”变成了“Mops”。</li>
+<li><strong>中文草书，以及一张地面书法的照片</strong>：没有识别出任何文字。</li>
+</ul>
+<p>字形相近的错误不容易一眼看出来，所以人名、数字和日期必须逐个核对。</p>
+<h2 id="实操注意事项拍照质量很重要">实操注意事项：拍照质量很重要</h2>
+<p>换工具之前，先看看照片：</p>
+<ul>
+<li><strong>光线</strong>：均匀，不要有手或手机的影子，白板要避开反光。</li>
+<li><strong>角度</strong>：正对纸面拍，让每行字保持水平。</li>
+<li><strong>大小</strong>：让文字占满画面，一张拍不清就分两张。</li>
+<li><strong>对比度</strong>：白纸黑笔比铅笔更容易识别。</li>
+<li><strong>范围</strong>：每次只选几行，更容易发现错误。</li>
+</ul>
 <h2 id="什么时候系统自带就够用什么时候需要换工具">什么时候系统自带就够用，什么时候需要换工具</h2>
-<p>如果你的需求是：偶尔识别几张工整的英文手写笔记，或者搜索自己写在 Apple 备忘录里的手写内容——macOS 自带的 Live Text 和备忘录搜索功能完全够用。你不需要下载任何第三方应用。</p>
-<p>但如果你需要：识别中文行书或草书、处理大量手写文档（如课堂笔记、会议记录）、或者需要将手写内容导出为可编辑文本——系统自带工具就不够了。这时候你需要考虑 GoodNotes、Notability 或 Transkribus。</p>
-<p>GoodNotes 和 Notability 使用自己的手写识别引擎，对英文草书的准确率明显高于 Apple Vision。对于中文，它们的优势没那么大，但依然比 Live Text 可靠。Transkribus 则是学术级的选择，专门用于历史档案和古籍手稿的 OCR，支持多种语言和字体，甚至可以针对特定手写风格训练模型。</p>
-<p>Cheese! OCR 继承 Apple Vision 的能力，所以手写识别同样受限。它擅长的是印刷体文字——截图、PDF、视频帧、非中文文档——在这些场景下它非常高效。但如果你主要处理手写内容，Cheese! OCR 不是最佳选择。</p>
+<p><strong>偶尔拷贝照片里的几行字</strong>，用“预览”就够了，免费，也不用安装别的应用。</p>
+<p><strong>只想以后找得到</strong>，把扫描件放进“备忘录”就行。它的搜索包括手写文字和扫描文稿里的文字。</p>
+<p><strong>笔记是在 iPad 上写的</strong>，先看笔记应用本身。<a href="https://support.goodnotes.com/hc/en-us/articles/7353727932047-Handwriting-Recognition-and-Search-Languages-in-Goodnotes">Goodnotes</a> 和 <a href="https://intercom.help/notability/en-us/articles/16300114-handwriting-and-math-conversion">Notability</a> 都能识别在应用里写下的文字，语言列表里都有中文。</p>
+<p><strong>历史手写资料</strong>，可以用 <a href="https://www.transkribus.org/credits">Transkribus</a>。每月有 50 个免费额度，一页手写内容用 1 个，页面需要上传。</p>
+<p><strong>手写内容显示在视频会议、网页等无法选中文字的地方</strong>，可以用我们做的 <a href="../../">Mac OCR 工具 Cheese! OCR</a>。按 Shift+Command+E，框选区域，识别出的文字会进入剪贴板，全程在 Mac 上处理。Apple 的识别认不出的字，它也认不出。</p>
 <h2 id="简短清单下一步该做什么">简短清单：下一步该做什么</h2>
 <ol>
-<li>先改善照片质量——光线、对焦、对比度，这三样比任何工具都重要。</li>
-<li>如果只是搜索手写笔记，用 Apple 备忘录的“扫描文稿”功能，不要用 Live Text。</li>
-<li>如果需要识别英文草书，考虑 GoodNotes 或 Notability，它们的专用模型更准确。</li>
-<li>如果需要识别中文行书或草书，目前没有可靠的 Mac 端 OCR 工具——考虑手动转录或使用 Transkribus 进行学术级处理。</li>
-<li>如果主要处理印刷体文字，Cheese! OCR 是高效的选择，但不要指望它处理手写。</li>
+<li>光线均匀、正对纸面，把字拍大。</li>
+<li>在“预览”或“照片”里试着选中文字。</li>
+<li>核对每个人名、数字和日期。</li>
+<li>只需要搜索时，放进“备忘录”。</li>
+<li>行书、草书和竖写内容，直接手动输入往往更快。</li>
 </ol>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li>Apple 支持：<a href="https://support.apple.com/zh-cn/guide/preview/prvw625a5b2c/mac">在 Mac 上的“预览”中使用“实况文本”与照片中的文本交互</a></li>
+<li>Apple 支持：<a href="https://support.apple.com/zh-cn/guide/notes/not18ab658ed/mac">在 Mac 上搜索备忘录</a></li>
+<li>Goodnotes：<a href="https://support.goodnotes.com/hc/en-us/articles/7353727932047-Handwriting-Recognition-and-Search-Languages-in-Goodnotes">手写识别与搜索语言（英文）</a></li>
+<li>Notability：<a href="https://intercom.help/notability/en-us/articles/16300114-handwriting-and-math-conversion">手写与数学公式转换（英文）</a></li>
+<li>Transkribus：<a href="https://www.transkribus.org/credits">额度说明（英文）</a></li>
+</ul>
     </article>
 
     <section class="article-faq">
         <h2>常见问题</h2>
         <details class="faq-item">
-            <summary>Apple Vision 能识别中文手写吗？</summary>
-            <div class="answer">能识别一部分，但仅限于工整的印刷体风格。如果你写的字接近楷书或宋体，笔画清晰、间距均匀，Apple Vision 有可能识别出部分内容。但一旦涉及行书或草书，识别率会骤降至接近零。对于日常随手写的笔记，不要指望它可靠工作。</div>
+            <summary>Mac 能识别中文手写吗？</summary>
+            <div class="answer">字迹工整、横向书写时可以试试，但不能保证结果。我们用两张中文手写图片（一幅草书、一张地面书法的照片）测试，都没有识别出文字。先用“预览”试一小段，比看别人的说法更准。</div>
         </details>
         <details class="faq-item">
-            <summary>Live Text 和 Apple 备忘录的“搜索手写”有什么区别？</summary>
-            <div class="answer">Live Text 是系统级的 OCR 功能，能在照片、截图、预览等任何地方提取文字，但它对手写的支持很有限。Apple 备忘录的“搜索手写”使用一个专门针对手写优化的模型，能搜索你在备忘录里手写的内容，效果明显更好。不过这个功能只限于备忘录应用内部，不能用于其他地方的图片。</div>
+            <summary>只想搜索手写笔记，需要先转成文本吗？</summary>
+            <div class="answer">不一定。Mac 上“备忘录”的搜索范围包括笔记里的手写文字，以及附加的扫描文稿中的文字。</div>
         </details>
         <details class="faq-item">
-            <summary>GoodNotes 和 Notability 的手写识别比系统自带强吗？</summary>
-            <div class="answer">对于英文草书，是的。GoodNotes 和 Notability 使用自己的手写识别引擎，对英文连笔字的识别准确率通常高于 Apple Vision。对于中文和日文，它们的优势没那么明显，但依然比 Live Text 可靠。缺点是这些功能通常需要付费订阅，且识别结果只能在应用内使用。</div>
+            <summary>GoodNotes 和 Notability 支持中文手写吗？</summary>
+            <div class="answer">两者的手写识别语言列表里都有中文。它们适合识别你在应用里写下的笔记。准确率我们没有测试。</div>
         </details>
         <details class="faq-item">
-            <summary>如果我要 OCR 历史档案或古籍手稿，该用什么工具？</summary>
-            <div class="answer">Transkribus 是专门为学术级手写识别设计的工具，支持多种历史字体和语言，包括中文古籍。它基于深度学习模型，可以针对特定手写风格训练。免费版有使用次数限制，但对于研究用途来说，这是目前最可靠的选择。</div>
+            <summary>历史手稿该用什么工具？</summary>
+            <div class="answer">可以看看 Transkribus，它是为历史手写资料做的在线服务，每月有 50 个免费额度，一页手写内容用 1 个。页面需要上传，私密文件请先考虑清楚。</div>
         </details>
         <details class="faq-item">
             <summary>Cheese! OCR 能处理手写文字吗？</summary>
-            <div class="answer">Cheese! OCR 底层调用 Apple Vision 框架，所以手写识别能力与 Live Text 完全一致。印刷体风格的手写可能部分识别，草书和潦草字迹基本无效。如果你主要处理印刷体文字，Cheese! OCR 是很好的工具；如果手写是刚需，建议搭配 Apple 备忘录或 GoodNotes 使用。</div>
+            <div class="answer">它使用 Apple 的文字识别，字迹清楚时有可能识别，潦草字迹同样识别不好。它的不同之处是可以识别屏幕上的任意区域，不限应用。</div>
         </details>
     </section>
 
     <section class="article-cta">
         <div class="cta-card">
             <h2>试试 Cheese! OCR</h2>
-            <p>一个快捷键,框选,文字到剪贴板。一次性 $5.99,完全本地运行,任何你能看到的 app 都能用。</p>
-            <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">在 Mac App Store 下载</a>
+            <p>一个快捷键,框选,文字到剪贴板。一次性付费 ¥38,完全本地运行,任何你能看到的 app 都能用。</p>
+            <a href="https://apps.apple.com/cn/app/id6760889131?pt=128653551&amp;ct=guide_handwriting&amp;mt=8" class="cta-button">在 Mac App Store 下载</a>
+            <p class="cta-more"><a href="../../">了解这款 Mac OCR 工具</a></p>
         </div>
     </section>
 
     <section class="article-related">
         <h2>相关文章</h2>
         <div class="related-grid">
+            <a href="../how-to-ocr-receipt-on-mac/" class="related-card">
+                <h3>如何在 Mac 上 OCR 识别小票（报销与报税）</h3>
+                <p>从小票照片或扫描 PDF 里拷贝文字的步骤，先从免费的“预览”开始。</p>
+            </a>
             <a href="../ocr-asian-languages-on-mac/" class="related-card">
                 <h3>Mac 上中文 OCR 完整指南：繁简、混排、古籍与外刊</h3>
                 <p>从繁简识别到中英混排，从扫描古籍到外刊学术论文——一篇覆盖中文 OCR 的所有典型场景。</p>
-            </a>
-            <a href="../how-on-device-ocr-works/" class="related-card">
-                <h3>设备端 OCR 是如何工作的：Apple Vision 框架解析</h3>
-                <p>从技术角度解读 Apple Vision 如何在设备端完成 OCR，以及为什么它比云端更快、对隐私更友好。</p>
             </a>
             <a href="../extract-text-from-screenshot-on-mac/" class="related-card">
                 <h3>如何在 Mac 上从截图中提取文字（三种方法对比）</h3>

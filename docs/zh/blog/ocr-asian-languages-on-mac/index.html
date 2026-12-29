@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/zh/blog/ocr-asian-languages-on-mac/",
       "inLanguage": "zh-Hans",
@@ -78,7 +78,7 @@
         { "@type": "Question", "name": "中英混排、繁简混排能正确识别吗？", "acceptedAnswer": { "@type": "Answer", "text": "可以。Apple Vision 在设计时就考虑了多脚本混排，一段文字里同时出现中文、英文、阿拉伯数字、品牌名等都能在一次识别里正确切分。简繁混排同理，但识别结果是原文，不会自动转换简繁，需要繁简转换可以再过一遍 OpenCC 或编辑器内的转换插件。" } },
         { "@type": "Question", "name": "手写中文识别得怎么样？", "acceptedAnswer": { "@type": "Answer", "text": "Apple Vision 对印刷体识别非常稳定，对手写体的支持比较有限——尤其是行书、草书、笔记速写。我们的建议是：把手写当作识别准确率会明显下降的场景，识别结果要逐句核对再用。" } },
         { "@type": "Question", "name": "Cheese! OCR 支持繁体中文、竖排古籍吗？", "acceptedAnswer": { "@type": "Answer", "text": "Cheese! OCR 用的就是 Apple Vision，语言覆盖与实况文本完全一致。繁体中文支持。现代竖排在排版规整时识别可用；老版书、刻本、手抄本的准确率会明显下降，更适合做第一遍粗识别再人工校对。" } },
-        { "@type": "Question", "name": "Cheese! OCR 的识别准确率会比实况文本更高吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。两者使用的是同一个 Apple Vision 引擎，对同一张图识别结果一致。差别在于工作流：Cheese! OCR 全局快捷键，跨任意 App，自动多语言识别，并保留历史记录可搜索。" } }
+        { "@type": "Question", "name": "Cheese! OCR 的识别准确率会比实况文本更高吗？", "acceptedAnswer": { "@type": "Answer", "text": "不会。两者使用的是同一个 Apple Vision 引擎，对同一张图识别结果一致。差别在于工作流：Cheese! OCR 全局快捷键，跨任意 App，自动多语言识别，并保留最近的识别结果。" } }
       ]
     }
     </script>
@@ -189,9 +189,9 @@
         <p>具体差在哪儿：</p>
 
         <ul>
-            <li><strong>全局快捷键</strong>：默认 ⇧⌘E（可改），任何 App 任何窗口下按下都能拉框识别。微信、Notion、Zoom、B 站浏览器播放页都不用先截图。</li>
+            <li><strong>全局快捷键</strong>：⇧⌘E（固定），任何 App 任何窗口下按下都能拉框识别。微信、Notion、Zoom、B 站浏览器播放页都不用先截图。</li>
             <li><strong>多语言默认开启</strong>：英文、简中、日文、韩文四种识别默认都打开，第一次识别一段简繁混排、中日混排不需要去设置里改。</li>
-            <li><strong>历史记录可搜索</strong>：菜单栏点开就是过去识别过的所有文字，可以按内容搜索。比如上周 OCR 过一段文献的引用，今天忘了出处，搜个关键词就能找回原始截图。</li>
+            <li><strong>最近的历史记录</strong>：从菜单栏打开最近的识别结果（默认 20 条），点按即可再次拷贝。</li>
             <li><strong>本地运行、不联网</strong>：100% 设备端识别，App Store 沙盒清单可查 App 没有任何网络权限。识别公司内部资料、合同截图、医院报告时这点很重要——不会有截图被上传的可能性，因为根本没有上传通道。</li>
         </ul>
 
@@ -258,15 +258,16 @@
         </details>
         <details class="faq-item">
             <summary>Cheese! OCR 的识别准确率会比实况文本更高吗？</summary>
-            <div class="answer">不会。两者使用的是同一个 Apple Vision 引擎，对同一张图识别结果一致。差别在于工作流：Cheese! OCR 全局快捷键，跨任意 App，自动多语言识别，并保留历史记录可搜索。</div>
+            <div class="answer">不会。两者使用的是同一个 Apple Vision 引擎，对同一张图识别结果一致。差别在于工作流：Cheese! OCR 全局快捷键，跨任意 App，自动多语言识别，并保留最近的识别结果。</div>
         </details>
     </section>
 
     <section class="article-cta">
         <div class="cta-card">
             <h2>试试 Cheese! OCR</h2>
-            <p>一个快捷键，任何窗口、简体、繁体、中英混排都识别。⇧⌘E 拉框，文字直接进剪贴板。Mac App Store 上 $5.99 一次买断，无订阅，无网络权限。</p>
+            <p>一个快捷键，任何窗口、简体、繁体、中英混排都识别。⇧⌘E 拉框，文字直接进剪贴板。Mac App Store 上 ¥38 一次买断，无订阅，无网络权限。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">在 Mac App Store 试用 Cheese! OCR</a>
+            <p class="cta-more"><a href="../../">了解这款 Mac OCR 工具</a></p>
         </div>
     </section>
 
