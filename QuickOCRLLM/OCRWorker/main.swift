@@ -82,6 +82,13 @@ func handle(_ arguments: [String]) throws {
         case "hang":
             signal(SIGTERM, SIG_IGN)
             while true { pause() }
+        case "hangonce" where firstPID == nil:
+            signal(SIGTERM, SIG_IGN)
+            while true { pause() }
+        case "hangonce": response = ["text": "\(firstPID!)|\(pid)"]
+        case "slowstart":
+            Thread.sleep(forTimeInterval: 1)
+            response = ["text": firstPID == nil ? "first" : "retried"]
         case "crash" where firstPID == nil:
             kill(getpid(), SIGKILL)
             exit(70)
