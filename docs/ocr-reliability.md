@@ -116,3 +116,22 @@ References:
 Build 7 was installed locally at `/Applications/Cheese! OCR.app`. Build 6 was
 preserved in `.derivedData/Backups/Cheese! OCR-1.1-build6.app`. This investigation
 verified the local fix; App Store release preparation is tracked separately.
+
+## Follow-up: timeout after long idle (2026-11-20)
+
+The installed build 7 helper had been warm and idle for 16 days. The first capture
+(270×62) logged an E5RT error, then ANECompilerService started recompiling; the
+request hit the 20 s deadline, the helper was killed and the app showed
+"OCR timed out". A deadline timeout was not retried, and the next request would
+have launched a cold helper with the same 20 s budget. In the regression run
+on this machine, that cold real recognition took about 30 s.
+
+Changes:
+
+- A request that must launch a new helper gets the cold-start allowance (60 s)
+  instead of the shorter caller deadline.
+- A first-attempt timeout kills the helper and retries once in a fresh process
+  with the cold-start allowance. A second timeout is reported.
+- Tests `timedOutWorkerRetriesInFreshProcess` and `freshWorkerGetsColdStartAllowance`
+  cover both paths; 11 tests pass. E5RT errors also appear during successful
+  warm-ups, so they are not themselves treated as fatal.

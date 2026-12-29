@@ -1,0 +1,5 @@
+{
+  "en-US": "Faster, more dependable text recognition.\n- The recognition engine is kept ready in the background, so captures no longer wait for it to start up after your Mac has been idle or asleep.\n- If recognition stalls, Cheese! OCR now restarts the engine and tries again automatically instead of timing out.\n- Results appear directly, without an in-progress popup.\nText recognition continues to run entirely on your Mac.",
+  "zh-Hans": "文字识别更快、更可靠。\n- 识别引擎会在后台保持就绪，Mac 长时间闲置或从睡眠中唤醒后，截图识别无需再等待引擎启动。\n- 识别卡住时会自动重启引擎并重试，不再直接超时失败。\n- 识别完成后直接显示结果，不再弹出“正在识别”提示。\n文字识别仍完全在 Mac 本地完成。",
+  "ja": "文字認識がより速く、より確実になりました。\n- 認識エンジンをバックグラウンドで準備しておくため、Mac がしばらく使われていなかったときやスリープからの復帰後も、エンジンの起動を待たずに認識できます。\n- 認識が応答しなくなった場合は、タイムアウトせずにエンジンを自動で再起動して再試行します。\n- 認識中のポップアップを表示せず、結果だけを表示します。\n文字認識は引き続き、すべて Mac 上で行われます。"
+}

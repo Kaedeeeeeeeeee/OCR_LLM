@@ -50,7 +50,7 @@ final class AppViewModel: ObservableObject {
             let data = try await NativeScreencapture.captureSelectionToPNG()
             guard let data else { return }
 
-            HUDManager.shared.show(text: "Recognizing text…".localized, icon: "text.viewfinder")
+            // No in-progress HUD: only the result (or an error) is shown.
             let provider = VisionOCRProvider()
             let text = try await provider.recognize(imageData: data, mode: .plainText, languageHint: nil, timeout: 20)
 

@@ -4,8 +4,7 @@ Use this when creating the app record in App Store Connect.
 
 ## Basic Info
 
-- **App Name:** Cheese! OCR
-- **Subtitle:** Fast, Private Screen Text Extractor
+- **App Name / Subtitle:** localized per language, see "Search Metadata" below
 - **Bundle ID:** com.cheeseocr.app
 - **SKU:** cheeseocr-mac-001
 - **Primary Language:** English (U.S.)
@@ -67,17 +66,29 @@ Cheese! OCR は、画面上のあらゆるテキストを瞬時に抽出でき�
 - OCR 履歴 — 過去の結果を検索・閲覧
 - データ収集ゼロ — スクリーンショットは Mac から外に出ません
 
-## Keywords (EN)
+## Search Metadata (live since 1.1.2, set 2026-11-20)
 
-OCR, text recognition, screen capture, clipboard, screenshot text, extract text, menu bar, privacy, offline, multilingual
+Rules: name and subtitle max 30 chars, keywords max 100 chars, comma-separated with no spaces.
+Words already in the name or subtitle are indexed, so never repeat them in keywords.
+Only list features the app really has (no translation, no PDF file import, no history search).
 
-## Keywords (ZH-Hans)
+### en-US
 
-OCR, 文字识别, 截图, 剪贴板, 屏幕取词, 提取文字, 菜单栏, 隐私, 离线, 多语言
+- **Name:** Cheese! OCR - Screen to Text
+- **Subtitle:** Extract & Copy Text from Image
+- **Keywords:** screenshot,recognition,scanner,clipboard,capture,photo,pdf,video,offline,japanese,chinese,korean
 
-## Keywords (JA)
+### zh-Hans
 
-OCR, テキスト認識, スクリーンキャプチャ, クリップボード, スクリーンショット, テキスト抽出, メニューバー, プライバシー, オフライン
+- **Name:** Cheese! OCR - 截图文字识别
+- **Subtitle:** 一键提取屏幕与图片上的文字
+- **Keywords:** 截屏,屏幕取词,图片转文字,图转文字,复制,剪贴板,扫描,识字,文本,PDF,视频,网课,日语,韩语,英语,繁体,菜单栏,离线,快捷键,本地,免联网,抓字,取字,转换,读取,文档,照片
+
+### ja
+
+- **Name:** Cheese! OCR - 画面の文字をコピー
+- **Subtitle:** スクショから文字認識・テキスト抽出
+- **Keywords:** スクリーンショット,画像,写真,読み取り,文字起こし,クリップボード,キャプチャ,取り込み,PDF,動画,メニューバー,オフライン,日本語,英語,中国語,韓国語,ショートカット,変換,スキャン
 
 ## What's New (v1.0)
 

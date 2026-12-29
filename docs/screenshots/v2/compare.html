@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Screenshots old vs v2</title>
+<style>
+body{margin:0;padding:40px;background:#e9edf2;font:600 22px -apple-system,"PingFang SC",sans-serif;color:#222;width:1720px}
+.row{display:grid;grid-template-columns:40px 1fr 1fr;gap:24px;align-items:center;margin-bottom:24px}
+.row img{width:100%;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.hd{display:grid;grid-template-columns:40px 1fr 1fr;gap:24px;margin-bottom:16px}
+</style></head><body>
+<div class="hd"><span></span><span>现在线上</span><span>v2 草稿</span></div>
+<div id="rows"></div>
+<script>
+const p=new URLSearchParams(location.search).get("lang");
+const l=["en","zh-Hans","ja"].includes(p)?p:"en";
+for(let i=1;i<=5;i++) document.getElementById("rows").insertAdjacentHTML("beforeend",
+ `<div class="row"><b>${i}</b><img src="../${l}/slide${i}.png"><img src="out/${l}/slide${i}.png"></div>`);
+</script></body></html>

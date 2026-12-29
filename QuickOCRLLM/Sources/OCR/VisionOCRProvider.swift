@@ -1,4 +1,5 @@
 import Foundation
+import AppKit
 import ImageIO
 import os
 import Darwin
@@ -8,8 +9,9 @@ import Darwin
 final class VisionOCRProvider: OCRProvider {
     let name = "Vision (Local)"
 
+    /// Warm the models at launch, then keep the long-lived helper fresh in the background.
     static func prewarmInBackground() {
-        Task(priority: .utility) { await VisionOCRService.shared.prewarm() }
+        VisionWarmScheduler.shared.start()
     }
 
     func recognize(imageData: Data, mode: OCRMode, languageHint: String?, timeout: TimeInterval) async throws -> String {
@@ -17,25 +19,82 @@ final class VisionOCRProvider: OCRProvider {
     }
 }
 
+/// A warm helper can silently lose its model state over a long idle period
+/// (observed after 16 days: the next capture had to recompile models for ~30 s).
+/// Re-warming with a tiny synthetic image off the capture path discovers that,
+/// and pays any recompilation, before the user captures. A healthy re-warm takes
+/// about 0.5 s and the helper stays resident either way, so memory is unchanged.
+@MainActor
+private final class VisionWarmScheduler {
+    static let shared = VisionWarmScheduler()
+    /// Re-warm after this long without a successful warm-up or recognition.
+    static let idleInterval: TimeInterval = 4 * 60 * 60
+    /// On wake from sleep, re-warm unless the helper proved ready recently.
+    static let wakeInterval: TimeInterval = 15 * 60
+    private var timer: Timer?
+    private var wakeObserver: NSObjectProtocol?
+
+    func start() {
+        guard timer == nil else { return }
+        refresh(ifIdleFor: 0)
+        wakeObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didWakeNotification, object: nil, queue: .main
+        ) { _ in
+            MainActor.assumeIsolated { VisionWarmScheduler.shared.refresh(ifIdleFor: VisionWarmScheduler.wakeInterval) }
+        }
+        let timer = Timer(timeInterval: 30 * 60, repeats: true) { _ in
+            MainActor.assumeIsolated { VisionWarmScheduler.shared.refresh(ifIdleFor: VisionWarmScheduler.idleInterval) }
+        }
+        timer.tolerance = 5 * 60
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
+    }
+
+    private func refresh(ifIdleFor interval: TimeInterval) {
+        Task(priority: .utility) { await VisionOCRService.shared.prewarm(ifIdleFor: interval) }
+    }
+}
+
 private actor VisionOCRService {
     static let shared = VisionOCRService()
     private var warmup: Task<Void, Never>?
+    /// Wall-clock time (so sleep counts as idle) the helper last proved ready.
+    private var lastReady: Date?
     private let runner = OCRWorkerRunner()
 
-    func prewarm() async {
-        guard warmup == nil else { return }
+    func prewarm(ifIdleFor interval: TimeInterval = 0) async {
+        if let warmup { await warmup.value; return }
+        if let lastReady, Date().timeIntervalSince(lastReady) < interval { return }
+        // The task is actor-isolated, so it cannot finish before `warmup` is set.
         let task = Task {
-            do { _ = try await runner.run(imageData: nil, languageHint: nil, timeout: 60) }
-            catch { OCRWorkerRunner.logger.error("Vision warm-up failed: \(error.localizedDescription, privacy: .public)") }
+            do {
+                _ = try await runner.run(imageData: nil, languageHint: nil, timeout: 60)
+                lastReady = Date()
+            } catch {
+                OCRWorkerRunner.logger.error("Vision warm-up failed: \(error.localizedDescription, privacy: .public)")
+            }
+            warmup = nil
         }
         warmup = task
         await task.value
     }
 
     func recognize(imageData: Data, languageHint: String?, timeout: TimeInterval) async throws -> String {
-        // Avoid compiling the same cold models twice while startup warm-up is running.
+        // Don't compile the same cold models twice while a warm-up is running.
         await warmup?.value
-        return try await runner.run(imageData: imageData, languageHint: languageHint, timeout: timeout)
+        do {
+            let text = try await runner.run(imageData: imageData, languageHint: languageHint, timeout: timeout)
+            lastReady = Date()
+            return text
+        } catch {
+            // A failed request may have killed the helper. Launch and warm its
+            // replacement now instead of making the next capture pay the cold start.
+            // A failed warm-up does not schedule another one.
+            if !(error is CancellationError) {
+                Task(priority: .utility) { await self.prewarm() }
+            }
+            throw error
+        }
     }
 }
 
@@ -60,6 +119,9 @@ nonisolated struct OCRWorkerRunner: Sendable {
     nonisolated static let logger = Logger(subsystem: "com.cheeseocr.app", category: "OCR")
     var workerURL: URL? = Bundle.main.url(forAuxiliaryExecutable: "CheeseOCRWorker")
     var workerEnvironment: [String: String] = [:]
+    /// Budget for a freshly launched helper and for the one recovery attempt.
+    /// Cold model loading/recompilation on macOS 27 can take ~35 s.
+    var coldStartAllowance: TimeInterval = 60
     private let session = OCRWorkerProcess()
 
     func run(imageData: Data?, languageHint: String?, timeout: TimeInterval) async throws -> String {
@@ -86,16 +148,28 @@ nonisolated struct OCRWorkerRunner: Sendable {
             guard remaining > 0 else { throw OCRProviderError.timedOut }
             let output = directory.appendingPathComponent("result-\(attempt).json")
             Self.logger.info("OCR request \(requestID, privacy: .public) attempt \(attempt) started (warmup=\(imageData == nil))")
-            let status = try await session.run(
-                executable: workerURL,
-                arguments: [imageData == nil ? "--warmup" : input.path, output.path, languageHint ?? ""],
-                environment: workerEnvironment,
-                timeout: remaining
-            )
+            let status: Int32
+            do {
+                status = try await session.run(
+                    executable: workerURL,
+                    arguments: [imageData == nil ? "--warmup" : input.path, output.path, languageHint ?? ""],
+                    environment: workerEnvironment,
+                    timeout: remaining,
+                    launchTimeout: coldStartAllowance
+                )
+            } catch OCRProviderError.timedOut where attempt == 1 {
+                // A long-lived helper can lose its model state (observed after
+                // days idle: an E5RT failure followed by a model recompilation
+                // that outlives the deadline). The helper was already killed;
+                // retry once in a fresh process with the cold-start budget.
+                Self.logger.error("OCR request \(requestID, privacy: .public) timed out; retrying with a fresh Vision process")
+                deadline = max(deadline, ProcessInfo.processInfo.systemUptime + coldStartAllowance)
+                continue
+            }
             if status != 0 {
                 Self.logger.error("OCR request \(requestID, privacy: .public) worker exited with status \(status)")
                 if attempt == 1 {
-                    deadline = max(deadline, ProcessInfo.processInfo.systemUptime + 60)
+                    deadline = max(deadline, ProcessInfo.processInfo.systemUptime + coldStartAllowance)
                     continue
                 }
                 throw OCRProviderError.requestFailed("OCR engine stopped unexpectedly. Please try again.")
@@ -114,7 +188,7 @@ nonisolated struct OCRWorkerRunner: Sendable {
                 await session.reset()
                 if attempt == 1 {
                     Self.logger.notice("Retrying OCR request \(requestID, privacy: .public) with a fresh Vision process")
-                    deadline = max(deadline, ProcessInfo.processInfo.systemUptime + 60)
+                    deadline = max(deadline, ProcessInfo.processInfo.systemUptime + coldStartAllowance)
                     continue
                 }
             }
@@ -150,23 +224,30 @@ private nonisolated final class OCRWorkerProcess: @unchecked Sendable {
         }
     }
 
-    func run(executable: URL, arguments: [String], environment: [String: String], timeout: TimeInterval) async throws -> Int32 {
+    /// `launchTimeout` replaces a shorter `timeout` when this request has to start
+    /// a new helper, which must load (and possibly recompile) its models first.
+    func run(executable: URL, arguments: [String], environment: [String: String],
+             timeout: TimeInterval, launchTimeout: TimeInterval = 0) async throws -> Int32 {
         let reply = Reply()
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 queue.async {
                     do {
                         continuation.resume(returning: try self.execute(executable: executable, arguments: arguments,
-                                                                       environment: environment, timeout: timeout, reply: reply))
+                                                                       environment: environment, timeout: timeout,
+                                                                       launchTimeout: launchTimeout, reply: reply))
                     } catch { continuation.resume(throwing: error) }
                 }
             }
         } onCancel: { reply.resolve(.cancelled) }
     }
 
-    private func execute(executable: URL, arguments: [String], environment: [String: String], timeout: TimeInterval, reply: Reply) throws -> Int32 {
+    private func execute(executable: URL, arguments: [String], environment: [String: String],
+                         timeout: TimeInterval, launchTimeout: TimeInterval, reply: Reply) throws -> Int32 {
         if case .cancelled = reply.value { throw CancellationError() }
+        var timeout = timeout
         if process?.isRunning != true {
+            timeout = max(timeout, launchTimeout)
             stop()
             let child = Process()
             let inputPipe = Pipe()
