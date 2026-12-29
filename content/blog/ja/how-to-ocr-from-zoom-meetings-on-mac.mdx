@@ -4,6 +4,7 @@ description: "macOS のライブテキストが Zoom ミーティングウィン
 slug: how-to-ocr-from-zoom-meetings-on-mac
 locale: ja
 date: 2026-04-29
+updated: 2026-12-29
 category: How-to
 read_min: 9
 tags: ["Mac OCR", "Zoom", "Microsoft Teams", "Google Meet", "Webex", "ビデオ会議", "スクリーンショット OCR"]
@@ -14,7 +15,7 @@ key_facts:
   - "Apple ships ScreenCaptureKit since macOS 12.3 (April 2022) for low-overhead screen capture"
   - "When a meeting host enables DRM screen-protection, Cmd+Shift+4 screenshots return a black rectangle — set by the host, not the meeting app"
   - "Cheese! OCR uses the Screen Recording permission to read screen pixels; macOS prompts for it on first hotkey use"
-  - "Cheese! OCR's default hotkey is Shift+Command+E and is configurable in Settings"
+  - "Cheese! OCR's hotkey is Shift+Command+E (fixed)"
   - "Cheese! OCR is built on the Apple Vision framework — same engine as Live Text"
   - "In ordinary meetings without DRM, Cheese! OCR / Text Sniper / similar Vision-based tools recognize on-screen text fine"
   - "Apple Vision auto-detects English, Simplified Chinese, Traditional Chinese, Japanese, Korean — no manual language switch"
@@ -60,7 +61,7 @@ Zoom や Teams、Meet には、テキストを保存するための独自の機�
 
 ## 方法3：Cheese! OCR のホットキーで直接テキストを取得する
 
-Cheese! OCR は、画面上の任意のテキストをホットキー一つで選択してコピーできるツールです。デフォルトのホットキーは `Shift + Command + E` で、設定画面から自由に変更できます。ホットキーを押すと画面が半透明になり、テキストを認識したい領域をドラッグするだけで、その中のテキストが自動的にクリップボードにコピーされます。
+Cheese! OCR は、画面上の任意のテキストをホットキー一つで選択してコピーできるツールです。ホットキーは `Shift + Command + E` です。ホットキーを押し、テキストを認識したい領域をドラッグするだけで、その中のテキストが自動的にクリップボードにコピーされます。
 
 この方法が他の方法と異なるのは、スクリーンショットをファイルとして保存する必要がない点です。Cheese! OCR は Screen Recording 権限を使って画面のピクセルデータを直接読み取るため、`Command + Shift + 4` でスクリーンショットを撮るのと同じ基盤技術（ScreenCaptureKit）を使用しています。つまり、通常のスクリーンショットで撮影できる範囲であれば、Cheese! OCR でもテキストを認識できます。
 
@@ -80,4 +81,4 @@ Cheese! OCR を初めて使うときに最も多いトラブルは、Screen Reco
 
 DRM 画面保護が有効なミーティングでは、Cheese! OCR もテキストを認識できません。これはアプリの制限ではなく、ホスト側の設定によるものです。そのような場合は、会議アプリの内蔵機能や、発表者にスライドを共有してもらうなど、別の方法を検討しましょう。
 
-言語が自動検出されないケースもありますが、これは非常に稀です。Apple Vision は複数の言語が混在しているテキストでも高い精度で認識します。もし特定の言語だけ認識されない場合は、macOS のシステム環境設定でその言語の入力ソースが有効になっているか確認してください。
+言語が自動検出されないケースもありますが、これは非常に稀です。Apple Vision は複数の言語が混在しているテキストでも高い精度で認識します。うまく認識されない場合は、文字を拡大表示してからもう一度試してください。

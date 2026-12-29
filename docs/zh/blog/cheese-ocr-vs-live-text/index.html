@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/zh/blog/cheese-ocr-vs-live-text/",
       "inLanguage": "zh-Hans",
@@ -179,7 +179,7 @@
 
         <h2>Cheese! OCR 是怎么补这几个口子的</h2>
 
-        <p>Cheese! OCR 是个菜单栏应用，只做一件事。按下全局快捷键（默认 ⇧⌘E，可改）。屏幕变暗，光标变成十字，你拖一个矩形把要识别的区域框出来，识别后的文字直接进剪贴板，粘到任何地方就行。整套动作熟练之后大概 2 秒。</p>
+        <p>Cheese! OCR 是个菜单栏应用，只做一件事。按下全局快捷键（⇧⌘E），光标变成十字，你拖一个矩形把要识别的区域框出来，识别后的文字直接进剪贴板，粘到任何地方就行。整套动作熟练之后大概 2 秒。</p>
 
         <p>有几个细节对这次对比比较关键：</p>
 
@@ -187,7 +187,7 @@
             <li><strong>同一个 Apple Vision 引擎</strong>。Cheese! OCR 用的就是 Vision 框架——和实况文本是同一条流水线。印刷体识别准确率接近。我们没有在偷偷训练什么自家模型来"打败"苹果，只是把苹果的模型套了一个不同的工作流。</li>
             <li><strong>天生跨应用</strong>。输入永远是"屏幕上的像素"，所以来源是微信、钉钉、腾讯会议、IINA，还是 Citrix、远程桌面，都不影响。看得见就识得到。</li>
             <li><strong>全程在本地</strong>。应用沙盒里没有任何网络权限，这一点可以在 Mac App Store 的应用隐私页面里核对。截图永远不出 Mac。</li>
-            <li><strong>历史记录可搜索</strong>。每次识别都会带时间戳存到本地。你一个小时前粘到某个聊天里的段落丢了，到历史里搜两个关键字就能翻回来。</li>
+            <li><strong>最近的历史记录</strong>。最近的识别结果（默认 20 条）保存在本机，打开历史点按即可再次拷贝。</li>
             <li><strong>多语言默认开启</strong>。英文、简体中文、日语、韩语开箱即识，不用为每张截图切语言。</li>
         </ul>
 
@@ -220,7 +220,7 @@
                 <tr>
                     <td>价格</td>
                     <td>免费，macOS 12+ 自带</td>
-                    <td>5.99 美元买断，无订阅</td>
+                    <td>¥38买断，无订阅</td>
                 </tr>
                 <tr>
                     <td>覆盖范围</td>
@@ -240,7 +240,7 @@
                 <tr>
                     <td>历史记录</td>
                     <td>无</td>
-                    <td>本地，可搜索</td>
+                    <td>本地，保留最近结果</td>
                 </tr>
                 <tr>
                     <td>识别引擎</td>
@@ -267,7 +267,7 @@
         <ol>
             <li>把鼠标停到图上，光标变成文字光标——直接用实况文本。它已经在那里等你了。</li>
             <li>来源是第三方应用、视频会议、Safari 之外的浏览器，或者受保护的文档——按快捷键。</li>
-            <li>如果一周里要这么干很多次，把快捷键设成顺手的位置，让肌肉记忆替你做决定。一两天之后两个工具的切换就会变成下意识的动作。</li>
+            <li>如果一周里要这么干很多次，记住快捷键 ⇧⌘E，让肌肉记忆替你做决定。一两天之后两个工具的切换就会变成下意识的动作。</li>
         </ol>
 
         <p>实际工作中我们两个一直都开着。实况文本悄悄地处理那些"老老实实在苹果应用里"的情况，Cheese! OCR 处理那些不老实的。如果你想试试后半段这个组合，可以去 Mac App Store 看看这个应用。FAQ 下面我们也挑了几篇相关文章——尤其是 PDF 那篇和截图那篇，会把这里讲到的思路再展开一层。</p>
@@ -300,8 +300,9 @@
     <section class="article-cta">
         <div class="cta-card">
             <h2>试试 Cheese! OCR</h2>
-            <p>一个快捷键，框选一下，文字就到剪贴板。买断 5.99 美元，本地识别，看得见就识得到。</p>
+            <p>一个快捷键，框选一下，文字就到剪贴板。买断 ¥38，本地识别，看得见就识得到。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">在 Mac App Store 试用 Cheese! OCR</a>
+            <p class="cta-more"><a href="../../">了解这款 Mac OCR 工具</a></p>
         </div>
     </section>
 

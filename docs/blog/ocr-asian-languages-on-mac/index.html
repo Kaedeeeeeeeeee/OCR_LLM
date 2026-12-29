@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/blog/ocr-asian-languages-on-mac/",
       "inLanguage": "en",
@@ -78,7 +78,7 @@
         { "@type": "Question", "name": "Can it handle mixed-script text like Chinese with English, or Japanese with kanji and kana?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Apple Vision is designed for mixed scripts. Chinese mixed with English, Japanese mixed with English or katakana loanwords, and Korean mixed with hanja or English are all handled in a single pass without the user picking a language." } },
         { "@type": "Question", "name": "What about handwritten Chinese, Japanese, or Korean?", "acceptedAnswer": { "@type": "Answer", "text": "Apple Vision handles clean printed CJK well, but handwriting accuracy drops sharply, especially for cursive Chinese or quick Japanese notes. We recommend treating handwriting as a known weakness and verifying the result before pasting." } },
         { "@type": "Question", "name": "Does Cheese! OCR support Traditional Chinese, vertical Japanese, and hanja?", "acceptedAnswer": { "@type": "Answer", "text": "Cheese! OCR uses the same Apple Vision engine as Live Text, so language coverage is identical. Traditional Chinese is supported. Vertical Japanese works for clean modern layouts but is less reliable for older typesetting. Hanja embedded in Korean text is recognized as Chinese characters." } },
-        { "@type": "Question", "name": "Will Cheese! OCR be more accurate than Live Text?", "acceptedAnswer": { "@type": "Answer", "text": "No. Both use Apple Vision under the hood, so on the same image they produce the same text. The difference is workflow: Cheese! OCR works in any app, ships with multi-language defaults, and keeps a searchable history." } }
+        { "@type": "Question", "name": "Will Cheese! OCR be more accurate than Live Text?", "acceptedAnswer": { "@type": "Answer", "text": "No. Both use Apple Vision under the hood, so on the same image they produce the same text. The difference is workflow: Cheese! OCR works in any app, ships with multi-language defaults, and keeps your recent results." } }
       ]
     }
     </script>
@@ -158,7 +158,7 @@
 
         <p>The workflow is: press a global hotkey (default ⇧⌘E), drag-select any rectangle on screen, and the recognized text is on your clipboard. It works the same whether the text is in a Photos window, a Slack thread, a YouTube video paused on a foreign-language slide, a WeChat chat, a Korean PDF in Preview, or a manga page in a comics reader. There is no "open in Preview first" detour.</p>
 
-        <p>Two other things make a meaningful difference for CJK use. We ship with all four supported languages enabled by default — English, Simplified Chinese, Japanese, Korean — so the first time you OCR a Japanese train timetable or a Chinese receipt, it just works without preference clicks. And the menu bar history keeps a searchable log of every capture, so when you OCR a Chinese term you didn't recognize and look it up later, you can re-find the original in two seconds.</p>
+        <p>Two other things make a meaningful difference for CJK use. English, Simplified and Traditional Chinese, Japanese, and Korean are all enabled, so the first time you OCR a Japanese train timetable or a Chinese receipt, it just works without preference clicks. And the menu bar keeps your recent results, so you can copy a term again when you look it up.</p>
 
         <p>Privacy is worth flagging because CJK users are often scanning sensitive material — work documents in Japanese, medical paperwork in Korean, financial statements in Chinese. Cheese! OCR uses Apple Vision entirely on-device. The app ships without a network entitlement, which is verifiable in the Mac App Store sandbox metadata. Nothing is uploaded, nothing is logged on a server, no model training happens on your captures. It's the same privacy property Live Text has, with the same engine doing the same work.</p>
 
@@ -250,7 +250,7 @@
         </details>
         <details class="faq-item">
             <summary>Will Cheese! OCR be more accurate than Live Text?</summary>
-            <div class="answer">No. Both use Apple Vision under the hood, so on the same image they produce the same text. The difference is workflow: Cheese! OCR works in any app, ships with multi-language defaults, and keeps a searchable history.</div>
+            <div class="answer">No. Both use Apple Vision under the hood, so on the same image they produce the same text. The difference is workflow: Cheese! OCR works in any app, ships with multi-language defaults, and keeps your recent results.</div>
         </details>
     </section>
 
@@ -259,6 +259,7 @@
             <h2>Try Cheese! OCR</h2>
             <p>One hotkey, any window, any of the four supported languages. Press ⇧⌘E, drag a rectangle, paste the result. $5.99 one-time on the Mac App Store, no subscription, no network entitlement.</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <p class="cta-more"><a href="../../">What this Mac OCR app does</a></p>
         </div>
     </section>
 

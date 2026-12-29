@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/blog/cheese-ocr-vs-text-sniper/",
       "inLanguage": "en",
@@ -74,7 +74,7 @@
       "@type": "FAQPage",
       "inLanguage": "en",
       "mainEntity": [
-        { "@type": "Question", "name": "Should I switch from Text Sniper to Cheese! OCR?", "acceptedAnswer": { "@type": "Answer", "text": "Probably not, unless you have a specific limitation that pushes you. Both tools cover the same core workflow well. If you're paying for Text Sniper and it works for you, the few-dollar difference and feature gaps aren't worth disrupting muscle memory. Try Cheese! OCR's 7-day Mac App Store refund window if you're curious — switching costs nothing, and you can compare on your own files." } },
+        { "@type": "Question", "name": "Should I switch from Text Sniper to Cheese! OCR?", "acceptedAnswer": { "@type": "Answer", "text": "Probably not, unless you have a specific limitation that pushes you. Both tools cover the same core workflow well. If you're paying for Text Sniper and it works for you, the few-dollar difference and feature gaps aren't worth disrupting muscle memory." } },
         { "@type": "Question", "name": "Are these tools all using the same OCR engine?", "acceptedAnswer": { "@type": "Answer", "text": "On Mac, most modern hotkey-based OCR tools — Cheese! OCR and Text Sniper included — wrap Apple's Vision framework. That's why their accuracy is roughly comparable on the languages Apple supports. Cloud-based tools like Abbyy TextGrabber or Adobe Acrobat use different engines (often their own server-side OCR), which is faster on some scripts but means your image leaves your machine." } },
         { "@type": "Question", "name": "Is Cheese! OCR a fork or clone of Text Sniper?", "acceptedAnswer": { "@type": "Answer", "text": "No. Cheese! OCR is an independent app built from scratch on Apple Vision. The two tools share a category — menu-bar, hotkey-driven, Vision-based screenshot OCR — because that's the natural shape of the problem on macOS, not because of any shared code or lineage. We've taken inspiration from the broader Mac power-user tradition, but the implementation is our own." } },
         { "@type": "Question", "name": "Why is Cheese! OCR cheaper?", "acceptedAnswer": { "@type": "Answer", "text": "Different pricing strategy, not a quality indicator. Cheese! OCR is priced at $5.99 one-time as an explicit \"low-friction\" choice — close to impulse-purchase territory for someone who's tired of copying text by hand. Text Sniper has been on the market longer and supports a more established business; their pricing reflects that. Neither is wrong; they target slightly different buyers." } },
@@ -117,7 +117,7 @@
 
     <aside class="tldr">
         <strong>TL;DR</strong>
-        Text Sniper and Cheese! OCR cover the same workflow — global hotkey, drag a region, get text on the clipboard, all on-device via Apple Vision. Text Sniper has been around longer and has a larger, more established user base. Cheese! OCR comes in cheaper at $5.99 one-time, with a searchable history and Korean built into the default language set. They're peers, not rivals. Pick based on which small differences match your workflow.
+        Text Sniper and Cheese! OCR cover the same workflow — global hotkey, drag a region, get text on the clipboard, all on-device via Apple Vision. Text Sniper has been around longer and has a larger, more established user base. Cheese! OCR comes in cheaper at $5.99 one-time, with a history of recent results and Korean among the languages it recognizes. They're peers, not rivals. Pick based on which small differences match your workflow.
     </aside>
 
     <article class="article-body">
@@ -128,7 +128,7 @@
 
         <p>The two best-known names in that ecosystem are Text Sniper and Cheese! OCR. We make Cheese! OCR, so this is not a neutral review — but we'll try to be fair. Beyond those two, there's macOS Live Text (built in, free, and a perfectly good answer for some people), a handful of full-document tools like PDFPen Pro and Adobe Acrobat that target a different problem, and a few cloud OCR apps that we'd actively warn you away from for sensitive material. We'll cover all of them, briefly.</p>
 
-        <p>The honest summary up front: if your workflow is "press hotkey, drag, paste," Cheese! OCR and Text Sniper are interchangeable for 90% of users. The interesting questions are the other 10% — and the question of price, history search, and which mascot you'd rather have on your menu bar.</p>
+        <p>The honest summary up front: if your workflow is "press hotkey, drag, paste," Cheese! OCR and Text Sniper are interchangeable for 90% of users. The interesting questions are the other 10% — and the question of price, history, and which mascot you'd rather have on your menu bar.</p>
 
         <h2>Cheese! OCR vs Text Sniper: where they overlap</h2>
 
@@ -136,7 +136,7 @@
 
         <ul>
             <li><strong>Live in the menu bar.</strong> No dock icon, no big window — they get out of the way until you summon them.</li>
-            <li><strong>Are driven by a global hotkey.</strong> Press it from any app, anywhere on macOS. Cheese! OCR defaults to ⇧⌘E; both let you rebind.</li>
+            <li><strong>Are driven by a global hotkey.</strong> Press it from any app, anywhere on macOS. Cheese! OCR uses ⇧⌘E, and the shortcut can't be changed. If you need a different one, check Text Sniper's current settings.</li>
             <li><strong>Use a drag-to-select capture model.</strong> Same shape as Cmd+Shift+4: pick a rectangle on screen, release.</li>
             <li><strong>Run OCR locally via Apple Vision.</strong> No image leaves your Mac. No network entitlements at all in either app's sandbox.</li>
             <li><strong>Auto-copy to the clipboard.</strong> The recognized text is ready to paste before you even put your hand back on the keyboard.</li>
@@ -165,11 +165,11 @@
 
         <p>That said, we did build Cheese! OCR for reasons. Here are the places where, today, we think we have a real advantage:</p>
 
-        <h3>1. A searchable OCR history</h3>
+        <h3>1. A history of recent results</h3>
 
-        <p>Every capture Cheese! OCR makes is saved locally with a timestamp and a small thumbnail. You can scroll back through them, search the recognized text, and re-copy any past result. This sounds like a small thing until you realize how often "the snippet I OCR'd thirty minutes ago" comes up. You read a paragraph from a paper, you OCR a quote, you paste it into Notion, you keep reading — and then in tomorrow's meeting your boss asks "what was that source again?" Searchable history turns OCR from a one-shot tool into a personal text archive.</p>
+        <p>Cheese! OCR keeps your recent results on your Mac, 20 by default. Open the history from the menu bar and click a result to copy it again. It's a short list, not an archive: there is no search, and older results drop off as you capture more. It helps when you copied something else before pasting.</p>
 
-        <p>This is a Cheese! OCR feature, not a Text Sniper one. If you OCR more than a handful of things per day, the history alone is probably worth the price difference.</p>
+        <p>If history matters to you, check Text Sniper's current feature list too before you choose.</p>
 
         <h3>2. Korean as a first-class default</h3>
 
@@ -177,13 +177,13 @@
 
         <h3>3. Price</h3>
 
-        <p>Cheese! OCR is $5.99 one-time. Text Sniper is more expensive (we'll let you check current Mac App Store pricing rather than misquote a moving target). Neither is unreasonable. But if you're the kind of person who hesitates over a paid utility, $5.99 is much easier to justify, and the Mac App Store's refund policy gives you an out if it doesn't fit your workflow.</p>
+        <p>Cheese! OCR is $5.99 one-time. Text Sniper is more expensive (we'll let you check current Mac App Store pricing rather than misquote a moving target). Neither is unreasonable. But if you're the kind of person who hesitates over a paid utility, $5.99 is much easier to justify.</p>
 
         <p>We want to be careful here: cheaper is not the same as better. We're cheaper because we made a deliberate pricing choice, not because the app is somehow lesser. Read this as "it's a low-friction choice if you're undecided," not "Text Sniper is overcharging."</p>
 
         <h3>4. Cheerful UI and a mascot</h3>
 
-        <p>This is taste. Cheese! OCR has a small cheese-themed mascot, configurable styles, and a deliberately cheerful tone — capture sounds, gentle animations, an icon you actually like seeing in your menu bar. Some people love that. Some people would rather have a stern, invisible utility. Text Sniper leans toward the latter aesthetic. Pick the one whose vibe matches yours; this won't change your productivity, but you're going to look at the icon every day.</p>
+        <p>This is taste. Cheese! OCR has a small cheese-themed mascot, configurable styles, and a deliberately cheerful tone — an animated confirmation, an icon you actually like seeing in your menu bar. Some people love that. Some people would rather have a stern, invisible utility. Text Sniper leans toward the latter aesthetic. Pick the one whose vibe matches yours; this won't change your productivity, but you're going to look at the icon every day.</p>
 
         <h2>System Live Text — the free option you should consider first</h2>
 
@@ -216,7 +216,7 @@
         <p>Here's how we'd actually advise someone choosing today:</p>
 
         <ul>
-            <li><strong>You OCR things many times a day, cross-app, and want a hotkey:</strong> Cheese! OCR or Text Sniper. Try both. Cheese! OCR has a 7-day refund window via the Mac App Store; Text Sniper has its own trial mechanics. Pick whichever feels right after a few days.</li>
+            <li><strong>You OCR things many times a day, cross-app, and want a hotkey:</strong> Cheese! OCR or Text Sniper. Compare the shortcut, history, and price, then pick the one that fits how you work.</li>
             <li><strong>You OCR occasionally, mostly inside Apple's own apps:</strong> macOS Live Text. Don't pay for what you already have.</li>
             <li><strong>You need to OCR scanned PDFs in bulk and make them searchable:</strong> ocrmypdf. It's free, batch-friendly, and built for exactly this.</li>
             <li><strong>You live in PDFs and need full editing, annotation, and OCR:</strong> PDFPen Pro or Adobe Acrobat. Different category, different price.</li>
@@ -227,7 +227,7 @@
 
         <h2>Honest take</h2>
 
-        <p>Both Cheese! OCR and Text Sniper are legitimate, actively maintained Mac OCR tools. Neither is a "better app" in any global sense. They've made slightly different bets — Text Sniper on maturity and an established user base, Cheese! OCR on history search, Korean, and a friendlier price — and the right answer depends on which of those bets matches your particular workflow.</p>
+        <p>Both Cheese! OCR and Text Sniper are legitimate, actively maintained Mac OCR tools. Neither is a "better app" in any global sense. They've made slightly different bets — Text Sniper on maturity and an established user base, Cheese! OCR on a simple recent history, Korean, and a friendlier price — and the right answer depends on which of those bets matches your particular workflow.</p>
 
         <p>If you've read this far hoping we'd hand you a verdict, the closest we'll come: try the free thing first (Live Text), then if you need more, try Cheese! OCR. We made it. We think it's good. But if Text Sniper has you — keep it. The worst outcome here would be switching tools every six months instead of getting work done.</p>
 
@@ -238,7 +238,7 @@
         <h2>Frequently Asked Questions</h2>
         <details class="faq-item">
             <summary>Should I switch from Text Sniper to Cheese! OCR?</summary>
-            <div class="answer">Probably not, unless you have a specific limitation that pushes you. Both tools cover the same core workflow well. If you're paying for Text Sniper and it works for you, the few-dollar difference and feature gaps aren't worth disrupting muscle memory. Try Cheese! OCR's 7-day Mac App Store refund window if you're curious — switching costs nothing, and you can compare on your own files.</div>
+            <div class="answer">Probably not, unless you have a specific limitation that pushes you. Both tools cover the same core workflow well. If you're paying for Text Sniper and it works for you, the few-dollar difference and feature gaps aren't worth disrupting muscle memory.</div>
         </details>
         <details class="faq-item">
             <summary>Are these tools all using the same OCR engine?</summary>
@@ -261,8 +261,9 @@
     <section class="article-cta">
         <div class="cta-card">
             <h2>Try Cheese! OCR</h2>
-            <p>$5.99 one-time on the Mac App Store. 100% on-device, with a searchable history and Korean built in. If it doesn't fit your workflow within seven days, the App Store refund button is right there.</p>
+            <p>$5.99 one-time on the Mac App Store. 100% on-device, with a history of recent results and Korean support.</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <p class="cta-more"><a href="../../">What this Mac OCR app does</a></p>
         </div>
     </section>
 

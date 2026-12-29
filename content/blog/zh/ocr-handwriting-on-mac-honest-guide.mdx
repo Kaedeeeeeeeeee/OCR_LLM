@@ -1,76 +1,95 @@
 ---
 title: "Mac 手写文字 OCR 实情指南：哪些能识，哪些识不出"
-description: "Apple Vision 在手写笔记上能识别什么、识不出什么，为什么中文草书几乎完全失效，以及 Live Text 不行时用哪些工具。"
+description: "Mac 可以把手写文字转成文本，先用免费的“预览”试。这里写了操作步骤、实测中出现的错误，以及识别不出来时该用什么工具。"
 slug: ocr-handwriting-on-mac-honest-guide
 locale: zh
 date: 2026-04-29
+updated: 2026-12-29
+campaign: guide_handwriting
 category: Guide
-read_min: 9
-tags: ["Mac OCR", "手写", "Apple Vision", "Live Text", "备忘录", "GoodNotes", "Transkribus"]
+read_min: 5
+tags: ["Mac OCR", "手写", "Apple Vision", "实况文本", "备忘录", "Goodnotes", "Transkribus"]
 template: guide
 key_facts:
-  - "Apple Vision is trained primarily on printed text; handwriting recognition is more limited and language-dependent"
-  - "Live Text supports some English print-style handwriting in macOS 14 Sonoma and later; very limited for non-Latin scripts"
-  - "Recognition rate depends on legibility, ink-to-background contrast, language, print vs cursive, and lighting in the photo"
-  - "Chinese cursive (草书 / 行书) recognition rate with Apple Vision is near zero"
-  - "Japanese tegaki (手書き) printed-style is partial; freehand and cursive are not reliable"
-  - "Korean handwriting (손글씨) similarly limited — printed forms recognize, freehand does not"
-  - "For dense handwritten notes, Apple Notes' built-in 'Search Handwriting' uses a different model tuned specifically for handwriting and works better than Live Text"
-  - "Apple Notes' 'Scan Documents' feature produces searchable PDFs with handwriting search via the same handwriting model"
-  - "GoodNotes and Notability use their own handwriting recognition models, often more accurate for cursive English"
-  - "Transkribus is the dedicated tool for archive-quality handwriting OCR (research-grade, free tier limited)"
-  - "Cheese! OCR uses Apple Vision so inherits its strengths and limits — printed handwriting may work, cursive will not"
-  - "Improving photo quality (lighting, focus, contrast) helps far more than switching tools for handwriting OCR"
-internal_links: ["ocr-asian-languages-on-mac", "how-on-device-ocr-works", "extract-text-from-screenshot-on-mac"]
+  - "Preview and Photos on Mac can copy text from a photo with Live Text (Apple Support)"
+  - "Search in Notes on Mac covers handwritten text in notes and text inside scanned documents (Apple Support)"
+  - "Test on macOS 27.2, December 29, 2026: Apple Vision with the request settings Cheese! OCR uses, one run per image"
+  - "Goodnotes and Notability list Chinese and Korean among their handwriting recognition languages"
+  - "Transkribus gives every user 50 free credits a month; one handwritten page costs one credit"
+  - "Cheese! OCR uses Apple Vision on-device; fixed hotkey Shift+Command+E"
+internal_links: ["how-to-ocr-receipt-on-mac", "ocr-asian-languages-on-mac", "extract-text-from-screenshot-on-mac"]
 tldr: |
-  Mac 上的手写文字识别远没有印刷体那么可靠。Apple Vision 框架主要针对印刷文本训练，对手写的支持因语言和书写风格差异巨大：英文印刷体在 macOS 14 Sonoma 及更新版本上部分可用，但中文草书（行书、草书）的识别率几乎为零，日文和韩文的手写体也仅有印刷风格的部分识别。Apple 备忘录内置的“搜索手写”功能使用专门模型，效果比 Live Text 好得多。GoodNotes、Notability 和 Transkribus 各有专长，而 Cheese! OCR 继承 Apple Vision 的能力，所以手写识别同样受限。提升拍照质量（光线、对焦、对比度）比换工具更有效。
+  Mac 可以把手写文字转成文本，而且可以免费试。用“预览”打开照片，拖选文字，然后拷贝。横向书写、字迹清楚的内容，有机会识别出大部分。行书、草书、竖写和很淡的铅笔字很难识别。人名和数字容易出错，一定要和原件核对。
 faqs:
-  - q: "Apple Vision 能识别中文手写吗？"
-    a: "能识别一部分，但仅限于工整的印刷体风格。如果你写的字接近楷书或宋体，笔画清晰、间距均匀，Apple Vision 有可能识别出部分内容。但一旦涉及行书或草书，识别率会骤降至接近零。对于日常随手写的笔记，不要指望它可靠工作。"
-  - q: "Live Text 和 Apple 备忘录的“搜索手写”有什么区别？"
-    a: "Live Text 是系统级的 OCR 功能，能在照片、截图、预览等任何地方提取文字，但它对手写的支持很有限。Apple 备忘录的“搜索手写”使用一个专门针对手写优化的模型，能搜索你在备忘录里手写的内容，效果明显更好。不过这个功能只限于备忘录应用内部，不能用于其他地方的图片。"
-  - q: "GoodNotes 和 Notability 的手写识别比系统自带强吗？"
-    a: "对于英文草书，是的。GoodNotes 和 Notability 使用自己的手写识别引擎，对英文连笔字的识别准确率通常高于 Apple Vision。对于中文和日文，它们的优势没那么明显，但依然比 Live Text 可靠。缺点是这些功能通常需要付费订阅，且识别结果只能在应用内使用。"
-  - q: "如果我要 OCR 历史档案或古籍手稿，该用什么工具？"
-    a: "Transkribus 是专门为学术级手写识别设计的工具，支持多种历史字体和语言，包括中文古籍。它基于深度学习模型，可以针对特定手写风格训练。免费版有使用次数限制，但对于研究用途来说，这是目前最可靠的选择。"
+  - q: "Mac 能识别中文手写吗？"
+    a: "字迹工整、横向书写时可以试试，但不能保证结果。我们用两张中文手写图片（一幅草书、一张地面书法的照片）测试，都没有识别出文字。先用“预览”试一小段，比看别人的说法更准。"
+  - q: "只想搜索手写笔记，需要先转成文本吗？"
+    a: "不一定。Mac 上“备忘录”的搜索范围包括笔记里的手写文字，以及附加的扫描文稿中的文字。"
+  - q: "GoodNotes 和 Notability 支持中文手写吗？"
+    a: "两者的手写识别语言列表里都有中文。它们适合识别你在应用里写下的笔记。准确率我们没有测试。"
+  - q: "历史手稿该用什么工具？"
+    a: "可以看看 Transkribus，它是为历史手写资料做的在线服务，每月有 50 个免费额度，一页手写内容用 1 个。页面需要上传，私密文件请先考虑清楚。"
   - q: "Cheese! OCR 能处理手写文字吗？"
-    a: "Cheese! OCR 底层调用 Apple Vision 框架，所以手写识别能力与 Live Text 完全一致。印刷体风格的手写可能部分识别，草书和潦草字迹基本无效。如果你主要处理印刷体文字，Cheese! OCR 是很好的工具；如果手写是刚需，建议搭配 Apple 备忘录或 GoodNotes 使用。"
+    a: "它使用 Apple 的文字识别，字迹清楚时有可能识别，潦草字迹同样识别不好。它的不同之处是可以识别屏幕上的任意区域，不限应用。"
 ---
 
-你刚拍了一张会议白板的照片，或者扫描了一页手写笔记，想快速把文字提取出来。你打开 Mac 上的 OCR 工具，选中区域，然后——什么也没发生，或者吐出一堆乱码。
+你拍了一张会议白板，或者扫描了一页手写笔记，想把文字提取出来。有时能成功，有时得到一堆乱码，有时什么都没有。
 
-这不是你的问题。Mac 上的手写文字识别，尤其是非英文的手写，远没有印刷体那么可靠。Apple Vision 框架主要针对印刷文本训练，对手写的支持因语言和书写风格差异巨大。这篇文章会告诉你哪些能识别、哪些不能，以及什么时候该换工具。
+下面先说怎么用 Mac 自带的功能试，再说实测中哪些能识别、哪些不能，以及识别不了时的办法。
 
-## 底层原理：为什么 Apple Vision 对手写这么挑剔
+## 先试试：用“预览”拷贝手写文字
 
-Apple Vision 的 OCR 模型在训练时，数据主体是印刷体文字——书籍、文档、屏幕截图、路牌。这些文字有固定的字形、均匀的笔画宽度和清晰的字符间距。手写文字则完全不同：笔画粗细不一、字符倾斜、连笔、重叠，而且每个人的字迹都是独特的。
+1. 用“预览”打开照片。
+2. 将指针放在文字上，拖移选中。如果选不中，选取“工具”>“文本选择”。
+3. 按住 Control 键点按选中的内容，然后拷贝文本。
+4. 粘贴到文稿里，和原件逐字核对。
 
-对于英文，Apple Vision 在 macOS 14 Sonoma 及更新版本上能识别一部分印刷风格的手写体——比如你工整地写“Hello World”，每个字母分开、没有连笔，它有可能识别出来。但一旦进入草书（cursive），识别率会急剧下降。
+这个功能叫“实况文本”，在“照片”应用里也能用。
 
-对于中文，情况更严峻。中文手写有楷书、行书、草书等多种风格，Apple Vision 对行书和草书的识别率接近零。原因很简单：训练数据里几乎没有这些风格。日文手写（手書き）和韩文手写（손글씨）同样如此——印刷风格的部分识别，自由书写和连笔基本无效。
+## 哪些能识别：实测例子
 
-## 实操注意事项：拍照质量比换工具更重要
+我们用 Apple 的文字识别框架 Apple Vision，按 Cheese! OCR 的设置识别了几张手写图片，系统是 macOS 27.2。每张只跑了一次，不代表准确率，只用来说明会出什么样的错。
 
-很多人遇到手写识别失败时，第一反应是换一个 OCR 工具。但在此之前，你应该先检查照片质量。光线充足、对焦清晰、纸张与文字对比度高——这些因素对识别率的影响，往往比工具本身更大。
+- **日文横写便条，红笔**（[原图](https://commons.wikimedia.org/wiki/File:%E7%B4%84%E6%9D%9F%E3%81%AF%E7%B4%84%E6%9D%9F%E3%81%A7%E3%81%99_(6731401081).jpg)）：“朝、きちんとお父さんに説明してね。”整行正确；“約束通り”变成了“新東通り”。
+- **1918 年的英文连笔字**（[原图](https://commons.wikimedia.org/wiki/File:Handwritten_note,_ca._1918_December_-_DPLA_-_65285abb9b084add5d8d6ea988e22400.jpg)）：“Finance Dept.”等常见词可以读出，人名“Rogers”变成了“Mops”。
+- **中文草书，以及一张地面书法的照片**：没有识别出任何文字。
 
-具体来说：避免阴影覆盖文字，确保照片不模糊，尽量让纸张平整（不要有褶皱或弯曲）。如果你拍的是白板，注意反光。如果你扫描的是笔记本，尽量压平页面。
+字形相近的错误不容易一眼看出来，所以人名、数字和日期必须逐个核对。
 
-另一个容易被忽略的点：Apple 备忘录的“扫描文稿”功能，在扫描后生成的 PDF 中内置了手写搜索能力。这个功能使用一个专门针对手写优化的模型，效果比 Live Text 好得多。如果你只是想在笔记里搜索手写内容，直接用备忘录扫描即可，不需要额外工具。
+## 实操注意事项：拍照质量很重要
+
+换工具之前，先看看照片：
+
+- **光线**：均匀，不要有手或手机的影子，白板要避开反光。
+- **角度**：正对纸面拍，让每行字保持水平。
+- **大小**：让文字占满画面，一张拍不清就分两张。
+- **对比度**：白纸黑笔比铅笔更容易识别。
+- **范围**：每次只选几行，更容易发现错误。
 
 ## 什么时候系统自带就够用，什么时候需要换工具
 
-如果你的需求是：偶尔识别几张工整的英文手写笔记，或者搜索自己写在 Apple 备忘录里的手写内容——macOS 自带的 Live Text 和备忘录搜索功能完全够用。你不需要下载任何第三方应用。
+**偶尔拷贝照片里的几行字**，用“预览”就够了，免费，也不用安装别的应用。
 
-但如果你需要：识别中文行书或草书、处理大量手写文档（如课堂笔记、会议记录）、或者需要将手写内容导出为可编辑文本——系统自带工具就不够了。这时候你需要考虑 GoodNotes、Notability 或 Transkribus。
+**只想以后找得到**，把扫描件放进“备忘录”就行。它的搜索包括手写文字和扫描文稿里的文字。
 
-GoodNotes 和 Notability 使用自己的手写识别引擎，对英文草书的准确率明显高于 Apple Vision。对于中文，它们的优势没那么大，但依然比 Live Text 可靠。Transkribus 则是学术级的选择，专门用于历史档案和古籍手稿的 OCR，支持多种语言和字体，甚至可以针对特定手写风格训练模型。
+**笔记是在 iPad 上写的**，先看笔记应用本身。[Goodnotes](https://support.goodnotes.com/hc/en-us/articles/7353727932047-Handwriting-Recognition-and-Search-Languages-in-Goodnotes) 和 [Notability](https://intercom.help/notability/en-us/articles/16300114-handwriting-and-math-conversion) 都能识别在应用里写下的文字，语言列表里都有中文。
 
-Cheese! OCR 继承 Apple Vision 的能力，所以手写识别同样受限。它擅长的是印刷体文字——截图、PDF、视频帧、非中文文档——在这些场景下它非常高效。但如果你主要处理手写内容，Cheese! OCR 不是最佳选择。
+**历史手写资料**，可以用 [Transkribus](https://www.transkribus.org/credits)。每月有 50 个免费额度，一页手写内容用 1 个，页面需要上传。
+
+**手写内容显示在视频会议、网页等无法选中文字的地方**，可以用我们做的 [Mac OCR 工具 Cheese! OCR](../../)。按 Shift+Command+E，框选区域，识别出的文字会进入剪贴板，全程在 Mac 上处理。Apple 的识别认不出的字，它也认不出。
 
 ## 简短清单：下一步该做什么
 
-1. 先改善照片质量——光线、对焦、对比度，这三样比任何工具都重要。
-2. 如果只是搜索手写笔记，用 Apple 备忘录的“扫描文稿”功能，不要用 Live Text。
-3. 如果需要识别英文草书，考虑 GoodNotes 或 Notability，它们的专用模型更准确。
-4. 如果需要识别中文行书或草书，目前没有可靠的 Mac 端 OCR 工具——考虑手动转录或使用 Transkribus 进行学术级处理。
-5. 如果主要处理印刷体文字，Cheese! OCR 是高效的选择，但不要指望它处理手写。
+1. 光线均匀、正对纸面，把字拍大。
+2. 在“预览”或“照片”里试着选中文字。
+3. 核对每个人名、数字和日期。
+4. 只需要搜索时，放进“备忘录”。
+5. 行书、草书和竖写内容，直接手动输入往往更快。
+
+## 参考资料
+
+- Apple 支持：[在 Mac 上的“预览”中使用“实况文本”与照片中的文本交互](https://support.apple.com/zh-cn/guide/preview/prvw625a5b2c/mac)
+- Apple 支持：[在 Mac 上搜索备忘录](https://support.apple.com/zh-cn/guide/notes/not18ab658ed/mac)
+- Goodnotes：[手写识别与搜索语言（英文）](https://support.goodnotes.com/hc/en-us/articles/7353727932047-Handwriting-Recognition-and-Search-Languages-in-Goodnotes)
+- Notability：[手写与数学公式转换（英文）](https://intercom.help/notability/en-us/articles/16300114-handwriting-and-math-conversion)
+- Transkribus：[额度说明（英文）](https://www.transkribus.org/credits)

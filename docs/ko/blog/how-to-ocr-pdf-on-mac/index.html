@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/ko/blog/how-to-ocr-pdf-on-mac/",
       "inLanguage": "ko",
@@ -77,7 +77,7 @@
         { "@type": "Question", "name": "이 PDF는 왜 텍스트 선택이 안 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "거의 확실하게 스캔 PDF입니다. 각 페이지가 이미지로 저장되어 있고 파일 안에는 텍스트 데이터가 없습니다. 가장 빠른 확인 방법은 Cmd+F로 화면에 분명히 보이는 단어를 검색해 보는 것입니다. 결과가 없다면 텍스트 레이어가 없는 것이므로, 선택·복사·검색을 하려면 먼저 OCR을 돌려야 합니다." } },
         { "@type": "Question", "name": "Cheese! OCR이 제 PDF 파일을 변경하나요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. Cheese! OCR은 화면 레벨에서 동작합니다. 단축키를 누르고 화면 위 영역을 드래그하면 인식 결과가 클립보드에 들어갑니다. 디스크의 PDF 파일은 열리지도, 수정되지도, 업로드되지도 않습니다. App Store 샌드박스에 네트워크 권한이 전혀 없으므로 기술적으로도 업로드가 불가능합니다." } },
         { "@type": "Question", "name": "ocrmypdf으로 다국어가 섞인 PDF도 처리할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "가능합니다. Tesseract 언어 코드를 더하기로 묶어 -l에 전달하면 됩니다. 예: -l eng+chi_sim+jpn+kor. 각 언어 팩이 설치되어 있어야 하며, Homebrew라면 brew install tesseract-lang으로 주요 언어가 함께 설치됩니다. 너무 많이 쌓으면 속도와 정확도가 떨어지므로 실제 문서에 등장하는 언어만 지정하는 편이 좋습니다." } },
-        { "@type": "Question", "name": "미리보기의 라이브 텍스트로 PDF 전체를 OCR할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "전체 OCR 용도로는 적합하지 않습니다. 라이브 텍스트는 현재 보고 있는 페이지의 글자를 인식해 줄 뿐, 인식 결과를 PDF 파일에 저장하지 않습니다. 파일을 닫거나 동료에게 보내는 순간 Cmd+F는 다시 작동하지 않습니다. 파일 자체를 영구적으로 검색 가능하게 만들고 싶다면 ocrmypdf, PDFPen Pro처럼 텍스트 레이어를 파일에 심어 주는 도구를 사용해야 합니다." } },
+        { "@type": "Question", "name": "미리보기의 라이브 텍스트로 PDF 전체를 OCR할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "라이브 텍스트는 보고 있는 페이지에서 일부만 복사할 때 적합하며, 파일 자체는 바뀌지 않습니다. PDF 전체를 검색 가능하게 만들려면 미리보기에서 파일 > 내보내기를 선택하고 텍스트 삽입을 선택한 뒤 저장하십시오. 파일이 많다면 ocrmypdf가 더 편합니다." } },
         { "@type": "Question", "name": "클라우드 OCR 서비스가 더 빠르지 않나요?", "acceptedAnswer": { "@type": "Answer", "text": "그럴 때가 있습니다. 매우 큰 PDF를 오래된 Mac에서 처리할 때는 클라우드 GPU 쪽이 로컬 처리보다 빠를 수 있습니다. 대신 모든 페이지가 내 Mac을 떠납니다. 계약서, 의료 기록, 사내 자료처럼 민감한 문서는 ocrmypdf나 Cheese! OCR처럼 파일을 Mac 안에 두는 방식이 더 안전합니다." } }
       ]
     }
@@ -147,7 +147,7 @@
 
         <p>macOS 13 Ventura부터 Apple의 라이브 텍스트가 PDF 페이지에서도 동작합니다. 미리보기에서 스캔 PDF를 연 다음 글자 부분에 커서를 올리면 I-빔 모양으로 바뀌고 드래그로 선택·복사할 수 있습니다. 이는 정말 유용한 기능이고, "스캔본에서 한 문장만 빠르게 가져오기" 같은 상황에서 잘 작동합니다.</p>
 
-        <p>다만 솔직하게 짚을 한계가 두 가지 있습니다. 첫째, 라이브 텍스트는 현재 보고 있는 페이지를 대상으로 동작하므로 200페이지짜리 스캔 보고서를 일괄 처리하거나 문서 전체를 검색 가능하게 만들지는 못합니다. 둘째, 라이브 텍스트는 인식 결과를 PDF 파일에 다시 써 주지 않습니다. 문서를 닫거나 동료에게 보내거나 다른 Mac에서 열어 보면 Cmd+F는 여전히 작동하지 않습니다. 라이브 텍스트는 뷰어 측 기능이지 파일을 수정하는 기능이 아닙니다.</p>
+        <p>알아 둘 점이 하나 있습니다. 라이브 텍스트로 글자를 선택해도 PDF 파일 자체는 바뀌지 않으므로, 동료에게 보낸 파일에서는 여전히 검색이 되지 않습니다. 파일 전체를 검색 가능하게 만들려면 <a href="https://support.apple.com/ko-kr/guide/preview/prvw1ddb1cdf/mac" rel="noopener">미리보기의 텍스트 삽입</a>을 사용하십시오. 파일 &gt; 내보내기를 선택하고 텍스트 삽입을 선택한 뒤 저장합니다. 이미 텍스트가 인식된 문서에서는 이 옵션이 나타나지 않습니다.</p>
 
         <h2>방법 2: 단락 단위 추출은 Cheese! OCR</h2>
 
@@ -242,7 +242,7 @@
                 <tr>
                     <td>Cheese! OCR</td>
                     <td>스캔 PDF에서 단락·인용·표 추출</td>
-                    <td>$5.99 일회 구매</td>
+                    <td>₩9,900 일회 구매</td>
                     <td>온디바이스, 네트워크 권한 0</td>
                     <td>건당 몇 초</td>
                 </tr>
@@ -303,7 +303,7 @@
         <details class="faq-item">
             <summary>미리보기의 라이브 텍스트로 PDF 전체를 OCR할 수 있나요?</summary>
             <div class="answer">
-                <p>전체 OCR 용도로는 적합하지 않습니다. 라이브 텍스트는 현재 보고 있는 페이지의 글자를 인식해 줄 뿐, 인식 결과를 PDF 파일에 저장하지 않습니다. 파일을 닫거나 동료에게 보내는 순간 Cmd+F는 다시 작동하지 않습니다. 파일 자체를 영구적으로 검색 가능하게 만들고 싶다면 ocrmypdf, PDFPen Pro처럼 텍스트 레이어를 파일에 심어 주는 도구를 사용해야 합니다.</p>
+                <p>라이브 텍스트는 보고 있는 페이지에서 일부만 복사할 때 적합하며, 파일 자체는 바뀌지 않습니다. PDF 전체를 검색 가능하게 만들려면 미리보기에서 파일 &gt; 내보내기를 선택하고 텍스트 삽입을 선택한 뒤 저장하십시오. 파일이 많다면 ocrmypdf가 더 편합니다.</p>
             </div>
         </details>
         <details class="faq-item">
@@ -317,8 +317,9 @@
     <section class="article-cta">
         <div class="cta-card">
             <h2>Cheese! OCR 사용해 보기</h2>
-            <p>매일 마주하는 PDF의 고민이 "이 단락을 지금 클립보드에 넣고 싶다"라면, 정확히 그걸 위해 만든 앱입니다. $5.99 일회 결제, 완전 온디바이스, 구독 없음, 업로드 없음.</p>
+            <p>매일 마주하는 PDF의 고민이 "이 단락을 지금 클립보드에 넣고 싶다"라면, 정확히 그걸 위해 만든 앱입니다. ₩9,900 일회 결제, 완전 온디바이스, 구독 없음, 업로드 없음.</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Mac App Store에서 받기</a>
+            <p class="cta-more"><a href="../../">Mac OCR 앱 Cheese! OCR 살펴보기</a></p>
         </div>
     </section>
 

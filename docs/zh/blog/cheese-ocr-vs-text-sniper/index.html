@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/zh/blog/cheese-ocr-vs-text-sniper/",
       "inLanguage": "zh-Hans",
@@ -74,7 +74,7 @@
       "@type": "FAQPage",
       "inLanguage": "zh-Hans",
       "mainEntity": [
-        { "@type": "Question", "name": "我已经在用 Text Sniper 了，需要换成 Cheese! OCR 吗？", "acceptedAnswer": { "@type": "Answer", "text": "多数情况下不需要。两者覆盖的核心工作流几乎一样。如果 Text Sniper 已经在你的肌肉记忆里，且你用得顺手，省下的几美元和小幅功能差异未必值得重新建立习惯。如果好奇，Mac App Store 有 7 天退款窗口，下载试一下也不损失什么。" } },
+        { "@type": "Question", "name": "我已经在用 Text Sniper 了，需要换成 Cheese! OCR 吗？", "acceptedAnswer": { "@type": "Answer", "text": "多数情况下不需要。两者覆盖的核心工作流几乎一样。如果 Text Sniper 已经在你的肌肉记忆里，且你用得顺手，省下的几美元和小幅功能差异未必值得重新建立习惯。" } },
         { "@type": "Question", "name": "这些工具是不是都在用同一个 OCR 引擎？", "acceptedAnswer": { "@type": "Answer", "text": "在 Mac 上，大多数现代的快捷键 OCR 工具——包括 Cheese! OCR 和 Text Sniper——底层都是 Apple 的 Vision 框架。这也是为什么它们在 Apple 支持的语言上准确率相近。云端 OCR（比如 Abbyy 系列、Adobe Acrobat 的部分流程、嗨格式 OCR 的部分功能）走的是各自的服务器端引擎，对某些场景可能更准，但代价是图像离开你的电脑。" } },
         { "@type": "Question", "name": "Cheese! OCR 是不是 Text Sniper 的克隆或派生？", "acceptedAnswer": { "@type": "Answer", "text": "不是。Cheese! OCR 是一款基于 Apple Vision 从零开发的独立应用。两者属于同一类别——菜单栏、快捷键、基于 Apple Vision 的截图 OCR——是因为这就是 macOS 上这个问题最自然的形态，而不是因为代码同源。我们参考了整个 Mac 高级用户社区的传统，但实现完全是自己的。" } },
         { "@type": "Question", "name": "为什么 Cheese! OCR 更便宜？", "acceptedAnswer": { "@type": "Answer", "text": "这是定价策略的差异，不代表质量更低。Cheese! OCR 把价格定在 6 美元一次性买断，是为了让那些「手动复制文字累了想试试 OCR 工具」的用户能毫不犹豫地买单。Text Sniper 在市场上时间更长，价格反映了一个更成熟的业务形态。两者都不算错，只是面向略有不同的买家。" } },
@@ -117,7 +117,7 @@
 
     <aside class="tldr">
         <strong>速读</strong>
-        Text Sniper 和 Cheese! OCR 走的是同一条工作流：全局快捷键、框选、文字进剪贴板、全部本地 Apple Vision 完成。Text Sniper 时间更久、用户群更大；Cheese! OCR 一次性 5.99 美元更便宜，自带可搜索历史，并且默认就把韩文加在识别语言里。两者是同行而非对头。具体怎么选，要看你工作流里在意哪些细节差异。
+        Text Sniper 和 Cheese! OCR 走的是同一条工作流：全局快捷键、框选、文字进剪贴板、全部本地 Apple Vision 完成。Text Sniper 时间更久、用户群更大；Cheese! OCR 一次性 ¥38更便宜，会保留最近的历史记录，也支持识别韩文。两者是同行而非对头。具体怎么选，要看你工作流里在意哪些细节差异。
     </aside>
 
     <article class="article-body">
@@ -128,7 +128,7 @@
 
         <p>这一类工具里最常被提及的两个名字，是 Text Sniper 和 Cheese! OCR。Cheese! OCR 是我们做的，所以这篇不是中立评测——但我们尽量公正。除了这两款，Mac 上还有系统自带的 macOS 实况文本（免费、对部分人来说足够），有 PDFPen Pro、Adobe Acrobat 这类全文档 PDF 编辑器（解决的是另一个问题），还有像嗨格式 OCR、福昕 PDF 阅读器这样在国内市场较常见的产品（多数走云端、定位偏文档处理）。下文都会顺带提到。</p>
 
-        <p>结论先放上：如果你的工作流就是「按下快捷键、框选、粘贴」，Cheese! OCR 和 Text Sniper 对 90% 的用户来说基本可以互换。值得讨论的是剩下 10%——以及价格、历史搜索，和「你愿意每天在菜单栏看到哪个图标」这种问题。</p>
+        <p>结论先放上：如果你的工作流就是「按下快捷键、框选、粘贴」，Cheese! OCR 和 Text Sniper 对 90% 的用户来说基本可以互换。值得讨论的是剩下 10%——以及价格、历史记录，和「你愿意每天在菜单栏看到哪个图标」这种问题。</p>
 
         <h2>Cheese! OCR 与 Text Sniper：相同的部分</h2>
 
@@ -136,7 +136,7 @@
 
         <ul>
             <li><strong>常驻菜单栏。</strong>没有 Dock 图标，也没有大窗口，安静地待在屏幕角落，叫它才出来。</li>
-            <li><strong>由全局快捷键触发。</strong>在任何应用、任何屏幕区域都能召唤。Cheese! OCR 默认 ⇧⌘E，Text Sniper 也有自己的默认值；两者都支持自定义。</li>
+            <li><strong>由全局快捷键触发。</strong>在任何应用、任何屏幕区域都能召唤。Cheese! OCR 固定为 ⇧⌘E，不能修改。想用别的按键，请查看 Text Sniper 当前的设置项。</li>
             <li><strong>都是「拖拽框选」式截屏。</strong>形状跟 Cmd+Shift+4 一样：拖一个矩形、松手。</li>
             <li><strong>都用 Apple Vision 在本地识别。</strong>图像不离开 Mac，应用沙盒里没有任何网络权限。</li>
             <li><strong>识别完自动写入剪贴板。</strong>等你手回到键盘上，文字已经准备好被粘贴。</li>
@@ -165,11 +165,11 @@
 
         <p>当然我们不是无缘无故做了一款新应用。下面这几点是我们认为今天 Cheese! OCR 真正具有优势的地方。</p>
 
-        <h3>1. 可搜索的 OCR 历史</h3>
+        <h3>1. 最近的 OCR 历史</h3>
 
-        <p>Cheese! OCR 会把每次识别结果连同时间戳和小缩略图存在本地。你可以往回翻、按文字搜索、把任意一条历史记录重新复制一遍。听起来不大，但用上之后会发现「半小时前 OCR 过的那段文字」出现的频率有多高——你正在读外刊学术 PDF，框了一段引文复制到 Notion，继续往下读，第二天开会时领导问「来源是哪一篇」，搜一下历史就能找到原文。这把 OCR 从「一次性工具」变成了你的个人文字小档案。</p>
+        <p>Cheese! OCR 会把最近的识别结果（默认 20 条）保存在你的 Mac 上。从菜单栏打开历史，点按一条就能再次拷贝。它没有搜索功能，超出条数后旧记录会被移除，所以不适合当作长期存档。粘贴之前又拷贝了别的内容时，它能帮上忙。</p>
 
-        <p>这是 Cheese! OCR 有、Text Sniper 没有的功能。如果你一天 OCR 不止几次，光是历史搜索就大概率值回那点价格差。</p>
+        <p>如果你很看重历史记录，选择之前也请看一下 Text Sniper 当前的功能列表。</p>
 
         <h3>2. 把中文与韩文当作一等公民</h3>
 
@@ -177,13 +177,13 @@
 
         <h3>3. 价格</h3>
 
-        <p>Cheese! OCR 是 5.99 美元一次性买断。Text Sniper 更贵一些（具体数字以 Mac App Store 当前显示为准，我们就不报一个会过期的价格）。两者都不离谱。但如果你是那种对「付费工具要不要买」会犹豫一下的人，5.99 美元的心理门槛低得多，再加上 Mac App Store 7 天退款的兜底——基本零成本试错。</p>
+        <p>Cheese! OCR 是 ¥38一次性买断。Text Sniper 更贵一些（具体数字以 Mac App Store 当前显示为准，我们就不报一个会过期的价格）。两者都不离谱。但如果你是那种对「付费工具要不要买」会犹豫一下的人，¥38的心理门槛低得多。</p>
 
         <p>这里要谨慎一点：便宜不等于更好。我们便宜是因为我们刻意定了一个低门槛的价格，不是因为产品「比较次」。请把这条理解成「如果你还在犹豫，价格友好」，而不是「Text Sniper 卖贵了」。</p>
 
         <h3>4. 友好的视觉与吉祥物</h3>
 
-        <p>这是审美问题。Cheese! OCR 有一个奶酪主题的吉祥物，可以切换不同造型，整体调性偏温暖——截图音效、轻动画、菜单栏图标本身做得让人愿意天天看。有人喜欢这种风格，也有人更想要一款「冷静、看不见、不打扰」的工具，那么 Text Sniper 在调性上更接近后者。挑那个让你顺眼的就好——这不会改变效率，但你每天确实要看一眼。</p>
+        <p>这是审美问题。Cheese! OCR 有一个奶酪主题的吉祥物，可以切换不同造型，整体调性偏温暖——轻动画、菜单栏图标本身做得让人愿意天天看。有人喜欢这种风格，也有人更想要一款「冷静、看不见、不打扰」的工具，那么 Text Sniper 在调性上更接近后者。挑那个让你顺眼的就好——这不会改变效率，但你每天确实要看一眼。</p>
 
         <h2>系统自带的实况文本——先试免费的</h2>
 
@@ -220,7 +220,7 @@
         <p>如果今天有人问我们怎么选，我们的建议是：</p>
 
         <ul>
-            <li><strong>每天要 OCR 很多次、跨各种应用、需要快捷键：</strong>Cheese! OCR 或 Text Sniper。两个都试。Cheese! OCR 有 Mac App Store 的 7 天退款窗口，Text Sniper 自己也有试用机制。用几天选顺手的那个。</li>
+            <li><strong>每天要 OCR 很多次、跨各种应用、需要快捷键：</strong>Cheese! OCR 或 Text Sniper。比较快捷键、历史记录和价格，选适合自己的那个。</li>
             <li><strong>偶尔用，而且基本都在 Apple 自家应用里：</strong>macOS 实况文本，已经免费内置在系统里了，不要再付费买已经有的东西。</li>
             <li><strong>需要批量给扫描版 PDF 加文字层：</strong>ocrmypdf。免费、可批处理、专为这件事而生。</li>
             <li><strong>主要在 PDF 里做编辑、注释，外加 OCR：</strong>PDFPen Pro 或 Adobe Acrobat。另一个品类，另一个价位。</li>
@@ -231,7 +231,7 @@
 
         <h2>诚实的结论</h2>
 
-        <p>Cheese! OCR 和 Text Sniper 都是认真维护、值得信赖的 Mac OCR 工具。没有谁在「全局意义上」更强。两者下了不同的赌注——Text Sniper 押在成熟度和已建立的用户群，Cheese! OCR 押在历史搜索、中韩文优化和更友好的价格——哪边跟你的工作流更契合，答案就在那里。</p>
+        <p>Cheese! OCR 和 Text Sniper 都是认真维护、值得信赖的 Mac OCR 工具。没有谁在「全局意义上」更强。两者下了不同的赌注——Text Sniper 押在成熟度和已建立的用户群，Cheese! OCR 押在简单的历史记录、中韩文优化和更友好的价格——哪边跟你的工作流更契合，答案就在那里。</p>
 
         <p>如果你读到这里希望我们直接判个胜负，最接近的回答是：先把免费的（实况文本）用上一段时间，发现不够再来试 Cheese! OCR。我们做了这款应用，自己觉得它好。但如果 Text Sniper 已经把你拿下了——那就留在那里。最糟的情况是每半年换一次工具，工作反而停滞了。</p>
 
@@ -242,7 +242,7 @@
         <h2>常见问题</h2>
         <details class="faq-item">
             <summary>我已经在用 Text Sniper 了，需要换成 Cheese! OCR 吗？</summary>
-            <div class="answer">多数情况下不需要。两者覆盖的核心工作流几乎一样。如果 Text Sniper 已经在你的肌肉记忆里，且你用得顺手，省下的几美元和小幅功能差异未必值得重新建立习惯。如果好奇，Mac App Store 有 7 天退款窗口，下载试一下也不损失什么。</div>
+            <div class="answer">多数情况下不需要。两者覆盖的核心工作流几乎一样。如果 Text Sniper 已经在你的肌肉记忆里，且你用得顺手，省下的几美元和小幅功能差异未必值得重新建立习惯。</div>
         </details>
         <details class="faq-item">
             <summary>这些工具是不是都在用同一个 OCR 引擎？</summary>
@@ -265,8 +265,9 @@
     <section class="article-cta">
         <div class="cta-card">
             <h2>试试 Cheese! OCR</h2>
-            <p>Mac App Store 一次性 5.99 美元，100% 本地识别，自带可搜索历史，韩文与中文都默认开启。7 天内不合用，App Store 里直接退款。</p>
+            <p>Mac App Store 一次性 ¥38，100% 本地识别，保留最近的历史记录，支持中文和韩文。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">在 Mac App Store 试用 Cheese! OCR</a>
+            <p class="cta-more"><a href="../../">了解这款 Mac OCR 工具</a></p>
         </div>
     </section>
 

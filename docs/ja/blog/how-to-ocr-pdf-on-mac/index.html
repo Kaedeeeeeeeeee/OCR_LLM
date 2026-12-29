@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/ja/blog/how-to-ocr-pdf-on-mac/",
       "inLanguage": "ja",
@@ -77,7 +77,7 @@
         { "@type": "Question", "name": "この PDF はなぜテキストを選択できないのですか？", "acceptedAnswer": { "@type": "Answer", "text": "ほぼ確実にスキャン PDF です。各ページが画像として保存されていて、ファイル内にテキストデータが存在しません。最も速い確認方法は Cmd+F で、画面上にはっきり見える単語を検索してみることです。ヒットしなければテキスト層がないので、選択・コピー・検索を行うには先に OCR をかける必要があります。" } },
         { "@type": "Question", "name": "Cheese! OCR は PDF ファイルそのものを書き換えますか？", "acceptedAnswer": { "@type": "Answer", "text": "いいえ。Cheese! OCR は画面レベルで動作します。ホットキーを押し、画面上の領域をドラッグで囲むと、認識結果がクリップボードに入る仕組みです。ディスク上の PDF ファイルが開かれたり書き換えられたりアップロードされたりすることはありません。さらに App Store のサンドボックス上でネットワーク権限が一切付与されていないので、技術的にもアップロードは不可能です。" } },
         { "@type": "Question", "name": "ocrmypdf は多言語混在の PDF にも対応できますか？", "acceptedAnswer": { "@type": "Answer", "text": "対応できます。Tesseract の言語コードをプラスでつないで -l に渡してください。例えば -l eng+chi_sim+jpn+kor のように指定します。各言語パックがインストールされている必要があり、Homebrew であれば brew install tesseract-lang で主要な言語が揃います。多く詰め込みすぎると速度も精度も落ちるので、実際にその PDF で出てくる言語だけを指定するのが無難です。" } },
-        { "@type": "Question", "name": "プレビューの Live Text は PDF 全体の OCR にも使えますか？", "acceptedAnswer": { "@type": "Answer", "text": "PDF 全体には向きません。Live Text は今表示しているページ上の文字を認識する機能で、その認識結果を PDF ファイルに書き戻したりはしません。ファイルを閉じたり同僚に送ったりすると、Cmd+F は相変わらず効きません。ファイル全体を恒久的に検索可能にしたい場合は、ocrmypdf や PDFPen Pro のようにテキスト層を埋め込むツールを使ってください。" } },
+        { "@type": "Question", "name": "プレビューの Live Text は PDF 全体の OCR にも使えますか？", "acceptedAnswer": { "@type": "Answer", "text": "Live Text は、表示しているページから少しだけコピーするのに向いた機能です。ファイル自体は変わりません。PDF 全体を検索できるようにするには、プレビューで「ファイル」＞「書き出す」を選び、「テキストを埋め込む」を選択して保存します。ファイルが多い場合は、ocrmypdf が便利です。" } },
         { "@type": "Question", "name": "クラウド OCR サービスのほうが速いことはありますか？", "acceptedAnswer": { "@type": "Answer", "text": "あります。とくに巨大な PDF を古めの Mac で処理する場合、クラウド GPU のほうがローカル処理より速いことは珍しくありません。代償は、PDF の全ページが手元の Mac から外に出ることです。契約書、医療記録、社内資料など機密性のあるものについては、ocrmypdf や Cheese! OCR のようにファイルを Mac から出さない方法のほうが安心です。" } }
       ]
     }
@@ -147,7 +147,7 @@
 
         <p>macOS 13 Ventura 以降、Apple の Live Text(テキスト認識)は PDF ページにも使えるようになりました。プレビューでスキャン PDF を開き、テキストの上にカーソルを置くと I ビームに変わり、ドラッグで選択・コピーできます。これは本当に便利な機能で、「スキャンから 1 文だけ拾いたい」場面ではよく機能します。</p>
 
-        <p>ただし、正直に書いておきたい制約が 2 つあります。1 つ目、Live Text は今見えているページに対して動作するので、200 ページのスキャン報告書を一括処理したり、文書全体を検索可能にしたりはできません。2 つ目、Live Text は認識結果を PDF ファイルに書き戻しません。文書を閉じる、同僚に送る、別の Mac で開く、いずれの場合も Cmd+F は依然として効きません。Live Text はビューワー側の機能であって、ファイルを書き換える機能ではありません。</p>
+        <p>注意点が 1 つあります。Live Text で文字を選択しても、PDF ファイル自体は変わりません。同僚に送った PDF が検索できるようになるわけではありません。ファイル全体を検索できるようにするには、<a href="https://support.apple.com/ja-jp/guide/preview/prvw1ddb1cdf/mac" rel="noopener">プレビューの「テキストを埋め込む」</a>を使います。「ファイル」＞「書き出す」を選び、「テキストを埋め込む」を選択して保存してください。すでに文字が認識されている書類では、この項目は表示されません。</p>
 
         <h2>方法 2: スニペット抽出には Cheese! OCR</h2>
 
@@ -242,7 +242,7 @@
                 <tr>
                     <td>Cheese! OCR</td>
                     <td>スキャン PDF からスニペット・引用・表を抜く</td>
-                    <td>$5.99 買い切り</td>
+                    <td>1,000 円 買い切り</td>
                     <td>オンデバイス、ネットワーク権限ゼロ</td>
                     <td>1 件あたり数秒</td>
                 </tr>
@@ -303,7 +303,7 @@
         <details class="faq-item">
             <summary>プレビューの Live Text は PDF 全体の OCR にも使えますか？</summary>
             <div class="answer">
-                <p>PDF 全体には向きません。Live Text は今表示しているページ上の文字を認識する機能で、その認識結果を PDF ファイルに書き戻したりはしません。ファイルを閉じたり同僚に送ったりすると、Cmd+F は相変わらず効きません。文書全体を恒久的に検索可能にしたい場合は、ocrmypdf や PDFPen Pro のようにテキスト層をファイルに埋め込むツールを使ってください。</p>
+                <p>Live Text は、表示しているページから少しだけコピーするのに向いた機能です。ファイル自体は変わりません。PDF 全体を検索できるようにするには、プレビューで「ファイル」＞「書き出す」を選び、「テキストを埋め込む」を選択して保存します。ファイルが多い場合は、ocrmypdf が便利です。</p>
             </div>
         </details>
         <details class="faq-item">
@@ -317,8 +317,9 @@
     <section class="article-cta">
         <div class="cta-card">
             <h2>Cheese! OCR を試す</h2>
-            <p>日々の PDF まわりの困り事が「この段落をすぐクリップボードに入れたい」なら、まさにそのために作ったアプリです。$5.99 買い切り、完全オンデバイス、サブスクなし、アップロードなし。</p>
+            <p>日々の PDF まわりの困り事が「この段落をすぐクリップボードに入れたい」なら、まさにそのために作ったアプリです。1,000 円 買い切り、完全オンデバイス、サブスクなし、アップロードなし。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Mac App Store で試す</a>
+            <p class="cta-more"><a href="../../">Mac OCR アプリ「Cheese! OCR」の機能を見る</a></p>
         </div>
     </section>
 

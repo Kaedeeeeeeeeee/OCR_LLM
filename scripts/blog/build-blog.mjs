@@ -26,7 +26,6 @@ const LEGACY_CARDS_PATH = path.join(SCRIPT_DIR, "legacy-cards.json");
 import {
   PROJECT_ROOT,
   SITE_URL,
-  APP_STORE_URL,
   CONTACT_EMAIL,
   LOCALE_OG,
   LOCALE_HREFLANG,
@@ -38,6 +37,8 @@ import {
   LOCALE_FAQ_HEADING,
   LOCALE_RELATED_HEADING,
   LOCALE_CTA,
+  LOCALE_UPDATED_LABEL,
+  appStoreUrl,
   LOCALE_FOOTER,
 } from "./lib.mjs";
 import {
@@ -242,7 +243,7 @@ function renderHead({ fm, locale, slug, url, slugIndex }) {
       url: SITE_URL + "/",
     },
     datePublished: fm.date,
-    dateModified: fm.date,
+    dateModified: fm.updated || fm.date,
     image: SITE_URL + "/og-image.png",
     url,
     inLanguage: LOCALE_HREFLANG[locale],
@@ -299,7 +300,7 @@ function renderHead({ fm, locale, slug, url, slugIndex }) {
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 
-    <title>${escapeHtml(fm.title)} — Cheese! OCR Blog</title>
+    <title>${escapeHtml(fm.meta_title || `${fm.title} — Cheese! OCR Blog`)}</title>
     <meta name="description" content="${escapeHtml(fm.description)}">
 
     <link rel="canonical" href="${escapeHtml(url)}">
@@ -321,7 +322,7 @@ ${hreflangLinks}
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="${ogLocale}">
-    <meta property="article:published_time" content="${fm.date}">
+    <meta property="article:published_time" content="${fm.date}">${fm.updated ? `\n    <meta property="article:modified_time" content="${fm.updated}">` : ""}
     <meta property="article:author" content="Cheese! OCR Team">
 
     <meta name="twitter:card" content="summary_large_image">
@@ -385,14 +386,26 @@ ${items}
 `;
 }
 
-function renderCta(locale) {
+/** Short download line right under the TL;DR. Only rendered when `top_cta` is set. */
+function renderTopCta(fm, locale) {
+  if (!fm.top_cta) return "";
+  return `
+    <p class="article-quick-cta">
+        ${escapeHtml(fm.top_cta)}
+        <a href="${escapeHtml(appStoreUrl(locale, fm.campaign))}">${escapeHtml(LOCALE_CTA[locale].button)}</a>
+    </p>
+`;
+}
+
+function renderCta(locale, campaign) {
   const cta = LOCALE_CTA[locale];
   return `
     <section class="article-cta">
         <div class="cta-card">
             <h2>${escapeHtml(cta.heading)}</h2>
             <p>${escapeHtml(cta.body)}</p>
-            <a href="${APP_STORE_URL}" class="cta-button">${escapeHtml(cta.button)}</a>
+            <a href="${escapeHtml(appStoreUrl(locale, campaign))}" class="cta-button">${escapeHtml(cta.button)}</a>
+            <p class="cta-more"><a href="${homeHref(locale)}">${escapeHtml(cta.home)}</a></p>
         </div>
     </section>
 `;
@@ -442,6 +455,7 @@ async function renderPost(filePath, slugIndex) {
   // Normalize: gray-matter auto-parses YAML dates into Date objects, but we
   // need a plain "YYYY-MM-DD" string everywhere downstream.
   fm.date = isoDate(fm.date);
+  if (fm.updated) fm.updated = isoDate(fm.updated);
   const slug = fm.slug;
   const locale = fm.locale;
   const url = postUrl(locale, slug);
@@ -451,7 +465,8 @@ async function renderPost(filePath, slugIndex) {
   const tldr = renderTldr(fm.tldr, locale);
   const bodyHtml = await renderBody(content);
   const faq = renderFaq(fm.faqs, locale);
-  const cta = renderCta(locale);
+  const topCta = renderTopCta(fm, locale);
+  const cta = renderCta(locale, fm.campaign);
   const related = renderRelated(fm.internal_links, locale, slugIndex);
   const footer = renderFooter(locale);
 
@@ -459,6 +474,9 @@ async function renderPost(filePath, slugIndex) {
   const readMin = fm.read_min ? LOCALE_READ_MIN_LABEL[locale](fm.read_min) : "";
   const meta =
     `        <time datetime="${fm.date}">${escapeHtml(dateLabel)}</time>` +
+    (fm.updated
+      ? `\n            · ${escapeHtml(LOCALE_UPDATED_LABEL[locale])} <time datetime="${fm.updated}">${escapeHtml(LOCALE_DATE_FORMAT[locale](fm.updated))}</time>`
+      : "") +
     (readMin ? `\n            · ${escapeHtml(readMin)}` : "");
 
   const html = `<!DOCTYPE html>
@@ -479,7 +497,7 @@ ${langSwitcher}
 ${meta}
         </p>
     </header>
-${tldr}
+${tldr}${topCta}
     <article class="article-body">
 ${bodyHtml}
     </article>

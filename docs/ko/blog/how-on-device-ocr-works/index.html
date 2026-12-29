@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/ko/blog/how-on-device-ocr-works/",
       "inLanguage": "ko",
@@ -236,7 +236,7 @@ func recognizeText(in cgImage: CGImage) {
 
         <h2>Cheese! OCR 같은 도구에 이것이 어떤 의미인가</h2>
         <p>이런 기반 이야기가 Mac OCR 유틸리티에 의미를 가지는 이유는, 프레임워크 선택이 그 앱이 약속할 수 있는 것과 약속할 수 없는 것을 결정하기 때문입니다. 클라우드 기반 OCR 앱이 "초고속 OCR"을 내세우더라도, 네트워크 지연이라는 바닥과 사라지지 않는 개인정보 각주가 따라옵니다. Apple Vision 위에 만든 완전 로컬 OCR 앱은 프레임워크의 바닥(매우 빠름)과 그 천장(Apple이 출시한 언어와 정확도)을 그대로 물려받습니다.</p>
-        <p>Cheese! OCR은 Apple Vision 위에 직접 구축되어 있습니다. 단축키를 누르고 화면의 영역을 드래그로 선택하면, 그 결과 CGImage가 한·중·일·영 네 가지 언어를 기본 활성화한 채 <code>VNRecognizeTextRequest</code>로 전달됩니다. 잠시 후 인식 결과가 클립보드에 들어가고, 로컬 SQLite 기록 데이터베이스에 저장됩니다. 서버는 없습니다. 네트워크 권한도 없습니다. 텔레메트리도 없습니다. 이 앱은 Live Text와 동일한 모델을, 다른 — 솔직히 더 손에 익는 — UI로 돌리고 있을 뿐입니다.</p>
+        <p>Cheese! OCR은 Apple Vision 위에 직접 구축되어 있습니다. 단축키를 누르고 화면의 영역을 드래그로 선택하면, 캡처한 이미지가 한국어, 영어, 일본어, 중국어(간체·번체)를 활성화한 채 <code>VNRecognizeTextRequest</code>로 전달됩니다. 잠시 후 인식 결과가 클립보드에 들어가고, 로컬 기록 파일에 저장됩니다. 서버는 없습니다. 네트워크 권한도 없습니다. 텔레메트리도 없습니다. 이 앱은 Live Text와 동일한 모델을, 다른 — 솔직히 더 손에 익는 — UI로 돌리고 있을 뿐입니다.</p>
         <p>이 선택은 사용자가 체감할 수 있는 결과를 만듭니다. 비행기 안에서도 작동합니다. 인터넷의 절반을 차단하는 사내 VPN 안에서도 작동합니다. Google 서비스가 닿지 않는 지역에서도 작동합니다. 집 Wi-Fi가 흔들려도 느려지지 않습니다. 기밀 계약서나 개인 메시지의 스크린샷을 OCR할 때, "이 이미지를 지금 어느 제3자가 봤을까"를 더 이상 신경 쓰지 않아도 됩니다.</p>
 
         <p>자기 Mac에서 쓸 OCR을 고를 때 가장 먼저 정리해야 할 것은 프레임워크 레이어 이야기입니다. 클라우드와 로컬 둘 다 정당한 사용처가 있습니다. 개인 Mac에서 일상 스크린샷 OCR을 한다는 전제라면, 온디바이스 Apple Vision을 이기기는 어렵습니다 — 그리고 자주 받는 질문은 아래 FAQ에 정리해 두었습니다.</p>
@@ -269,8 +269,9 @@ func recognizeText(in cgImage: CGImage) {
     <section class="article-cta">
         <div class="cta-card">
             <h2>Cheese! OCR 사용해 보기</h2>
-            <p>Apple Vision을 전역 단축키 뒤에 둔 Mac 메뉴 바 앱입니다. 100% 온디바이스, 네트워크 권한 제로, Mac App Store 5.99달러 단발 결제.</p>
+            <p>Apple Vision을 전역 단축키 뒤에 둔 Mac 메뉴 바 앱입니다. 100% 온디바이스, 네트워크 권한 제로, Mac App Store ₩9,900 단발 결제.</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Mac App Store에서 받기</a>
+            <p class="cta-more"><a href="../../">Mac OCR 앱 Cheese! OCR 살펴보기</a></p>
         </div>
     </section>
 

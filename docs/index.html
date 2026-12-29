@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#7EC8E3" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
 
-    <title>Cheese! OCR — Screenshot OCR for Mac · English/中文/日本語/한국어</title>
-    <meta name="description" content="Press a hotkey, select any area on your Mac screen, and instantly copy recognized text. 100% on-device via Apple Vision. Supports English, Chinese, Japanese, Korean.">
+    <title>Mac OCR App: Copy Text from Any Screen Area | Cheese! OCR</title>
+    <meta name="description" content="Cheese! OCR is a Mac OCR app. Press ⇧⌘E, drag over any part of your screen, and paste the text. Works offline on your Mac. $5.99 once, macOS 14 or later.">
 
     <link rel="canonical" href="https://cheeseocr.zhangshifeng.dev/">
     <link rel="alternate" hreflang="en" href="https://cheeseocr.zhangshifeng.dev/">
@@ -24,7 +24,7 @@
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Cheese! OCR">
-    <meta property="og:title" content="Cheese! OCR — Screenshot OCR for Mac">
+    <meta property="og:title" content="Cheese! OCR: Mac OCR App for Any Screen Area">
     <meta property="og:description" content="Press a hotkey, select any area on your Mac screen, and instantly copy recognized text. 100% on-device via Apple Vision.">
     <meta property="og:url" content="https://cheeseocr.zhangshifeng.dev/">
     <meta property="og:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
@@ -36,7 +36,7 @@
     <meta property="og:locale:alternate" content="ko_KR">
 
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cheese! OCR — Screenshot OCR for Mac">
+    <meta name="twitter:title" content="Cheese! OCR: Mac OCR App for Any Screen Area">
     <meta name="twitter:description" content="Press a hotkey, select any area, and copy text from anything on your Mac screen. 100% on-device.">
     <meta name="twitter:image" content="https://cheeseocr.zhangshifeng.dev/og-image.png">
 
@@ -169,6 +169,18 @@
             margin-right: auto;
             letter-spacing: -0.005em;
         }
+
+        .hero-lead {
+            max-width: 600px;
+            margin: 1.25rem auto 0;
+            color: var(--hero-text);
+            font-size: 1.05rem;
+        }
+
+        .uc-card h3 a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+
+        .final-cta { text-align: center; padding-top: 0; }
+        .final-cta .section-subtitle { margin-bottom: 0; }
 
         .cta {
             display: inline-flex;
@@ -633,9 +645,10 @@
       "name": "Cheese! OCR",
       "description": "Press a hotkey, select any area on your Mac screen, and instantly copy recognized text. 100% on-device OCR powered by Apple Vision.",
       "url": "https://cheeseocr.zhangshifeng.dev/",
+      "dateModified": "2026-12-29",
       "applicationCategory": "UtilitiesApplication",
       "applicationSubCategory": "Productivity",
-      "operatingSystem": "macOS 13 and later",
+      "operatingSystem": "macOS 14 and later",
       "inLanguage": ["en", "zh-Hans", "ja", "ko"],
       "offers": {
         "@type": "Offer",
@@ -658,11 +671,11 @@
         "https://cheeseocr.zhangshifeng.dev/screenshots/en/slide5.png"
       ],
       "featureList": [
-        "Instant screen capture with a customizable global hotkey",
+        "Screen capture with a global hotkey (Shift+Command+E)",
         "100% on-device OCR powered by Apple Vision",
-        "Recognizes English, Simplified Chinese, Japanese, and Korean",
+        "Recognizes English, Simplified and Traditional Chinese, Japanese, and Korean",
         "Auto-copy recognized text to the clipboard",
-        "Searchable OCR history",
+        "Local history of recent results",
         "Lightweight menu bar application"
       ],
       "publisher": {
@@ -699,7 +712,7 @@
           "name": "What languages does Cheese! OCR recognize?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "English, Simplified Chinese, Japanese, and Korean out of the box. Mixed scripts within the same capture (e.g. English mixed with Chinese) are handled correctly."
+            "text": "English, Simplified and Traditional Chinese, Japanese, and Korean. The app detects the language automatically. Captures that mix scripts, such as English and Chinese, can be read together."
           }
         },
         {
@@ -707,7 +720,7 @@
           "name": "How is Cheese! OCR different from macOS Live Text?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Live Text only works inside a handful of Apple apps (Preview, Photos, Safari). Cheese! OCR works anywhere on your screen — video players, conference apps, protected PDFs, remote desktops — through a global keyboard shortcut."
+            "text": "Live Text is free and works in apps that support it, such as Preview, Photos, and Safari. Cheese! OCR works anywhere on your screen — video players, conference apps, protected PDFs, remote desktops — through a global keyboard shortcut."
           }
         },
         {
@@ -715,7 +728,7 @@
           "name": "What version of macOS do I need?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cheese! OCR runs on macOS 13 Ventura and later, on both Apple Silicon and Intel Macs."
+            "text": "Cheese! OCR runs on macOS 14 Sonoma and later, on both Apple Silicon and Intel Macs."
           }
         },
         {
@@ -723,7 +736,7 @@
           "name": "Can I change the keyboard shortcut?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Open the app's settings and record any combination you like. The default shortcut is ⇧⌘E."
+            "text": "No. The shortcut is fixed at ⇧⌘E."
           }
         },
         {
@@ -731,7 +744,7 @@
           "name": "Are my screenshots uploaded anywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Never. Screenshots are processed in memory via Apple Vision and are never saved to disk or sent over the network. The app has zero network permissions."
+            "text": "No. Recognition runs on your Mac, and the app has no network permission. The captured area is written to a temporary file, which the app deletes after reading it."
           }
         }
       ]
@@ -757,9 +770,10 @@
         </picture>
         <h1 class="hero-title">
             Cheese! OCR
-            <span class="hero-subtitle">Fast, Private Screenshot OCR for Mac</span>
+            <span class="hero-subtitle">Mac OCR app for text you can't select</span>
         </h1>
-        <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta" aria-label="Download Cheese! OCR on the Mac App Store">
+        <p class="hero-lead">Cheese! OCR is a Mac OCR app that copies text from images, paused videos, scanned PDFs, and anything else on your screen. Press ⇧⌘E, drag over the text, and paste. It needs macOS 14 or later and costs $5.99 in the US, one-time.</p>
+        <a href="https://apps.apple.com/app/cheese-ocr/id6760889131?pt=128653551&amp;ct=website&amp;mt=8" class="cta" aria-label="Download Cheese! OCR on the Mac App Store">
             <svg class="cta-icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
             Download on the Mac App Store
         </a>
@@ -810,7 +824,7 @@
             <div class="feature-card">
                 <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
                 <h3>History Management</h3>
-                <p>Browse and search your past OCR results. Never lose captured text again.</p>
+                <p>Your recent results, 20 by default, are kept on your Mac. Click one to copy it again.</p>
             </div>
         </div>
     </section>
@@ -859,7 +873,7 @@
                 <figure>
                     <picture>
                         <source srcset="screenshots/en/slide5.webp" type="image/webp">
-                        <img src="screenshots/en/slide5.png" alt="Cheese! OCR menu bar app with searchable OCR history"
+                        <img src="screenshots/en/slide5.png" alt="Cheese! OCR menu bar app with recent OCR history"
                              loading="lazy" decoding="async" width="2560" height="1600">
                     </picture>
                     <figcaption>Lives in Your Menu Bar</figcaption>
@@ -909,7 +923,7 @@
             <div class="step">
                 <div class="step-number">1</div>
                 <h3>Press Hotkey</h3>
-                <p>Trigger a screen capture with your custom keyboard shortcut.</p>
+                <p>Press ⇧⌘E to start a screen capture.</p>
             </div>
             <div class="step">
                 <div class="step-number">2</div>
@@ -920,6 +934,25 @@
                 <div class="step-number">3</div>
                 <h3>Text Copied</h3>
                 <p>Recognized text is instantly copied to your clipboard.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="guides">
+        <h2 class="section-title">Mac OCR Guides</h2>
+        <p class="section-subtitle">Start with the free tools already on your Mac.</p>
+        <div class="uc-grid">
+            <div class="uc-card">
+                <h3><a href="blog/ocr-handwriting-on-mac-honest-guide/">Handwriting OCR on Mac</a></h3>
+                <p>What a Mac can read in handwritten notes, and what it can't.</p>
+            </div>
+            <div class="uc-card">
+                <h3><a href="blog/how-to-ocr-receipt-on-mac/">OCR a Receipt on Mac</a></h3>
+                <p>Copy the date and total from a receipt photo or scanned PDF.</p>
+            </div>
+            <div class="uc-card">
+                <h3><a href="blog/how-to-ocr-pdf-on-mac/">OCR a PDF on Mac</a></h3>
+                <p>Make a scanned PDF selectable and searchable.</p>
             </div>
         </div>
     </section>
@@ -939,25 +972,34 @@
             </details>
             <details class="faq-item">
                 <summary>What languages does Cheese! OCR recognize?</summary>
-                <div class="answer">English, Simplified Chinese, Japanese, and Korean out of the box. Mixed scripts within the same capture (e.g. English mixed with Chinese) are handled correctly.</div>
+                <div class="answer">English, Simplified and Traditional Chinese, Japanese, and Korean. The app detects the language automatically. Captures that mix scripts, such as English and Chinese, can be read together.</div>
             </details>
             <details class="faq-item">
                 <summary>How is it different from macOS Live Text?</summary>
-                <div class="answer">Live Text only works inside a handful of Apple apps (Preview, Photos, Safari). Cheese! OCR works <em>anywhere</em> on your screen — video players, conference apps, protected PDFs, remote desktops — through a single global keyboard shortcut.</div>
+                <div class="answer">Live Text is free and works in apps that support it, such as Preview, Photos, and Safari. Cheese! OCR works <em>anywhere</em> on your screen — video players, conference apps, protected PDFs, remote desktops — through a single global keyboard shortcut.</div>
             </details>
             <details class="faq-item">
                 <summary>What version of macOS do I need?</summary>
-                <div class="answer">Cheese! OCR runs on macOS 13 Ventura and later, on both Apple Silicon and Intel Macs.</div>
+                <div class="answer">Cheese! OCR runs on macOS 14 Sonoma and later, on both Apple Silicon and Intel Macs.</div>
             </details>
             <details class="faq-item">
                 <summary>Can I change the keyboard shortcut?</summary>
-                <div class="answer">Yes. Open the app's settings and record any combination you like. The default shortcut is ⇧⌘E.</div>
+                <div class="answer">No. The shortcut is fixed at ⇧⌘E.</div>
             </details>
             <details class="faq-item">
                 <summary>Are my screenshots uploaded anywhere?</summary>
-                <div class="answer">Never. Screenshots are processed in memory via Apple Vision and are never saved to disk or sent over the network. The app has zero network permissions.</div>
+                <div class="answer">No. Recognition runs on your Mac, and the app has no network permission. The captured area is written to a temporary file, which the app deletes after reading it.</div>
             </details>
         </div>
+    </section>
+
+    <section class="final-cta">
+        <h2 class="section-title">Copy the text you can't select</h2>
+        <p class="section-subtitle">$5.99 in the US, one-time. macOS 14 or later.</p>
+        <a href="https://apps.apple.com/app/cheese-ocr/id6760889131?pt=128653551&amp;ct=website&amp;mt=8" class="cta" aria-label="Download Cheese! OCR on the Mac App Store">
+            <svg class="cta-icon" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+            Download on the Mac App Store
+        </a>
     </section>
 
     <script>

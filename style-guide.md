@@ -17,7 +17,7 @@ This file is loaded into the LLM system prompt during `expand`. It defines the b
 4. **Use second person.** "You press the hotkey," not "users press the hotkey" or "one presses the hotkey."
 5. **No hype words.** See `forbiddenPhrases` in `seo-blog.config.json`. Also avoid: "powerful," "amazing," "revolutionary," "ultimate," "game-changing," "seamless," "robust," "leverage," "delve into," "dive deep into," "in today's digital age," "harness the power of," "unlock."
 6. **TL;DR is informative, not marketing.** It should genuinely save the reader 5 minutes if they only read it. No CTA in the TL;DR.
-7. **CTA appears once, at the end.** Linked to the Mac App Store. Below the FAQ. Never embedded mid-article.
+7. **CTA appears once, at the end.** Linked to the Mac App Store. Below the FAQ. Never embedded mid-article. Exception: `top_cta` in frontmatter adds one short line right below the TL;DR for posts with proven search traffic.
 8. **Acknowledge alternatives by name.** macOS Live Text, Text Sniper, Cmd+Shift+5 floating actions, ABBYY FineReader, Adobe Acrobat OCR. If they win at something, say so.
 9. **Be honest when the built-in tool is enough.** "If you only OCR occasionally and only inside Apple apps, Live Text is free, fast, and right there. Stop reading and use the tool you already have."
 

@@ -1,79 +1,97 @@
 ---
 title: "Mac에서 손글씨 OCR: 솔직한 가이드 — 되는 것과 안 되는 것"
-description: "Apple Vision이 손글씨 메모에서 인식하는 것과 못하는 것, 한글 손글씨의 한계, 라이브 텍스트가 안 될 때 쓸만한 도구들."
+description: "Mac에서 손글씨를 텍스트로 바꾸려면 무료인 미리보기부터 써 보세요. 실제로 시험한 결과와 한글 손글씨에서 주의할 점, 인식되지 않을 때 쓸 도구를 정리했습니다."
 slug: ocr-handwriting-on-mac-honest-guide
 locale: ko
 date: 2026-04-29
+updated: 2026-12-29
+campaign: guide_handwriting
 category: Guide
-read_min: 9
-tags: ["Mac OCR", "손글씨", "Apple Vision", "라이브 텍스트", "메모 앱", "GoodNotes", "Transkribus"]
+read_min: 5
+tags: ["Mac OCR", "손글씨", "Apple Vision", "라이브 텍스트", "메모 앱", "Goodnotes", "Transkribus"]
 template: guide
 key_facts:
-  - "Apple Vision is trained primarily on printed text; handwriting recognition is more limited and language-dependent"
-  - "Live Text supports some English print-style handwriting in macOS 14 Sonoma and later; very limited for non-Latin scripts"
-  - "Recognition rate depends on legibility, ink-to-background contrast, language, print vs cursive, and lighting in the photo"
-  - "Chinese cursive (草书 / 行书) recognition rate with Apple Vision is near zero"
-  - "Japanese tegaki (手書き) printed-style is partial; freehand and cursive are not reliable"
-  - "Korean handwriting (손글씨) similarly limited — printed forms recognize, freehand does not"
-  - "For dense handwritten notes, Apple Notes' built-in 'Search Handwriting' uses a different model tuned specifically for handwriting and works better than Live Text"
-  - "Apple Notes' 'Scan Documents' feature produces searchable PDFs with handwriting search via the same handwriting model"
-  - "GoodNotes and Notability use their own handwriting recognition models, often more accurate for cursive English"
-  - "Transkribus is the dedicated tool for archive-quality handwriting OCR (research-grade, free tier limited)"
-  - "Cheese! OCR uses Apple Vision so inherits its strengths and limits — printed handwriting may work, cursive will not"
-  - "Improving photo quality (lighting, focus, contrast) helps far more than switching tools for handwriting OCR"
-internal_links: ["ocr-asian-languages-on-mac", "how-on-device-ocr-works", "extract-text-from-screenshot-on-mac"]
+  - "Preview and Photos on Mac can copy text from a photo with Live Text (Apple Support)"
+  - "Search in Notes on Mac covers handwritten text in notes and text inside scanned documents (Apple Support)"
+  - "Test on macOS 27.2, December 29, 2026: Apple Vision with the request settings Cheese! OCR uses, one run per image"
+  - "Goodnotes and Notability list Chinese and Korean among their handwriting recognition languages"
+  - "Transkribus gives every user 50 free credits a month; one handwritten page costs one credit"
+  - "Cheese! OCR uses Apple Vision on-device; fixed hotkey Shift+Command+E"
+internal_links: ["how-to-ocr-receipt-on-mac", "ocr-asian-languages-on-mac", "extract-text-from-screenshot-on-mac"]
 tldr: |
-  Mac에서 손글씨를 텍스트로 추출하는 작업은 생각보다 까다롭습니다. Apple Vision 프레임워크는 인쇄체 텍스트에 최적화되어 있어 손글씨 인식은 언어와 필체에 따라 결과가 크게 달라집니다. macOS 14 Sonoma 이후 라이브 텍스트는 일부 영문 인쇄체 손글씨를 지원하지만, 한글 손글씨는 인쇄체에 가까운 경우에만 부분적으로 인식되며 자유로운 필기체나 흘림체는 거의 인식하지 못합니다. 중국어 초서나 일본어 자유 필기체도 마찬가지입니다. 반면 Apple 메모 앱의 '손글씨 검색' 기능은 별도의 모델을 사용하여 밀집된 손글씨 노트에서 더 나은 결과를 보여줍니다. 사진 품질(조명, 초점, 대비)을 개선하는 것이 도구를 바꾸는 것보다 더 큰 효과를 냅니다.
+  Mac에서 손글씨를 텍스트로 바꿀 수 있고, 무료로 시험해 볼 수 있습니다. 미리보기로 사진을 열고 글자를 드래그해 복사하십시오. 가로로 또렷하게 쓴 글씨는 상당 부분 읽히기도 합니다. 흘려 쓴 글씨, 세로쓰기, 흐린 연필 글씨는 어렵습니다. 이름과 숫자는 틀리기 쉬우니 반드시 원본과 비교하십시오.
 faqs:
   - q: "라이브 텍스트로 한글 손글씨를 인식할 수 있습니까?"
-    a: "제한적으로 가능합니다. 인쇄체에 가깝고 또박또박 쓴 한글 손글씨는 macOS 14 Sonoma 이후 라이브 텍스트가 부분적으로 인식할 수 있습니다. 그러나 필기체나 흘림체, 그리고 개인적인 필체가 강한 경우에는 인식률이 급격히 떨어집니다. Apple Vision이 손글씨보다 인쇄체에 최적화되어 있기 때문입니다."
-  - q: "Apple 메모 앱의 손글씨 검색은 라이브 텍스트와 어떻게 다릅니까?"
-    a: "Apple 메모 앱은 라이브 텍스트와 다른 별도의 손글씨 인식 모델을 사용합니다. 이 모델은 필기 노트에서 텍스트를 검색할 수 있도록 특별히 훈련되었으며, 밀집된 손글씨에서 더 나은 성능을 보입니다. 라이브 텍스트가 사진 속 텍스트를 실시간으로 추출하는 데 특화된 반면, 메모 앱의 손글씨 검색은 저장된 필기 내용을 색인화하여 검색하는 방식입니다."
-  - q: "GoodNotes나 Notability 같은 앱이 Apple 기본 도구보다 손글씨 OCR에 더 낫습니까?"
-    a: "일반적으로 그렇습니다. GoodNotes와 Notability는 자체 손글씨 인식 엔진을 탑재하고 있으며, 특히 영문 필기체에서 더 높은 정확도를 보입니다. 이 앱들은 필기 노트를 주 대상으로 설계되어 다양한 필체와 언어에 맞춰 최적화되어 있습니다. 다만 유료 앱이며, Apple 생태계와의 통합은 라이브 텍스트만큼 자연스럽지 않을 수 있습니다."
+    a: "또렷하게 쓴 글씨라면 시도해 볼 만하지만 결과를 보장할 수는 없습니다. 저희도 한글 손글씨는 아직 시험하지 못했습니다. 미리보기에서 몇 줄만 먼저 선택해 보십시오."
+  - q: "Apple 메모 앱에서 손글씨를 검색할 수 있습니까?"
+    a: "네. Mac 메모 앱의 검색은 메모 안의 손글씨와 첨부한 스캔 문서 속 텍스트도 찾습니다. 찾기만 하면 되는 경우에는 텍스트로 바꿀 필요가 없습니다."
+  - q: "GoodNotes나 Notability는 한글 손글씨를 지원합니까?"
+    a: "두 앱 모두 손글씨 인식 언어 목록에 한국어가 있습니다. 앱 안에서 직접 쓴 필기를 변환할 때 알맞습니다. 정확도는 저희가 시험하지 않았습니다."
   - q: "Cheese! OCR로 손글씨를 인식할 수 있습니까?"
-    a: "Cheese! OCR은 Apple Vision 프레임워크를 기반으로 하므로 그 강점과 한계를 그대로 물려받습니다. 인쇄체에 가까운 손글씨는 일부 인식될 수 있지만, 필기체나 흘림체는 거의 인식하지 못합니다. 따라서 손글씨 OCR이 주 목적이라면 Apple 메모 앱이나 GoodNotes 같은 전용 도구를 먼저 고려하시는 것이 좋습니다."
+    a: "또렷한 글씨는 읽힐 수 있습니다. 다만 Apple의 텍스트 인식을 사용하므로 흘려 쓴 글씨에 약한 점은 기본 기능과 같습니다. 차이는 앱에 상관없이 화면의 원하는 영역을 읽을 수 있다는 점입니다."
 ---
 
-여러분은 강의 시간에 필기한 노트를 디지털 텍스트로 옮기고 싶었던 적이 있습니까? 혹은 회의 중에 종이에 휘갈겨 쓴 아이디어를 문서에 붙여넣고 싶었던 적은요? Mac의 라이브 텍스트는 인쇄된 텍스트에서는 훌륭한 성능을 보여주지만, 손글씨 앞에서는 이야기가 완전히 달라집니다.
+강의 노트나 회의 메모를 사진으로 찍었는데, 다시 입력하지 않고 텍스트만 복사하고 싶을 때가 있습니다. 잘 되는 경우도 있고, 엉뚱한 글자가 나오거나 아무것도 나오지 않는 경우도 있습니다.
 
-이 글에서는 Apple Vision이 손글씨를 인식하는 방식과 그 한계를 솔직하게 설명합니다. 어떤 상황에서 기본 도구만으로 충분하고, 언제 전용 앱이 필요한지도 함께 알아보겠습니다.
+먼저 Mac 기본 기능으로 시험하는 방법을 설명하고, 실제로 어디까지 읽혔는지와 안 될 때 쓸 도구를 소개합니다.
+
+## 먼저 해 보기: 미리보기에서 손글씨 복사하기
+
+1. 사진을 미리보기로 엽니다.
+2. 글자 위에 포인터를 놓고 드래그하여 선택합니다. 선택할 수 없으면 **도구 > 텍스트 선택**을 선택하십시오.
+3. 선택한 부분을 Control-클릭하고 **텍스트 복사**를 선택합니다.
+4. 문서에 붙여넣고 원본과 비교합니다.
+
+이 기능은 라이브 텍스트이며 사진 앱에서도 사용할 수 있습니다.
 
 ## Apple Vision이 손글씨를 인식하는 방식과 그 한계
 
-Apple Vision 프레임워크는 기본적으로 인쇄체 텍스트를 인식하도록 훈련되었습니다. 수백만 장의 인쇄된 문서, 책, 간판 이미지로 학습했기 때문에 깔끔한 인쇄체에서는 높은 정확도를 보입니다. 그러나 손글씨는 사람마다 필체가 다르고, 글자의 연결 방식과 기울기가 일정하지 않아 인식 난이도가 급격히 올라갑니다.
+Apple의 텍스트 인식 프레임워크인 Apple Vision을 Cheese! OCR과 같은 설정으로 실행해 손글씨 이미지를 읽어 보았습니다. 환경은 macOS 27.2입니다. 이미지마다 한 번만 시험했으므로 정확도를 나타내는 수치가 아니라, 어떤 오류가 나오는지 보여 주는 예입니다.
 
-macOS 14 Sonoma부터 라이브 텍스트는 일부 영문 인쇄체 스타일의 손글씨를 지원하기 시작했습니다. 하지만 이 지원은 주로 라틴 알파벳에 국한되며, 한글, 중국어, 일본어와 같은 비라틴 문자에서는 매우 제한적입니다. 한글 손글씨의 경우 인쇄체에 가깝게 또박또박 쓴 경우에만 부분적으로 인식되며, 자유로운 필기체나 흘림체는 거의 인식하지 못합니다. 중국어 초서(草书, 行书)의 인식률은 사실상 0에 가깝고, 일본어 손글씨(手書き)도 인쇄체 스타일만 일부 인식됩니다.
+- **빨간 펜으로 가로로 쓴 일본어 메모**([원본 이미지](https://commons.wikimedia.org/wiki/File:%E7%B4%84%E6%9D%9F%E3%81%AF%E7%B4%84%E6%9D%9F%E3%81%A7%E3%81%99_(6731401081).jpg)): "朝、きちんとお父さんに説明してね。"는 한 줄 전체가 맞았지만, "約束通り"는 "新東通り"로 바뀌었습니다.
+- **1918년의 영어 필기체**([원본 이미지](https://commons.wikimedia.org/wiki/File:Handwritten_note,_ca._1918_December_-_DPLA_-_65285abb9b084add5d8d6ea988e22400.jpg)): "Finance Dept." 같은 일반 단어는 읽혔지만, 이름 "Rogers"는 "Mops"가 되었습니다.
+- **세로로 쓴 어린이 그림일기(연필)**([원본 이미지](https://commons.wikimedia.org/wiki/File:Diary_-Japan.jpg)): 한 글자만 인식되었습니다.
+
+한글 손글씨는 사용할 수 있는 공개 이미지를 찾지 못해 시험하지 않았습니다. 직접 쓴 메모 몇 줄로 먼저 확인해 보십시오.
 
 ## 실용적인 고려 사항: 사진 품질과 필체의 중요성
 
-손글씨 OCR의 성공률을 높이는 가장 효과적인 방법은 입력 이미지의 품질을 개선하는 것입니다. 아무리 좋은 인식 엔진이라도 흐릿하거나 조명이 어두운 사진에서는 제대로 작동하지 않습니다. 다음 요소들이 인식률에 직접적인 영향을 미칩니다.
+도구를 바꾸기 전에 사진부터 확인하십시오.
 
-- **조명**: 그림자가 지거나 역광이면 글자와 배경의 대비가 낮아집니다. 균일한 조명 아래에서 촬영하십시오.
-- **초점**: 글자가 선명하게 보일 정도로 초점이 맞아야 합니다. 손떨림을 방지하기 위해 가능하면 스탠드나 책상을 이용하십시오.
-- **대비**: 어두운 잉크와 밝은 종이의 대비가 뚜렷할수록 인식률이 높아집니다. 연필보다는 펜을 사용하는 것이 좋습니다.
-
-필체 자체도 중요합니다. 또박또박 인쇄체에 가깝게 쓴 글씨는 인식률이 높지만, 개인적인 필기체나 장식적인 요소가 들어간 글씨는 인식률이 급격히 떨어집니다. 도구를 바꾸는 것보다 사진 품질과 필체를 개선하는 것이 훨씬 더 큰 효과를 냅니다.
+- **조명**: 손이나 휴대폰 그림자가 지지 않게 고르게 비추십시오. 화이트보드는 반사를 피하십시오.
+- **각도**: 종이와 평행하게 찍어 줄이 똑바로 보이게 하십시오.
+- **크기**: 글자가 화면을 채우도록 찍으십시오. 한 장이 안 되면 두 장으로 나누십시오.
+- **대비**: 연필보다 진한 펜이 읽기 쉽습니다.
+- **범위**: 몇 줄씩 선택하면 오류를 찾기 쉽습니다.
 
 ## 손글씨 인식을 위한 대체 도구들
 
-라이브 텍스트가 손글씨에서 실패할 때, 몇 가지 대안이 있습니다. Apple 메모 앱의 '문서 스캔' 기능과 '손글씨 검색'은 라이브 텍스트와 다른 별도의 손글씨 인식 모델을 사용합니다. 이 모델은 필기 노트에서 텍스트를 검색할 수 있도록 특별히 훈련되었으며, 밀집된 손글씨에서 더 나은 성능을 보입니다. 스캔한 문서를 PDF로 저장하면 이 모델을 통해 검색 가능한 텍스트가 생성됩니다.
+**나중에 찾기만 하면 된다면 메모 앱.** Mac 메모 앱의 검색은 손글씨와 스캔 문서 속 텍스트도 찾습니다.
 
-GoodNotes와 Notability는 자체 손글씨 인식 엔진을 탑재하고 있어, 특히 영문 필기체에서 더 높은 정확도를 보입니다. 이 앱들은 필기 노트를 주 대상으로 설계되어 다양한 필체와 언어에 맞춰 최적화되어 있습니다. 연구용으로는 Transkribus가 있습니다. 이 도구는 아카이브 품질의 손글씨 OCR을 위해 설계되었으며, 역사 문서나 고문서에서도 텍스트를 추출할 수 있습니다. 다만 무료 티어는 제한적이며 사용법이 다소 복잡합니다.
+**iPad에 쓴 필기라면 그 노트 앱.** [Goodnotes](https://support.goodnotes.com/hc/en-us/articles/7353727932047-Handwriting-Recognition-and-Search-Languages-in-Goodnotes)와 [Notability](https://intercom.help/notability/en-us/articles/16300114-handwriting-and-math-conversion)는 앱 안에 쓴 글씨를 인식하며, 두 앱 모두 언어 목록에 한국어가 있습니다.
 
-Cheese! OCR은 Apple Vision 프레임워크를 기반으로 하므로 그 강점과 한계를 그대로 물려받습니다. 인쇄체에 가까운 손글씨는 일부 인식될 수 있지만, 필기체나 흘림체는 거의 인식하지 못합니다. 따라서 손글씨 OCR이 주 목적이라면 Apple 메모 앱이나 GoodNotes 같은 전용 도구를 먼저 고려하시는 것이 좋습니다.
+**역사 문서라면 [Transkribus](https://www.transkribus.org/credits).** 역사적인 손글씨 자료를 위한 온라인 서비스입니다. 매달 50크레딧이 무료이고 손글씨 한 페이지에 1크레딧이 듭니다. 페이지를 업로드해야 하므로 개인적인 문서는 주의하십시오.
+
+**텍스트를 선택할 수 없는 화면이라면 화면 OCR.** 화상 회의나 웹페이지에 보이는 손글씨에는 저희가 만든 [Mac OCR 앱 Cheese! OCR](../../)을 쓸 수 있습니다. Shift+Command+E를 누르고 영역을 드래그하면 인식한 텍스트가 클립보드에 복사됩니다. 처리는 모두 Mac 안에서 이루어집니다. Apple의 인식이 읽지 못하는 글씨는 이 앱도 읽지 못합니다.
 
 ## 기본 도구로 충분한 경우와 그렇지 않은 경우
 
-만약 손글씨 OCR이 필요하지만 그 빈도가 낮고, 주로 또박또박 쓴 인쇄체 스타일의 메모를 다룬다면 Apple 메모 앱의 손글씨 검색 기능만으로 충분할 수 있습니다. 이 기능은 무료이며 macOS에 내장되어 있고, iCloud를 통해 기기 간 동기화도 지원합니다. 라이브 텍스트가 사진 속 손글씨에서 실패하더라도, 메모 앱에 직접 스캔하여 저장하면 검색이 가능합니다.
+가끔 사진에서 몇 줄을 복사하는 정도라면 미리보기로 충분합니다. 무료이고 따로 설치할 것도 없습니다.
 
-반면, 자유로운 필기체나 개인적인 필체가 강한 노트를 자주 디지털화해야 한다면 GoodNotes나 Notability 같은 전용 앱이 필요합니다. 또한 연구 목적으로 역사 문서나 다양한 필체의 문서를 다룬다면 Transkribus가 더 적합합니다. 어떤 도구를 선택하든, 사진 품질을 개선하는 것이 가장 기본적이면서도 효과적인 첫걸음입니다.
+손글씨를 자주 텍스트로 바꿔야 한다면 글씨가 어디에 있는지에 따라 고르십시오. iPad 필기는 노트 앱, 오래된 자료는 Transkribus, 화면 속 글씨는 Cheese! OCR이 맞습니다.
 
 ## 간단한 체크리스트: 손글씨 OCR 성공률 높이기
 
-1. 균일한 조명 아래에서 문서를 촬영하거나 스캔하십시오.
-2. 초점이 선명하게 맞는지 확인하고, 손떨림을 방지하십시오.
-3. 가능하면 연필보다 펜을 사용하여 글자와 배경의 대비를 높이십시오.
-4. 또박또박 인쇄체에 가깝게 글씨를 쓰십시오.
-5. 라이브 텍스트가 실패하면 Apple 메모 앱의 문서 스캔 기능을 먼저 시도해 보십시오.
-6. 그래도 안 된다면 GoodNotes, Notability, 또는 Transkribus 같은 전용 도구를 고려하십시오.
+1. 밝은 곳에서 종이와 평행하게, 글자를 크게 찍으십시오.
+2. 미리보기나 사진 앱에서 텍스트가 선택되는지 확인하십시오.
+3. 이름, 숫자, 날짜는 원본과 비교하십시오.
+4. 찾기만 하면 된다면 메모 앱에 스캔을 넣어 두십시오.
+5. 흘려 쓴 글씨는 직접 입력하는 편이 더 빠를 수 있습니다.
+
+## 참고 자료
+
+- Apple 지원: [미리보기에서 라이브 텍스트를 사용하여 사진의 텍스트에 대해 대화식 기능 사용하기](https://support.apple.com/ko-kr/guide/preview/prvw625a5b2c/mac)
+- Apple 지원: [Mac에서 메모 검색하기](https://support.apple.com/ko-kr/guide/notes/not18ab658ed/mac)
+- Goodnotes: [손글씨 인식 및 검색 언어(영문)](https://support.goodnotes.com/hc/en-us/articles/7353727932047-Handwriting-Recognition-and-Search-Languages-in-Goodnotes)
+- Notability: [손글씨 및 수식 변환(영문)](https://intercom.help/notability/en-us/articles/16300114-handwriting-and-math-conversion)
+- Transkribus: [크레딧 안내(영문)](https://www.transkribus.org/credits)

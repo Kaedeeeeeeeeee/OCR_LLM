@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/blog/how-on-device-ocr-works/",
       "inLanguage": "en",
@@ -236,7 +236,7 @@ func recognizeText(in cgImage: CGImage) {
 
         <h2>Why this matters for tools like Cheese! OCR</h2>
         <p>The reason any of this matters for a Mac OCR utility is that the framework choice determines what the app can and can't promise. A cloud-backed OCR app that markets "lightning-fast OCR" has a fundamental floor at network latency and a permanent privacy asterisk. A local-only OCR app built on Apple Vision inherits the framework's floor (very fast) and its ceiling (the languages and accuracy Apple ships).</p>
-        <p>Cheese! OCR is built directly on Apple Vision. Press the hotkey, drag-select a region of the screen, and the resulting CGImage is handed to <code>VNRecognizeTextRequest</code> with the four default languages enabled. The recognized text lands in the clipboard a moment later and gets logged to a local SQLite history database. There is no server. There are no network entitlements. There is no telemetry. The app is running the same model as Live Text, with a different — and frankly more useful — UI bolted on top.</p>
+        <p>Cheese! OCR is built directly on Apple Vision. Press the hotkey, drag-select a region of the screen, and the captured image is handed to <code>VNRecognizeTextRequest</code> with English, Simplified and Traditional Chinese, Japanese, and Korean enabled. The recognized text lands in the clipboard a moment later and gets added to a local history file. There is no server. There are no network entitlements. There is no telemetry. The app is running the same model as Live Text, with a different — and frankly more useful — UI bolted on top.</p>
         <p>That choice has implications a user can feel. The app works on a plane. It works on a corporate VPN that blocks half the internet. It works in a country where Google services are unreachable. It doesn't slow down when your home Wi-Fi flakes. And when you OCR a screenshot of a confidential contract or a private message, you don't have to think about which third party has now seen it.</p>
 
         <p>If you're picking an OCR strategy for your own Mac, the framework conversation is the one that should come first. Cloud and local each have legitimate use cases. For everyday screenshot OCR on a personal machine, on-device with Apple Vision is hard to beat — and the questions below cover the ones we hear most often.</p>
@@ -271,6 +271,7 @@ func recognizeText(in cgImage: CGImage) {
             <h2>Try Cheese! OCR</h2>
             <p>A Mac menu-bar app that wraps Apple Vision behind a global hotkey. 100% on-device, zero network entitlements, $5.99 one-time on the Mac App Store.</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <p class="cta-more"><a href="../../">What this Mac OCR app does</a></p>
         </div>
     </section>
 

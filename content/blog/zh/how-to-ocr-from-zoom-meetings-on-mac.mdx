@@ -4,6 +4,7 @@ description: "Zoom 会议窗口里 Live Text 不工作的原因、DRM 屏保护�
 slug: how-to-ocr-from-zoom-meetings-on-mac
 locale: zh
 date: 2026-04-29
+updated: 2026-12-29
 category: How-to
 read_min: 9
 tags: ["Mac OCR", "Zoom", "Microsoft Teams", "Google Meet", "Webex", "视频会议", "截图 OCR"]
@@ -14,7 +15,7 @@ key_facts:
   - "Apple ships ScreenCaptureKit since macOS 12.3 (April 2022) for low-overhead screen capture"
   - "When a meeting host enables DRM screen-protection, Cmd+Shift+4 screenshots return a black rectangle — set by the host, not the meeting app"
   - "Cheese! OCR uses the Screen Recording permission to read screen pixels; macOS prompts for it on first hotkey use"
-  - "Cheese! OCR's default hotkey is Shift+Command+E and is configurable in Settings"
+  - "Cheese! OCR's hotkey is Shift+Command+E (fixed)"
   - "Cheese! OCR is built on the Apple Vision framework — same engine as Live Text"
   - "In ordinary meetings without DRM, Cheese! OCR / Text Sniper / similar Vision-based tools recognize on-screen text fine"
   - "Apple Vision auto-detects English, Simplified Chinese, Traditional Chinese, Japanese, Korean — no manual language switch"
@@ -31,7 +32,7 @@ faqs:
   - q: "主持人开启了 DRM 屏幕保护，截图变黑怎么办？"
     a: "当会议主持人启用了 DRM 屏幕保护后，系统截图（Cmd+Shift+4）会返回黑色画面，这是由主持人设置的，而非会议应用本身。这种情况下，任何基于屏幕截图的 OCR 工具都无法工作。你可以尝试请求主持人关闭保护，或者使用会议应用自带的字幕和聊天保存功能来获取文字。"
   - q: "Cheese! OCR 和 Live Text 用的是同一个识别引擎吗？"
-    a: "是的，Cheese! OCR 基于 Apple Vision 框架，与 Live Text 使用的是相同的底层文字识别引擎。区别在于 Cheese! OCR 通过屏幕录制权限直接读取屏幕像素，因此可以识别任何应用窗口中的文字，包括 Zoom 等会议应用。它默认热键是 Shift+Command+E，你可以在设置中自定义。"
+    a: "是的，Cheese! OCR 基于 Apple Vision 框架，与 Live Text 使用的是相同的底层文字识别引擎。区别在于 Cheese! OCR 通过屏幕录制权限直接读取屏幕像素，因此可以识别任何应用窗口中的文字，包括 Zoom 等会议应用。它的热键是 Shift+Command+E。"
   - q: "Cheese! OCR 会联网上传我的会议内容吗？"
     a: "不会。Cheese! OCR 的沙盒声明了零网络权限，你可以在 Mac App Store 的隐私报告中验证这一点。所有文字识别都在本地设备上完成，无需联网，也不会将你的会议内容上传到任何服务器。"
 ---

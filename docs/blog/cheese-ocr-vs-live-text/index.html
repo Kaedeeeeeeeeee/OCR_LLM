@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/blog/cheese-ocr-vs-live-text/",
       "inLanguage": "en",
@@ -179,7 +179,7 @@
 
         <h2>How Cheese! OCR fills the gaps</h2>
 
-        <p>Cheese! OCR is a menu bar app that does one thing. You press a global hotkey (default ⇧⌘E, configurable). Your screen dims, the cursor becomes a crosshair, and you drag-select a rectangle. The recognized text lands on your clipboard. Paste it wherever you need it. The whole interaction takes about two seconds once muscle memory kicks in.</p>
+        <p>Cheese! OCR is a menu bar app that does one thing. You press a global hotkey (⇧⌘E). The cursor becomes a crosshair, and you drag-select a rectangle. The recognized text lands on your clipboard. Paste it wherever you need it. The whole interaction takes about two seconds once muscle memory kicks in.</p>
 
         <p>A few details that matter for the comparison:</p>
 
@@ -187,7 +187,7 @@
             <li><strong>Same Apple Vision engine</strong>. Cheese! OCR is built on the Vision framework — the exact pipeline that powers Live Text. Accuracy on printed text is comparable. We are not claiming a custom model that beats Apple's; we are using Apple's, then wrapping it in a different workflow.</li>
             <li><strong>Cross-app by definition</strong>. Because the input is "whatever pixels are on your screen," it doesn't matter whether the source is Slack, Zoom, IINA, a Citrix session, or a remote desktop window. If you can see it, you can OCR it.</li>
             <li><strong>100% on-device</strong>. The app's sandbox declares no network entitlements at all. You can verify this in the Mac App Store privacy report. No screenshot ever leaves the machine.</li>
-            <li><strong>Searchable history</strong>. Every recognition is timestamped and stored locally. If you pasted a paragraph into a chat an hour ago and lost it, the history pane finds it.</li>
+            <li><strong>Recent history</strong>. Your recent results, 20 by default, are stored locally. Open the history and click one to copy it again.</li>
             <li><strong>Multi-language by default</strong>. English, Simplified Chinese, Japanese, and Korean are recognized out of the box, automatically. You don't toggle a language for each capture.</li>
         </ul>
 
@@ -240,7 +240,7 @@
                 <tr>
                     <td>History</td>
                     <td>None</td>
-                    <td>Local, searchable</td>
+                    <td>Local, recent results</td>
                 </tr>
                 <tr>
                     <td>Engine</td>
@@ -267,7 +267,7 @@
         <ol>
             <li>If you can hover and the cursor turns into a text caret, use Live Text. It's already loaded.</li>
             <li>If the source is a third-party app, a video conference, a non-Safari browser, or a protected document, reach for the hotkey.</li>
-            <li>If you do this more than a few times a week, configure the hotkey and let muscle memory take over. The choice between tools should be subconscious within a day or two.</li>
+            <li>If you do this more than a few times a week, learn the hotkey (⇧⌘E) and let muscle memory take over. The choice between tools should be subconscious within a day or two.</li>
         </ol>
 
         <p>In practice we keep both tools enabled all the time. Live Text handles the polite, native cases automatically; Cheese! OCR handles the awkward ones. If you'd like to try the second half of that setup, the app is on the Mac App Store. Below the FAQ we've also linked to a few related articles you might want to read after this one — particularly the PDF guide and the screenshot guide, which build on the same ideas in more depth.</p>
@@ -302,6 +302,7 @@
             <h2>Try Cheese! OCR</h2>
             <p>One hotkey. Drag-select. Text on your clipboard. $5.99 one-time, on-device, works in any app you can see.</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Try Cheese! OCR — Mac App Store</a>
+            <p class="cta-more"><a href="../../">What this Mac OCR app does</a></p>
         </div>
     </section>
 

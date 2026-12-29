@@ -102,21 +102,25 @@ export const LOCALE_CTA = {
   en: {
     heading: "Try Cheese! OCR",
     body: "One hotkey. Drag-select. Text on your clipboard. $5.99 one-time, on-device, works in any app you can see.",
+    home: "What this Mac OCR app does",
     button: "Try Cheese! OCR — Mac App Store",
   },
   zh: {
     heading: "试试 Cheese! OCR",
-    body: "一个快捷键,框选,文字到剪贴板。一次性 $5.99,完全本地运行,任何你能看到的 app 都能用。",
+    body: "一个快捷键,框选,文字到剪贴板。一次性付费 ¥38,完全本地运行,任何你能看到的 app 都能用。",
+    home: "了解这款 Mac OCR 工具",
     button: "在 Mac App Store 下载",
   },
   ja: {
     heading: "Cheese! OCR を試す",
-    body: "ホットキー一つ、ドラッグで範囲選択、テキストはクリップボードへ。買い切り $5.99、完全オンデバイス、画面に表示されているものなら何でも対応。",
+    body: "ホットキー一つ、ドラッグで範囲選択、テキストはクリップボードへ。買い切り 1,000 円、処理はすべて Mac の中。画面に見えている文字なら、アプリを問わず使えます。",
+    home: "Mac OCR アプリ「Cheese! OCR」の機能を見る",
     button: "Mac App Store で入手",
   },
   ko: {
     heading: "Cheese! OCR 사용해보기",
-    body: "단축키 하나, 드래그로 영역 선택, 텍스트가 클립보드에. 일회성 결제 $5.99, 완전 온디바이스, 화면에 보이는 모든 앱에서 작동합니다.",
+    body: "단축키 하나, 드래그로 영역 선택, 텍스트가 클립보드에. 일회성 결제 ₩9,900, 완전 온디바이스, 화면에 보이는 모든 앱에서 작동합니다.",
+    home: "Mac OCR 앱 Cheese! OCR 살펴보기",
     button: "Mac App Store에서 다운로드",
   },
 };
@@ -149,6 +153,21 @@ export const LOCALE_FOOTER = {
 };
 
 export const SITE_URL = "https://cheeseocr.zhangshifeng.dev";
+export const LOCALE_UPDATED_LABEL = {
+  en: "Updated",
+  zh: "更新于",
+  ja: "更新日",
+  ko: "업데이트",
+};
+
+const LOCALE_STOREFRONT = { en: "", zh: "cn/", ja: "jp/", ko: "kr/" };
+
+/** App Store link; with a campaign, adds the App Analytics attribution parameters. */
+export function appStoreUrl(locale, campaign) {
+  if (!campaign) return APP_STORE_URL;
+  return `https://apps.apple.com/${LOCALE_STOREFRONT[locale]}app/id6760889131?pt=128653551&ct=${campaign}&mt=8`;
+}
+
 export const APP_STORE_URL = "https://apps.apple.com/app/cheese-ocr/id6760889131";
 export const CONTACT_EMAIL = "nicholaslck@icloud.com";
 

@@ -57,7 +57,7 @@
         "url": "https://cheeseocr.zhangshifeng.dev/"
       },
       "datePublished": "2026-04-25",
-      "dateModified": "2026-04-25",
+      "dateModified": "2026-12-29",
       "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
       "url": "https://cheeseocr.zhangshifeng.dev/ja/blog/ocr-asian-languages-on-mac/",
       "inLanguage": "ja",
@@ -78,7 +78,7 @@
         { "@type": "Question", "name": "漢字・ひらがな・カタカナ・英語が混ざった文章は正しく読めますか？", "acceptedAnswer": { "@type": "Answer", "text": "問題なく読めます。Apple Vision は最初から混在スクリプトを想定して作られており、ビジネス文書でよく出てくる「日本語＋アルファベット略語＋カタカナ外来語」のような並びも一度の認識でまとめて取り出せます。" } },
         { "@type": "Question", "name": "手書きの日本語はどこまで読めますか？", "acceptedAnswer": { "@type": "Answer", "text": "印刷物については安定して読めますが、手書きは精度が大きく落ちます。特に走り書き、行書、メモ書きは誤認識が多くなります。手書きは「下書きとして OCR にかけて、必ず人の目で校正する」前提で使うことをおすすめします。" } },
         { "@type": "Question", "name": "Cheese! OCR は縦書きや古い活字にも対応していますか？", "acceptedAnswer": { "@type": "Answer", "text": "Cheese! OCR が使っている認識エンジンは Apple Vision なので、Live Text と同じ範囲をカバーします。現代の整った縦書き（小説の文庫本など）は実用レベル、戦前の活字本や写本は誤認識が増えるとお考えください。専門的な古文書 OCR は別の専用ツールの守備範囲です。" } },
-        { "@type": "Question", "name": "Cheese! OCR は Live Text より精度が高いのですか？", "acceptedAnswer": { "@type": "Answer", "text": "同じ画像に対する認識精度は同じです。両方とも裏側は Apple Vision を呼んでいるので、認識結果に差は出ません。違うのはワークフローで、Cheese! OCR は任意のアプリ上でグローバルホットキーから直接 OCR でき、履歴を検索できる点が日常的なメリットになります。" } }
+        { "@type": "Question", "name": "Cheese! OCR は Live Text より精度が高いのですか？", "acceptedAnswer": { "@type": "Answer", "text": "同じ画像に対する認識精度は同じです。両方とも裏側は Apple Vision を呼んでいるので、認識結果に差は出ません。違うのはワークフローで、Cheese! OCR は任意のアプリ上でグローバルホットキーから直接 OCR でき、直近の結果をもう一度コピーできます。" } }
       ]
     }
     </script>
@@ -202,9 +202,9 @@
         <p>具体的にどう違うかをまとめると次のとおりです。</p>
 
         <ul>
-            <li><strong>グローバルホットキー</strong>：デフォルトは ⇧⌘E（変更可）。LINE・Slack・Zoom・ブラウザ動画の一時停止画面など、どのアプリの上からでも矩形ドラッグで OCR できます。</li>
+            <li><strong>グローバルホットキー</strong>：⇧⌘E（固定）。LINE・Slack・Zoom・ブラウザ動画の一時停止画面など、どのアプリの上からでも矩形ドラッグで OCR できます。</li>
             <li><strong>多言語デフォルト</strong>：英語・簡体中国語・日本語・韓国語の 4 言語が初期状態で有効。日本語と英語が混ざったメールスクショでも設定なしで一発で読めます。</li>
-            <li><strong>履歴の検索</strong>：メニューバーから過去に OCR したテキストを全文検索できます。1 週間前にスクショから抜いた製品コードや会議メモを探すときに重宝します。</li>
+            <li><strong>直近の履歴</strong>：直近の結果（初期設定では 20 件）をメニューバーから開き、もう一度コピーできます。</li>
             <li><strong>完全オンデバイス</strong>：Mac App Store のサンドボックス情報からも確認できますが、ネットワーク権限を一切持たないアプリです。社内文書、医療関係の書類、契約書など、機密性の高い画像でも安心して使えます。</li>
         </ul>
 
@@ -271,15 +271,16 @@
         </details>
         <details class="faq-item">
             <summary>Cheese! OCR は Live Text より精度が高いのですか？</summary>
-            <div class="answer">同じ画像に対する認識精度は同じです。両方とも裏側は Apple Vision を呼んでいるので、認識結果に差は出ません。違うのはワークフローで、Cheese! OCR は任意のアプリ上でグローバルホットキーから直接 OCR でき、履歴を検索できる点が日常的なメリットになります。</div>
+            <div class="answer">同じ画像に対する認識精度は同じです。両方とも裏側は Apple Vision を呼んでいるので、認識結果に差は出ません。違うのはワークフローで、Cheese! OCR は任意のアプリ上でグローバルホットキーから直接 OCR でき、直近の結果をもう一度コピーできます。</div>
         </details>
     </section>
 
     <section class="article-cta">
         <div class="cta-card">
             <h2>Cheese! OCR を試す</h2>
-            <p>ホットキー 1 つで、どのアプリの上からでも日本語 OCR。⇧⌘E を押して矩形をドラッグするだけで、認識結果がクリップボードに入ります。Mac App Store で $5.99、買い切り、ネットワーク権限なし。</p>
+            <p>ホットキー 1 つで、どのアプリの上からでも日本語 OCR。⇧⌘E を押して矩形をドラッグするだけで、認識結果がクリップボードに入ります。Mac App Store で 1,000 円、買い切り、ネットワーク権限なし。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Mac App Store で試す</a>
+            <p class="cta-more"><a href="../../">Mac OCR アプリ「Cheese! OCR」の機能を見る</a></p>
         </div>
     </section>
 

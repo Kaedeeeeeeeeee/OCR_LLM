@@ -33,6 +33,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:locale" content="ja_JP">
     <meta property="article:published_time" content="2026-04-29">
+    <meta property="article:modified_time" content="2026-12-29">
     <meta property="article:author" content="Cheese! OCR Team">
 
     <meta name="twitter:card" content="summary_large_image">
@@ -57,7 +58,7 @@
     "url": "https://cheeseocr.zhangshifeng.dev/"
   },
   "datePublished": "2026-04-29",
-  "dateModified": "2026-04-29",
+  "dateModified": "2026-12-29",
   "image": "https://cheeseocr.zhangshifeng.dev/og-image.png",
   "url": "https://cheeseocr.zhangshifeng.dev/ja/blog/how-to-ocr-from-zoom-meetings-on-mac/",
   "inLanguage": "ja",
@@ -151,6 +152,7 @@
         <h1>Mac で Zoom ミーティングのテキストを OCR する方法（Teams・Meet・Webex も）</h1>
         <p class="article-meta">
         <time datetime="2026-04-29">2026年4月29日</time>
+            · 更新日 <time datetime="2026-12-29">2026年12月29日</time>
             · 約 9 分
         </p>
     </header>
@@ -173,7 +175,7 @@
 <h3 id="この方法が失敗するケース-1">この方法が失敗するケース</h3>
 <p>内蔵機能の最大の限界は、視覚的な情報をテキスト化できないことです。スライドの内容を正確に引用したい場合や、共有画面に表示されたエラーメッセージをコピーしたい場合には役に立ちません。また、文字起こし機能はホストが有効にしていなければ利用できず、すべてのミーティングで使えるわけではありません。</p>
 <h2 id="方法3cheese-ocr-のホットキーで直接テキストを取得する">方法3：Cheese! OCR のホットキーで直接テキストを取得する</h2>
-<p>Cheese! OCR は、画面上の任意のテキストをホットキー一つで選択してコピーできるツールです。デフォルトのホットキーは <code>Shift + Command + E</code> で、設定画面から自由に変更できます。ホットキーを押すと画面が半透明になり、テキストを認識したい領域をドラッグするだけで、その中のテキストが自動的にクリップボードにコピーされます。</p>
+<p>Cheese! OCR は、画面上の任意のテキストをホットキー一つで選択してコピーできるツールです。ホットキーは <code>Shift + Command + E</code> です。ホットキーを押し、テキストを認識したい領域をドラッグするだけで、その中のテキストが自動的にクリップボードにコピーされます。</p>
 <p>この方法が他の方法と異なるのは、スクリーンショットをファイルとして保存する必要がない点です。Cheese! OCR は Screen Recording 権限を使って画面のピクセルデータを直接読み取るため、<code>Command + Shift + 4</code> でスクリーンショットを撮るのと同じ基盤技術（ScreenCaptureKit）を使用しています。つまり、通常のスクリーンショットで撮影できる範囲であれば、Cheese! OCR でもテキストを認識できます。</p>
 <p>Cheese! OCR は Apple Vision フレームワークをベースにしており、英語、簡体字中国語、繁体字中国語、日本語、韓国語を自動検出します。言語を手動で切り替える必要はありません。また、すべての処理はオフラインで行われるため、プライバシー面でも安心です。Mac App Store のプライバシーレポートで確認できますが、Cheese! OCR のサンドボックスにはネットワーク権限が一切宣言されていません。</p>
 <h2 id="三つの方法を比較">三つの方法を比較</h2>
@@ -206,7 +208,7 @@
 <h2 id="よくあるトラブルと対処法">よくあるトラブルと対処法</h2>
 <p>Cheese! OCR を初めて使うときに最も多いトラブルは、Screen Recording 権限の許可を求められることです。ホットキーを押した際に macOS が自動的にシステム環境設定を開くので、そこで Cheese! OCR にチェックを入れてください。この許可は一度行えば以降は必要ありません。</p>
 <p>DRM 画面保護が有効なミーティングでは、Cheese! OCR もテキストを認識できません。これはアプリの制限ではなく、ホスト側の設定によるものです。そのような場合は、会議アプリの内蔵機能や、発表者にスライドを共有してもらうなど、別の方法を検討しましょう。</p>
-<p>言語が自動検出されないケースもありますが、これは非常に稀です。Apple Vision は複数の言語が混在しているテキストでも高い精度で認識します。もし特定の言語だけ認識されない場合は、macOS のシステム環境設定でその言語の入力ソースが有効になっているか確認してください。</p>
+<p>言語が自動検出されないケースもありますが、これは非常に稀です。Apple Vision は複数の言語が混在しているテキストでも高い精度で認識します。うまく認識されない場合は、文字を拡大表示してからもう一度試してください。</p>
     </article>
 
     <section class="article-faq">
@@ -232,8 +234,9 @@
     <section class="article-cta">
         <div class="cta-card">
             <h2>Cheese! OCR を試す</h2>
-            <p>ホットキー一つ、ドラッグで範囲選択、テキストはクリップボードへ。買い切り $5.99、完全オンデバイス、画面に表示されているものなら何でも対応。</p>
+            <p>ホットキー一つ、ドラッグで範囲選択、テキストはクリップボードへ。買い切り 1,000 円、処理はすべて Mac の中。画面に見えている文字なら、アプリを問わず使えます。</p>
             <a href="https://apps.apple.com/app/cheese-ocr/id6760889131" class="cta-button">Mac App Store で入手</a>
+            <p class="cta-more"><a href="../../">Mac OCR アプリ「Cheese! OCR」の機能を見る</a></p>
         </div>
     </section>
 
